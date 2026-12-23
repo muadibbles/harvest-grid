@@ -1977,10 +1977,740 @@
       padding: 6px 8px;
       line-height: 1.35;
     }
+
+    /* Cloud Save & Sign-In UI */
+    .cloud-account-box {
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 4px;
+    }
+    .cloud-account-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cloud-account-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .cloud-account-title {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cloud-account-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cloud-fallback-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 10px;
+      border-radius: 4px;
+      border: 2px solid var(--wood-dark);
+      background: linear-gradient(180deg, #ffd454 0%, #e1991d 100%);
+      color: #3b2005;
+      font-weight: 900;
+      font-size: 11.5px;
+      text-decoration: none;
+      text-align: center;
+    }
+    .cloud-fallback-link.hidden {
+      display: none;
+    }
+    .pixel-btn.synced {
+      background: linear-gradient(180deg, #6ec454 0%, #448c30 100%);
+      color: #fffdf5;
+      box-shadow: inset 0 2px 0 #9ee388, inset 0 -2px 0 #2b601c, 0 2px 0 var(--wood-dark);
+    }
+
+    /* =========================================================================
+       WORLD THEME: CANDLELIT APOTHECARY (WIZARD & POTION MODE)
+       ========================================================================= */
+    .game-root[data-world="wizard"] {
+      --wood-dark: #0e1326;
+      --wood-mid: #8f6928;
+      --wood-light: #cfa559;
+      --wood-hi: #f2cf83;
+      --parchment: #1a2240;
+      --parchment-light: #141c36;
+      --parchment-deep: #263259;
+      --parchment-line: #495d94;
+      --ink: #f4edd9;
+      --ink-muted: #a9b8de;
+      --given-bg: #222e56;
+      --selected-bg: #354980;
+      --peer-bg: #1e284b;
+      --same-bg: #23495e;
+      --error-bg: #5c1c2c;
+      --error-ink: #ffb3c4;
+      --soil-dark: #0f172e;
+      --soil-mid: #1c2747;
+      --soil-wet: #151e3a;
+      --gold: #f0c259;
+      --gold-dark: #8c6318;
+    }
+    .game-root[data-world="wizard"][data-season="spring"] {
+      --sky-top: #0d1329;
+      --sky-mid: #1b2750;
+      --meadow-top: #152d36;
+      --meadow-bot: #0c1d26;
+      --grass-tile: #173440;
+      --grass-alt: #132c37;
+    }
+    .game-root[data-world="wizard"][data-season="summer"] {
+      --sky-top: #171230;
+      --sky-mid: #2b2157;
+      --meadow-top: #26233d;
+      --meadow-bot: #151429;
+      --grass-tile: #242442;
+      --grass-alt: #1e1e38;
+    }
+    .game-root[data-world="wizard"][data-season="fall"] {
+      --sky-top: #1f1126;
+      --sky-mid: #3d1d3b;
+      --meadow-top: #2e2030;
+      --meadow-bot: #1a121f;
+      --grass-tile: #302136;
+      --grass-alt: #271b2d;
+    }
+    .game-root[data-world="wizard"][data-season="winter"] {
+      --sky-top: #0b152b;
+      --sky-mid: #183254;
+      --meadow-top: #162e42;
+      --meadow-bot: #0c1d2b;
+      --grass-tile: #1a384f;
+      --grass-alt: #142f44;
+      --soil-dark: #101b33;
+      --soil-mid: #1b2b4a;
+    }
+
+    .game-root[data-world="wizard"] .wood-strip {
+      background: linear-gradient(180deg, #26325c 0%, #172040 100%);
+      border-color: #cfa559;
+      box-shadow:
+        inset 0 2px 0 rgba(247, 217, 146, 0.35),
+        inset 0 -3px 0 #0c1124,
+        0 5px 0 rgba(5, 8, 20, 0.55);
+      color: #f7eed6;
+    }
+    .game-root[data-world="wizard"] .wood-panel {
+      background: #1a2240;
+      border-color: #cfa559;
+      box-shadow:
+        inset 0 0 0 2px #2c3b6b,
+        inset 0 0 0 4px #7c5c24,
+        0 5px 0 rgba(5, 8, 20, 0.55);
+      color: var(--ink);
+    }
+    .game-root[data-world="wizard"] .parchment-box {
+      background: #141c36;
+      color: var(--ink);
+      border-color: #485b8f;
+      box-shadow: inset 0 1px 0 rgba(255, 232, 179, 0.1);
+    }
+    .game-root[data-world="wizard"] .farmer-badge {
+      background: rgba(11, 16, 36, 0.55);
+      border-color: #8f6928;
+    }
+    .game-root[data-world="wizard"] .portrait-frame {
+      background: #121933;
+      border-color: #cfa559;
+    }
+    .game-root[data-world="wizard"] .calendar-pill {
+      background: #141c38;
+      color: #f6eed9;
+      border-color: #7d90c2;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 2px 0 rgba(5, 8, 20, 0.5);
+    }
+    .game-root[data-world="wizard"] .gold-pill {
+      background: #2b2314;
+      color: #ffd978;
+      border-color: #cfa559;
+      box-shadow: inset 0 1px 0 rgba(255,224,140,0.2), 0 2px 0 rgba(5, 8, 20, 0.5);
+    }
+    .game-root[data-world="wizard"] .season-pip {
+      background: #233057;
+      border-color: #7d90c2;
+    }
+    .game-root[data-world="wizard"] .season-pip.filled {
+      background: #74f0dc;
+    }
+    .game-root[data-world="wizard"] .pixel-btn {
+      background: linear-gradient(180deg, #273461 0%, #1b2547 100%);
+      color: #f4edd9;
+      border-color: #6b7eb5;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.14), inset 0 -2px 0 #101730, 0 2px 0 #090d1c;
+    }
+    .game-root[data-world="wizard"] .pixel-btn.wood-dark-btn {
+      background: linear-gradient(180deg, #2c3866 0%, #1c2547 100%);
+      color: #f7eed6;
+      border-color: #8f6928;
+      box-shadow: inset 0 2px 0 rgba(242,207,131,0.22), inset 0 -2px 0 #0e1429, 0 2px 0 #070a17;
+    }
+    .game-root[data-world="wizard"] .pixel-btn.gold,
+    .game-root[data-world="wizard"] .pixel-btn.active {
+      background: linear-gradient(180deg, #f0c45c 0%, #c48e29 100%);
+      color: #1f1404;
+      border-color: #ffe8a3;
+      box-shadow: inset 0 2px 0 #fff1bf, inset 0 -2px 0 #8a5e14, 0 2px 0 #090d1c;
+    }
+    .game-root[data-world="wizard"] .pixel-btn.primary,
+    .game-root[data-world="wizard"] .pixel-btn.synced {
+      background: linear-gradient(180deg, #43ad82 0%, #277a59 100%);
+      color: #f2fff9;
+      border-color: #8ff5cc;
+      text-shadow: 0 1px 0 #12422f;
+      box-shadow: inset 0 2px 0 #8ff5cc, inset 0 -2px 0 #17523b, 0 2px 0 #090d1c;
+    }
+    .game-root[data-world="wizard"] .board-wrap {
+      background: #6b562e;
+      box-shadow: 0 4px 0 rgba(5,8,20,0.5), inset 0 0 0 2px #cfa559;
+    }
+    .game-root[data-world="wizard"] .sudoku-grid,
+    .game-root[data-world="wizard"] .box-3x3 {
+      background: #5c4c30;
+    }
+    .game-root[data-world="wizard"] .cell {
+      background: #151e3a;
+      color: #74f0dc;
+    }
+    .game-root[data-world="wizard"] .cell.given {
+      background: #222e56;
+      color: #f8eed6;
+    }
+    .game-root[data-world="wizard"] .cell.peer {
+      background: #1f2a4f;
+    }
+    .game-root[data-world="wizard"] .cell.given.peer {
+      background: #2b3969;
+    }
+    .game-root[data-world="wizard"] .cell.selected {
+      background: #354980 !important;
+      box-shadow: inset 0 0 0 3px #f2c96b;
+      color: #fff6d1;
+    }
+    .game-root[data-world="wizard"] .cell.same-val {
+      background: #23495e !important;
+    }
+    .game-root[data-world="wizard"] .note-slot {
+      color: #9cb0e0;
+    }
+    .game-root[data-world="wizard"] .note-slot.note-match-num {
+      background: #f2c96b;
+      color: #1c1204;
+      box-shadow: inset 0 0 0 1px #9c6a12;
+    }
+    .game-root[data-world="wizard"] .cell-corner-num {
+      background: rgba(20, 28, 54, 0.92);
+      color: #f4edd9;
+      border-color: #6b7eb5;
+    }
+    .game-root[data-world="wizard"] .brew-count {
+      background: rgba(242, 207, 131, 0.16);
+      border-color: rgba(242, 207, 131, 0.42);
+      color: #ffe8a3;
+    }
+    .game-root[data-world="wizard"] .brew-btn .brew-sub {
+      color: #a9b8de;
+    }
+    .game-root[data-world="wizard"] .brew-btn.shield-on {
+      background: linear-gradient(180deg, #5fd4a7 0%, #2e8f6b 100%);
+      color: #08261b;
+      border-color: #a8ffe0;
+    }
+    .game-root[data-world="wizard"] .brew-btn.shield-on .brew-sub,
+    .game-root[data-world="wizard"] .brew-btn.shield-on .brew-count {
+      color: #08261b;
+      border-color: rgba(8, 38, 27, 0.35);
+    }
+    .game-root[data-world="wizard"] .farm-stage {
+      border-color: #68b8b0;
+      background:
+        radial-gradient(circle at 80% 16%, rgba(116, 240, 220, 0.2), transparent 52%),
+        radial-gradient(circle at 18% 22%, rgba(242, 201, 107, 0.16), transparent 45%),
+        repeating-conic-gradient(var(--grass-tile) 0% 25%, var(--grass-alt) 0% 50%) 50% / 24px 24px;
+    }
+    .game-root[data-world="wizard"] .garden-fence {
+      background: #4f3d24;
+      border-color: #cfa559;
+      box-shadow: inset 0 2px 0 #e6be6c, 0 4px 0 rgba(5, 8, 20, 0.5);
+    }
+    .game-root[data-world="wizard"] .plot-tile.mature {
+      box-shadow: inset 0 0 0 2px #74f0dc, 0 0 11px rgba(116, 240, 220, 0.55);
+    }
+    .game-root[data-world="wizard"] .plot-badge {
+      background: rgba(14, 19, 38, 0.86);
+      color: #e6ecff;
+    }
+    .game-root[data-world="wizard"] .plot-tile.mature .plot-badge {
+      background: #74f0dc;
+      color: #0a2420;
+    }
+    .game-root[data-world="wizard"] .seed-card {
+      background: #1d274a;
+      border-color: #465a8f;
+      color: #f4edd9;
+    }
+    .game-root[data-world="wizard"] .seed-card.selected {
+      background: #2b396b;
+      border-color: #f2c96b;
+      box-shadow: inset 0 0 0 2px #cfa559;
+    }
+    .game-root[data-world="wizard"] .seed-brew-chip {
+      background: rgba(116, 240, 220, 0.12);
+      border-color: rgba(116, 240, 220, 0.35);
+      color: #cbfcf3;
+    }
+    .game-root[data-world="wizard"] .notice-strip.has-ready {
+      background: #2b2919;
+      border-color: #f0c259;
+    }
+    .game-root[data-world="wizard"] .notice-strip-top > span:last-child {
+      color: #f2c96b !important;
+    }
+    .game-root[data-world="wizard"] .order-card.ready {
+      background: #29291b;
+      border-color: #f0c259;
+    }
+    .game-root[data-world="wizard"] .order-req.done {
+      color: #74f0dc;
+    }
+    .game-root[data-world="wizard"] .villager-chat-box {
+      background: #10172e;
+      border-color: #495d94;
+      color: #e8eefc;
+    }
+    .game-root[data-world="wizard"] .perk-row {
+      background: #1a2342;
+      border-color: #3a4c80;
+      color: #a9b8de;
+    }
+    .game-root[data-world="wizard"] .perk-row.unlocked {
+      background: #2f2a19;
+      color: #ffe7a3;
+      border-color: #cfa559;
+    }
+    .game-root[data-world="wizard"] .npc-portrait {
+      background: #222e56;
+      border-color: #cfa559;
+    }
+    .game-root[data-world="wizard"] .pixel-input {
+      background: #111830;
+      color: #f4edd9;
+      border-color: #5b70a8;
+    }
+    .game-root[data-world="wizard"] .creator-stage {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(116, 240, 220, 0.2), transparent 60%),
+        linear-gradient(180deg, #162145 0%, #16333e 100%);
+      border-color: #cfa559;
+    }
+    .game-root[data-world="wizard"] .phone-tab-btn {
+      background: linear-gradient(180deg, #273461 0%, #172040 100%);
+      color: #dbe4ff;
+      border-color: #8f6928;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.14), inset 0 -2px 0 #0c1124, 0 2px 0 #070a17;
+    }
+    .game-root[data-world="wizard"] .phone-tab-btn.active {
+      background: linear-gradient(180deg, #f0c45c 0%, #c48e29 100%);
+      color: #1f1404;
+      border-color: #ffe8a3;
+    }
+    .game-root[data-world="wizard"] .toast {
+      background: #192242;
+      color: #fff6db;
+      border-color: #cfa559;
+    }
+    .game-root[data-world="wizard"] .favorite-quote {
+      background: #2a2417;
+      border-color: #cfa559;
+      color: #ffe7a3;
+    }
+    .game-root[data-world="wizard"] .handbook-table th {
+      background: #222e56;
+      color: #ffe7a3;
+    }
+    .game-root[data-world="wizard"] .handbook-table td,
+    .game-root[data-world="wizard"] .handbook-table th {
+      border-color: #465a8f;
+    }
+
+    /* =========================================================================
+       WORLD THEME: COLORFUL MOCHI WAGASHI ("MOCHI TEA HOUSE")
+       ========================================================================= */
+    .game-root[data-world="mochi"] {
+      --wood-dark: #7a3b52;
+      --wood-mid: #c46888;
+      --wood-light: #ff9ebb;
+      --wood-hi: #ffd6e4;
+      --parchment: #fff9f2;
+      --parchment-light: #fffdf9;
+      --parchment-deep: #fceaf0;
+      --parchment-line: #d9a3b6;
+      --ink: #4a2635;
+      --ink-muted: #7a4b5d;
+      --given-bg: #fceaf0;
+      --selected-bg: #fff0a8;
+      --peer-bg: #fff5f8;
+      --same-bg: #dff4cf;
+      --error-bg: #ffd6e0;
+      --error-ink: #b81d46;
+      --soil-dark: #d9b28c;
+      --soil-mid: #fff6eb;
+      --soil-wet: #ffeedb;
+      --gold: #f8c64b;
+      --gold-dark: #9c6210;
+    }
+    .game-root[data-world="mochi"][data-season="spring"] {
+      --sky-top: #ffd6e7;
+      --sky-mid: #fff1f6;
+      --meadow-top: #d6f0c4;
+      --meadow-bot: #bce2a7;
+      --grass-tile: #d4f0be;
+      --grass-alt: #c5e6ad;
+    }
+    .game-root[data-world="mochi"][data-season="summer"] {
+      --sky-top: #c2e9ff;
+      --sky-mid: #eef9ff;
+      --meadow-top: #c9f2bc;
+      --meadow-bot: #a8df99;
+      --grass-tile: #cbf2be;
+      --grass-alt: #bae8ab;
+    }
+    .game-root[data-world="mochi"][data-season="fall"] {
+      --sky-top: #ffd6b5;
+      --sky-mid: #fff2e6;
+      --meadow-top: #e8e6ab;
+      --meadow-bot: #d4d68d;
+      --grass-tile: #eae8b0;
+      --grass-alt: #dde09d;
+    }
+    .game-root[data-world="mochi"][data-season="winter"] {
+      --sky-top: #dfd8ff;
+      --sky-mid: #f6f3ff;
+      --meadow-top: #d4f2ec;
+      --meadow-bot: #b5e3da;
+      --grass-tile: #d8f4ee;
+      --grass-alt: #c5ebe3;
+    }
+
+    .game-root[data-world="mochi"] .wood-strip {
+      background: linear-gradient(180deg, #ff9ebb 0%, #ea7399 100%);
+      border-color: #7a3b52;
+      border-radius: 14px;
+      box-shadow:
+        inset 0 2px 0 #ffd6e4,
+        inset 0 -3px 0 #c9557c,
+        0 4px 0 rgba(122, 59, 82, 0.28);
+      color: #fffdfd;
+    }
+    .game-root[data-world="mochi"] .wood-panel {
+      background: #fff9f2;
+      border-color: #8a4d62;
+      border-radius: 14px;
+      box-shadow:
+        inset 0 0 0 2px #ffe0eb,
+        inset 0 0 0 4px #f5bfd2,
+        0 4px 0 rgba(122, 59, 82, 0.24);
+      color: var(--ink);
+    }
+    .game-root[data-world="mochi"] .parchment-box {
+      background: #fffdf9;
+      color: var(--ink);
+      border-color: #d9a3b6;
+      border-radius: 10px;
+      box-shadow: inset 0 1px 0 #ffffff;
+    }
+    .game-root[data-world="mochi"] .farmer-badge {
+      background: rgba(107, 48, 71, 0.74);
+      border-color: #5c243a;
+      border-radius: 10px;
+      color: #fffdfd;
+    }
+    .game-root[data-world="mochi"] .farmer-subtitle {
+      color: #ffe3ee;
+    }
+    .game-root[data-world="mochi"] .portrait-frame {
+      background: #fff8f2;
+      border-color: #7a3b52;
+      border-radius: 8px;
+    }
+    .game-root[data-world="mochi"] .calendar-pill {
+      background: #fffaf5;
+      color: #4a2635;
+      border-color: #7a3b52;
+      border-radius: 999px;
+      box-shadow: inset 0 1px 0 #ffffff, 0 2px 0 rgba(122, 59, 82, 0.25);
+    }
+    .game-root[data-world="mochi"] .gold-pill {
+      background: linear-gradient(180deg, #fff1b3 0%, #ffe07d 100%);
+      color: #54320f;
+      border-color: #8a5614;
+      border-radius: 999px;
+      box-shadow: inset 0 1px 0 #fffbe6, 0 2px 0 rgba(122, 59, 82, 0.25);
+    }
+    .game-root[data-world="mochi"] .season-pip {
+      background: #fce3ec;
+      border-color: #a8647d;
+    }
+    .game-root[data-world="mochi"] .season-pip.filled {
+      background: #73b85a;
+      border-color: #467835;
+    }
+    .game-root[data-world="mochi"] .pixel-btn {
+      background: linear-gradient(180deg, #fff5fa 0%, #ffe3ee 100%);
+      color: #4a2635;
+      border-color: #a8647d;
+      border-radius: 9px;
+      box-shadow: inset 0 2px 0 #ffffff, inset 0 -2px 0 #f2c2d4, 0 2px 0 rgba(122, 59, 82, 0.3);
+    }
+    .game-root[data-world="mochi"] .pixel-btn.wood-dark-btn {
+      background: linear-gradient(180deg, #8c4560 0%, #6b3047 100%);
+      color: #fff8fb;
+      border-color: #4d1f31;
+      box-shadow: inset 0 2px 0 rgba(255, 214, 228, 0.28), inset 0 -2px 0 #4d1f31, 0 2px 0 rgba(77, 31, 49, 0.45);
+    }
+    .game-root[data-world="mochi"] .pixel-btn.gold {
+      background: linear-gradient(180deg, #ffe787 0%, #f5be41 100%);
+      color: #4a2a06;
+      border-color: #8a5614;
+      box-shadow: inset 0 2px 0 #fff8cc, inset 0 -2px 0 #cc8e1d, 0 2px 0 rgba(122, 59, 82, 0.3);
+    }
+    .game-root[data-world="mochi"] .pixel-btn.active,
+    .game-root[data-world="mochi"] .pixel-btn.primary,
+    .game-root[data-world="mochi"] .pixel-btn.synced {
+      background: linear-gradient(180deg, #8fd175 0%, #65ab4c 100%);
+      color: #ffffff;
+      border-color: #3f702d;
+      text-shadow: 0 1px 0 #345e25;
+      box-shadow: inset 0 2px 0 #c5f0b1, inset 0 -2px 0 #468032, 0 2px 0 rgba(63, 112, 45, 0.4);
+    }
+    .game-root[data-world="mochi"] .diff-btn {
+      border-radius: 999px;
+    }
+    .game-root[data-world="mochi"] .board-wrap {
+      background: #b8738b;
+      border-radius: 11px;
+      box-shadow: 0 4px 0 rgba(122, 59, 82, 0.26), inset 0 0 0 2px #8a4d62;
+    }
+    .game-root[data-world="mochi"] .sudoku-grid,
+    .game-root[data-world="mochi"] .box-3x3 {
+      background: #c78ba0;
+    }
+    .game-root[data-world="mochi"] .cell {
+      background: #ffffff;
+      color: #b83264;
+      border-radius: 4px;
+    }
+    .game-root[data-world="mochi"] .cell.given {
+      background: #fceaf0;
+      color: #4a2635;
+    }
+    .game-root[data-world="mochi"] .cell.peer {
+      background: #fff5f8;
+    }
+    .game-root[data-world="mochi"] .cell.given.peer {
+      background: #f8dce6;
+    }
+    .game-root[data-world="mochi"] .cell.selected {
+      background: #fff0a8 !important;
+      box-shadow: inset 0 0 0 3px #e66a94;
+      color: #4a2635;
+    }
+    .game-root[data-world="mochi"] .cell.same-val {
+      background: #dff4cf !important;
+    }
+    .game-root[data-world="mochi"] .note-slot {
+      color: #8c5a6d;
+    }
+    .game-root[data-world="mochi"] .note-slot.note-match-num {
+      background: #f06d9a;
+      color: #ffffff;
+      box-shadow: inset 0 0 0 1px #9e3359;
+    }
+    .game-root[data-world="mochi"] .cell-corner-num {
+      background: rgba(255, 249, 242, 0.94);
+      color: #4a2635;
+      border-color: #c78ba0;
+    }
+    .game-root[data-world="mochi"] .brew-count {
+      background: rgba(138, 77, 98, 0.14);
+      border-color: rgba(138, 77, 98, 0.35);
+      color: #5e2c40;
+    }
+    .game-root[data-world="mochi"] .brew-btn .brew-sub {
+      color: #7a4b5d;
+    }
+    .game-root[data-world="mochi"] .brew-btn.shield-on {
+      background: linear-gradient(180deg, #9ad682 0%, #6fb357 100%);
+      color: #ffffff;
+      border-color: #3f702d;
+    }
+    .game-root[data-world="mochi"] .brew-btn.shield-on .brew-sub,
+    .game-root[data-world="mochi"] .brew-btn.shield-on .brew-count {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+    .game-root[data-world="mochi"] .weather-banner {
+      background: #f2fae9;
+      border-color: #8ec274;
+      color: #345426;
+    }
+    .game-root[data-world="mochi"] .farm-stage {
+      border-color: #709956;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 230, 0.55), transparent 52%),
+        repeating-conic-gradient(var(--grass-tile) 0% 25%, var(--grass-alt) 0% 50%) 50% / 24px 24px;
+    }
+    .game-root[data-world="mochi"] .garden-fence {
+      background: #e8c7a3;
+      border-color: #9c6c46;
+      border-radius: 10px;
+      box-shadow: inset 0 2px 0 #f7dfc2, 0 4px 0 rgba(122, 59, 82, 0.25);
+    }
+    .game-root[data-world="mochi"] .plot-tile {
+      background: #fff6eb;
+      border-color: #d9b28c;
+      border-radius: 8px;
+      color: #7a4b5d;
+    }
+    .game-root[data-world="mochi"] .plot-empty-hint {
+      color: #8a5669;
+    }
+    .game-root[data-world="mochi"] .plot-tile.planted {
+      background: #fff9f2;
+    }
+    .game-root[data-world="mochi"] .plot-tile.mature {
+      border-color: #f06d9a;
+      box-shadow: inset 0 0 0 2px #f06d9a, 0 0 11px rgba(240, 109, 154, 0.45);
+    }
+    .game-root[data-world="mochi"] .plot-badge {
+      background: #6fa857;
+      color: #ffffff;
+      border-radius: 999px;
+    }
+    .game-root[data-world="mochi"] .plot-tile.mature .plot-badge {
+      background: #e85a8a;
+      color: #ffffff;
+    }
+    .game-root[data-world="mochi"] .seed-card {
+      background: #fff5fa;
+      border-color: #d9a3b6;
+      border-radius: 10px;
+      color: #4a2635;
+    }
+    .game-root[data-world="mochi"] .seed-card.selected {
+      background: #ffe3ee;
+      border-color: #d95282;
+      box-shadow: inset 0 0 0 2px #ff9ebb;
+    }
+    .game-root[data-world="mochi"] .seed-brew-chip {
+      background: #eef9e6;
+      border-color: #96c77d;
+      color: #345426;
+    }
+    .game-root[data-world="mochi"] .notice-strip {
+      background: #f9f0ff;
+      border-color: #bfa0db;
+      color: #45265c;
+    }
+    .game-root[data-world="mochi"] .notice-strip.has-ready {
+      background: #fff4d9;
+      border-color: #e6a82e;
+    }
+    .game-root[data-world="mochi"] .notice-strip-top > span:last-child {
+      color: #9e3359 !important;
+    }
+    .game-root[data-world="mochi"] .order-card.ready {
+      background: #fff4d9;
+      border-color: #e6a82e;
+    }
+    .game-root[data-world="mochi"] .order-req.done {
+      color: #427d2d;
+    }
+    .game-root[data-world="mochi"] .villager-chat-box {
+      background: #fff5fa;
+      border-color: #e0b0c2;
+      color: #4a2635;
+    }
+    .game-root[data-world="mochi"] .perk-row {
+      background: #fff7fa;
+      border-color: #e6c2cf;
+      color: #7a4b5d;
+    }
+    .game-root[data-world="mochi"] .perk-row.unlocked {
+      background: #eef9e6;
+      color: #2f5720;
+      border-color: #84bf6b;
+    }
+    .game-root[data-world="mochi"] .npc-portrait {
+      background: #ffe4ef;
+      border-color: #b8738b;
+      border-radius: 8px;
+    }
+    .game-root[data-world="mochi"] .pixel-input {
+      background: #ffffff;
+      color: #4a2635;
+      border-color: #c4889e;
+      border-radius: 8px;
+    }
+    .game-root[data-world="mochi"] .creator-stage {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255, 224, 235, 0.7), transparent 60%),
+        linear-gradient(180deg, #ffe3ee 0%, #d4f0be 100%);
+      border-color: #8a4d62;
+      border-radius: 12px;
+    }
+    .game-root[data-world="mochi"] .phone-tab-btn {
+      background: linear-gradient(180deg, #fff5fa 0%, #ffe3ee 100%);
+      color: #4a2635;
+      border-color: #8a4d62;
+      border-radius: 10px;
+      box-shadow: inset 0 2px 0 #ffffff, inset 0 -2px 0 #f0bfd2, 0 2px 0 rgba(122, 59, 82, 0.3);
+    }
+    .game-root[data-world="mochi"] .phone-tab-btn.active {
+      background: linear-gradient(180deg, #8fd175 0%, #65ab4c 100%);
+      color: #ffffff;
+      border-color: #3f702d;
+    }
+    .game-root[data-world="mochi"] .toast {
+      background: #6b3047;
+      color: #fff8fb;
+      border-color: #ff9ebb;
+      border-radius: 10px;
+    }
+    .game-root[data-world="mochi"] .favorite-quote {
+      background: #ffeef4;
+      border-color: #d98aa6;
+      color: #5c273b;
+    }
+    .game-root[data-world="mochi"] .handbook-table th {
+      background: #ffe4ef;
+      color: #4a2635;
+    }
+    .game-root[data-world="mochi"] .handbook-table td,
+    .game-root[data-world="mochi"] .handbook-table th {
+      border-color: #e0b0c2;
+    }
   </style>
 </head>
 <body>
-  <div id="gameRoot" class="game-root" data-season="spring" data-tab="puzzle">
+  <div id="gameRoot" class="game-root" data-season="spring" data-world="farm" data-tab="puzzle">
     <canvas id="ambientCanvas" aria-hidden="true"></canvas>
 
     <div id="appShell" class="app-shell">
@@ -2008,6 +2738,7 @@
 
         <div class="hud-actions">
           <button id="townBtn" class="pixel-btn gold sm" type="button" title="Village Orders & Townsfolk Relationships">Town <span id="hudTownBadge" class="hud-badge hidden">0</span></button>
+          <button id="cloudSaveBtn" class="pixel-btn wood-dark-btn sm" type="button" title="Sign in with Google to save your farm across devices">Save Farm</button>
           <button id="handbookBtn" class="pixel-btn wood-dark-btn sm" type="button" title="How Harvest Grid plays out over time">Handbook</button>
           <button id="settingsBtn" class="pixel-btn wood-dark-btn sm" type="button" title="Audio, Theme, Controls & iPhone Layout">Settings</button>
         </div>
@@ -2060,7 +2791,7 @@
             <button id="brewCoffeeBtn" class="pixel-btn sm brew-btn" type="button" title="Coffee (from fast 2-day crops): Reveal 1 tile for free without spending Gold">
               <span class="brew-left">
                 <span id="brewCoffeeIcon" class="brew-icon"></span>
-                <span class="brew-copy"><span class="brew-name">Coffee</span><span class="brew-sub">Free Reveal</span></span>
+                <span class="brew-copy"><span id="brewCoffeeName" class="brew-name">Coffee</span><span class="brew-sub">Free Reveal</span></span>
               </span>
               <span id="brewCoffeeCount" class="brew-count">2</span>
             </button>
@@ -2074,7 +2805,7 @@
             <button id="brewClarityBtn" class="pixel-btn sm brew-btn" type="button" title="Clarity Brew (from prized 3-day crops): Auto-fills exact legal pencil notes for the selected 3x3 box">
               <span class="brew-left">
                 <span id="brewClarityIcon" class="brew-icon"></span>
-                <span class="brew-copy"><span class="brew-name">Clarity</span><span class="brew-sub">Box Notes</span></span>
+                <span class="brew-copy"><span id="brewClarityName" class="brew-name">Clarity</span><span class="brew-sub">Box Notes</span></span>
               </span>
               <span id="brewClarityCount" class="brew-count">0</span>
             </button>
@@ -2086,7 +2817,7 @@
           <div class="farm-header">
             <h2 class="section-title">
               <span id="farmTitleIcon"></span>
-              <span>Garden Plot</span>
+              <span id="farmSectionTitle">Garden Plot</span>
             </h2>
             <div style="display:flex; gap:6px;">
               <button id="harvestAllBtn" class="pixel-btn sm gold" type="button" style="display:none;">Harvest All</button>
@@ -2122,7 +2853,7 @@
           <div class="parchment-box seed-pouch">
             <div class="seed-pouch-head">
               <strong id="seedPouchTitle">Spring Seeds</strong>
-              <span>Click empty soil to plant</span>
+              <span id="seedPlantHint">Click empty soil to plant</span>
             </div>
             <div id="seedCards" class="seed-cards"></div>
           </div>
@@ -2137,7 +2868,7 @@
 
           <div class="parchment-box farm-stats-bar">
             <span>Wins: <strong id="statSolved">0</strong></span>
-            <span>Harvested: <strong id="statHarvested">0</strong></span>
+            <span><span id="statHarvestedLabel">Harvested:</span> <strong id="statHarvested">0</strong></span>
             <span>Streak: <strong id="statStreak">0</strong></span>
           </div>
         </aside>
@@ -2146,14 +2877,14 @@
       <!-- IPHONE BOTTOM TAB BAR -->
       <nav class="wood-strip phone-tabs" aria-label="Game views">
         <button id="tabPuzzleBtn" class="phone-tab-btn active" type="button" data-phone-tab="puzzle">
-          <span>Puzzle</span>
+          <span id="tabPuzzleLabel">Puzzle</span>
         </button>
         <button id="tabGardenBtn" class="phone-tab-btn" type="button" data-phone-tab="garden">
-          <span>Garden</span>
+          <span id="tabGardenLabel">Garden</span>
           <span id="phoneRipeBadge" class="phone-tab-badge hidden">0</span>
         </button>
         <button id="tabTownBtn" class="phone-tab-btn" type="button">
-          <span>Town</span>
+          <span id="tabTownLabel">Town</span>
           <span id="phoneTownBadge" class="phone-tab-badge hidden">0</span>
         </button>
       </nav>
@@ -2178,7 +2909,7 @@
               <div id="creatorFarmerPreview" class="creator-preview-farmer"></div>
               <div id="creatorPetPreview" class="creator-preview-pet"></div>
             </div>
-            <div class="parchment-box" style="width:100%; padding:8px; font-size:11.5px; font-weight:800; text-align:center; color:var(--ink-muted);">
+            <div id="creatorPreviewCaption" class="parchment-box" style="width:100%; padding:8px; font-size:11.5px; font-weight:800; text-align:center; color:var(--ink-muted);">
               Your farmer &amp; pet will live beside your Sudoku garden and cheer on every harvest!
             </div>
             <button id="startNewFarmResetBtn" class="pixel-btn sm" type="button" style="display:none; width:100%;">Reset Farm Save</button>
@@ -2187,11 +2918,11 @@
           <div class="creator-form-col">
             <div class="input-row-grid">
               <div class="field-group">
-                <label for="inputFarmerName">Farmer Name</label>
+                <label id="labelFarmerName" for="inputFarmerName">Farmer Name</label>
                 <input id="inputFarmerName" class="pixel-input" type="text" maxlength="14" value="Rowan" placeholder="Rowan" />
               </div>
               <div class="field-group">
-                <label for="inputFarmName">Farm Name</label>
+                <label id="labelFarmName" for="inputFarmName">Farm Name</label>
                 <input id="inputFarmName" class="pixel-input" type="text" maxlength="14" value="Clover" placeholder="Clover" />
               </div>
             </div>
@@ -2244,7 +2975,7 @@
             </div>
 
             <div class="customizer-row">
-              <span class="customizer-label">Pet</span>
+              <span id="labelCreatorPet" class="customizer-label">Pet</span>
               <div class="stepper">
                 <button class="pixel-btn sm" data-step="pet" data-dir="-1" type="button">&lt;</button>
                 <span id="valPet" class="stepper-val">Ginger Cat</span>
@@ -2252,7 +2983,17 @@
               </div>
             </div>
 
-            <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:4px;">
+            <div class="customizer-row">
+              <span class="customizer-label">World Theme</span>
+              <div style="display:flex; gap:5px; flex:1;">
+                <button id="creatorWorldFarmBtn" class="pixel-btn sm active" type="button" style="flex:1; padding:5px 4px;">Cozy Farm</button>
+                <button id="creatorWorldWizardBtn" class="pixel-btn sm" type="button" style="flex:1; padding:5px 4px;">Wizard</button>
+                <button id="creatorWorldMochiBtn" class="pixel-btn sm" type="button" style="flex:1; padding:5px 4px;">Mochi</button>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:4px;">
+              <button id="creatorSignInBtn" class="pixel-btn sm" type="button" title="Sign in with Google to load or save your farm across devices">Sign in with Google</button>
               <button id="confirmFarmerBtn" class="pixel-btn primary" type="button" style="padding:10px 18px; font-size:13.5px;">Start Farming!</button>
             </div>
           </div>
@@ -2269,7 +3010,7 @@
           <h2 id="shopModalTitle" class="modal-title">Village Farm Shop</h2>
           <button id="closeShopBtn" class="pixel-btn sm" type="button">Close</button>
         </div>
-        <p style="margin:0 0 10px; font-size:12px; font-weight:700; color:var(--ink-muted);">
+        <p id="shopModalDesc" style="margin:0 0 10px; font-size:12px; font-weight:700; color:var(--ink-muted);">
           Spruce up your garden plot with cozy farm upgrades! Seasonal seeds can be planted directly from the Seed Pouch below your garden.
         </p>
         <div id="decorShopGrid" class="decor-shop-grid"></div>
@@ -2288,7 +3029,10 @@
         <div id="victorySummaryText" style="font-size:13px; font-weight:800; text-align:center;"></div>
         <div id="victoryFavorite" class="favorite-quote" style="display:none;"></div>
         <div id="shippingLedger" class="parchment-box shipping-ledger"></div>
-        <div style="display:flex; justify-content:center; gap:10px; margin-top:12px; flex-wrap:wrap;">
+        <div id="victoryCloudRow" style="display:flex; justify-content:center; margin-top:10px;">
+          <button id="victorySignInBtn" class="pixel-btn sm" type="button">Sign in with Google to Save Progress</button>
+        </div>
+        <div style="display:flex; justify-content:center; gap:10px; margin-top:10px; flex-wrap:wrap;">
           <button id="victoryNextBtn" class="pixel-btn primary" type="button">Play Next Puzzle</button>
           <button id="victoryFarmBtn" class="pixel-btn gold" type="button">Tend Garden First</button>
         </div>
@@ -2305,10 +3049,10 @@
           <button id="closeHelpBtn" class="pixel-btn sm" type="button">Close</button>
         </div>
         <div class="parchment-box" style="padding:10px; font-size:12px; line-height:1.5; font-weight:700;">
-          <div><strong>Keyboard:</strong> Arrow keys / WASD to move, <code>1-9</code> to place, <code>N</code> for pencil notes, <code>V</code> to toggle Numbers / Farm Icons, <code>H</code> for Garden Hint, <code>U</code> or <code>Ctrl+Z</code> to Undo, <code>Backspace</code> to erase.</div>
-          <div style="margin-top:6px;"><strong>Farm Loop:</strong> Buy &amp; plant seasonal seeds in the 3x3 garden. Every completed Sudoku puzzle earns Gold, advances 1 Day, and grows your crops! Every 4 Days the season turns (Spring → Summer → Fall → Winter).</div>
+          <div id="helpKeyboardLine"><strong>Keyboard:</strong> Arrow keys / WASD to move, <code>1-9</code> to place, <code>N</code> for pencil notes, <code>V</code> to toggle Numbers / Farm Icons, <code>H</code> for Hint, <code>U</code> or <code>Ctrl+Z</code> to Undo, <code>Backspace</code> to erase.</div>
+          <div id="helpLoopLine" style="margin-top:6px;"><strong>Farm Loop:</strong> Buy &amp; plant seasonal seeds in the 3x3 garden. Every completed Sudoku puzzle earns Gold, advances 1 Day, and grows your crops! Every 4 Days the season turns (Spring → Summer → Fall → Winter).</div>
         </div>
-        <h3 style="margin:12px 0 4px; font-size:12.5px; font-weight:900; text-transform:uppercase;">Farm Icon Legend (1–9)</h3>
+        <h3 id="helpLegendTitle" style="margin:12px 0 4px; font-size:12.5px; font-weight:900; text-transform:uppercase;">Farm Icon Legend (1–9)</h3>
         <div id="iconLegendGrid" class="icon-legend-grid"></div>
       </div>
     </div>
@@ -2322,7 +3066,7 @@
           <h2 id="handbookTitle" class="modal-title">Farmer's Handbook — How the Game Plays Out</h2>
           <button id="closeHandbookBtn" class="pixel-btn sm" type="button">Close</button>
         </div>
-        <div class="handbook-doc">
+        <div id="handbookDocBody" class="handbook-doc">
           <div class="parchment-box handbook-section">
             <h3>1. The Daily Loop (1 Puzzle = 1 Day)</h3>
             <p>Every Sudoku puzzle you complete advances the calendar by one full day on your farm:</p>
@@ -2401,11 +3145,22 @@
           <h2 id="phoneMenuTitle" class="modal-title">Settings &amp; Menu</h2>
           <button id="closePhoneMenuBtn" class="pixel-btn sm" type="button">Close</button>
         </div>
+        <div class="parchment-box cloud-account-box">
+          <div class="cloud-account-row">
+            <div class="cloud-account-info">
+              <span id="mCloudStatusTitle" class="cloud-account-title">Cloud Save</span>
+              <span id="mCloudStatusSub" class="cloud-account-sub">Sign in with Google to sync your farm</span>
+            </div>
+            <button id="mCloudAuthBtn" class="pixel-btn sm gold" type="button">Sign In</button>
+          </div>
+          <a id="openStandaloneSignInLink" class="cloud-fallback-link hidden" href="#" target="_blank" rel="noopener noreferrer">Open in Browser to Sign In</a>
+        </div>
         <div class="phone-menu-list">
+          <button id="mWorldThemeBtn" class="pixel-btn gold" type="button"><span>World Theme</span><strong id="mWorldThemeVal">Cozy Farm</strong></button>
           <button id="mSfxToggleBtn" class="pixel-btn" type="button"><span>Sound Effects</span><strong id="mSfxVal">On</strong></button>
           <button id="mMusicToggleBtn" class="pixel-btn" type="button"><span>Seasonal Music</span><strong id="mMusicVal">Off</strong></button>
           <button id="mThemeCycleBtn" class="pixel-btn" type="button"><span>Season Theme</span><strong id="mThemeVal">Auto</strong></button>
-          <button id="mHandbookBtn" class="pixel-btn gold" type="button"><span>Farmer's Handbook</span><span>Read &gt;</span></button>
+          <button id="mHandbookBtn" class="pixel-btn" type="button"><span id="mHandbookLabel">Farmer's Handbook</span><span>Read &gt;</span></button>
           <button id="mHelpBtn" class="pixel-btn" type="button"><span>Controls &amp; Icon Legend</span><span>View &gt;</span></button>
           <button id="mLayoutToggleBtn" class="pixel-btn" type="button"><span>Layout Mode</span><strong id="mLayoutVal">iPhone Preview</strong></button>
         </div>
@@ -2423,13 +3178,13 @@
         </div>
 
         <h3 class="town-section-head">
-          <span>Active Harvest Orders</span>
+          <span id="townOrdersHead">Active Harvest Orders</span>
           <span id="townOrdersSubtitle" style="font-size:11px; color:var(--ink-muted); font-weight:800;">Complete goals to earn Gold &amp; Hearts</span>
         </h3>
         <div id="ordersGrid" class="orders-grid"></div>
 
         <h3 class="town-section-head">
-          <span>Townsfolk &amp; Friendships</span>
+          <span id="townNeighborsHead">Townsfolk &amp; Friendships</span>
           <span style="font-size:11px; color:var(--ink-muted); font-weight:800;">Chat daily (+½ ♥) · Deliver orders (+1 ♥)</span>
         </h3>
         <div id="villagerGrid" class="villager-grid"></div>
@@ -2439,6 +3194,7 @@
     <div id="toastStack" class="toast-stack" aria-live="polite"></div>
   </div>
 
+  <script src="/cloud-sync.js"></script>
   <script>
   (() => {
     "use strict";
@@ -2644,16 +3400,20 @@
       { name: "Meadow Tunic",  shirt: "#569e4f", overall: "#6e4e35", overallLo: "#4d3421", strap: "#d6b05c" },
       { name: "Honey Sweater", shirt: "#e6aa35", overall: "#524670", overallLo: "#382f4f", strap: "#fae28c" },
       { name: "Berry Vest",    shirt: "#f5e9d3", overall: "#8c3d69", overallLo: "#612547", strap: "#e6b85c" },
-      { name: "Cream Apron",   shirt: "#4c8899", overall: "#efe2c4", overallLo: "#ccb892", strap: "#8f552b" }
+      { name: "Cream Apron",   shirt: "#4c8899", overall: "#efe2c4", overallLo: "#ccb892", strap: "#8f552b" },
+      { name: "Midnight Robe", shirt: "#364685", overall: "#1e2752", overallLo: "#121836", strap: "#f2c96b" },
+      { name: "Sakura Kimono", shirt: "#ff9ebb", overall: "#fff5f8", overallLo: "#d9a3b6", strap: "#8a4d62" }
     ];
 
-    const HATS = ["None", "Straw Hat", "Red Beanie", "Flower Crown", "Hair Bow", "Round Glasses", "Cowboy Hat"];
+    const HATS = ["None", "Straw Hat", "Red Beanie", "Flower Crown", "Hair Bow", "Round Glasses", "Cowboy Hat", "Wizard Hat", "Kitsune Mask"];
 
     const PETS = [
-      { id: "ginger_cat", name: "Ginger Cat",    kind: "cat", body: "#e88b3a", shade: "#bd631e", accent: "#fff1d6", nose: "#e37888" },
-      { id: "tux_cat",    name: "Tuxedo Cat",    kind: "cat", body: "#323442", shade: "#1f202b", accent: "#f5f4f0", nose: "#e37888" },
-      { id: "golden_dog", name: "Golden Pup",    kind: "dog", body: "#e3b354", shade: "#b8862e", accent: "#faecc8", nose: "#3b2314" },
-      { id: "choco_dog",  name: "Chocolate Pup", kind: "dog", body: "#7c4b2b", shade: "#573119", accent: "#c79468", nose: "#2b160a" }
+      { id: "ginger_cat",  name: "Ginger Cat",    kind: "cat",   body: "#e88b3a", shade: "#bd631e", accent: "#fff1d6", nose: "#e37888" },
+      { id: "tux_cat",     name: "Tuxedo Cat",    kind: "cat",   body: "#323442", shade: "#1f202b", accent: "#f5f4f0", nose: "#e37888" },
+      { id: "golden_dog",  name: "Golden Pup",    kind: "dog",   body: "#e3b354", shade: "#b8862e", accent: "#faecc8", nose: "#3b2314" },
+      { id: "choco_dog",   name: "Chocolate Pup", kind: "dog",   body: "#7c4b2b", shade: "#573119", accent: "#c79468", nose: "#2b160a" },
+      { id: "star_owl",    name: "Starlight Owl", kind: "owl",   body: "#6c80bd", shade: "#42538a", accent: "#d7e2ff", nose: "#f5b841" },
+      { id: "mochi_bunny", name: "Mochi Bunny",   kind: "bunny", body: "#fff9fb", shade: "#e0c4d0", accent: "#ffacc7", nose: "#e85a84" }
     ];
 
     /* =========================================================================
@@ -3199,8 +3959,1452 @@
           ".kkkkkkkkkkkkkk.",
           "................"
         ]
+      },
+      /* Wizard Apothecary Glowing Potions, Reagents & Curios */
+      wiz_elixir: {
+        pal: { k: "#11162b", c: "#c9924d", g: "#f5c451", G: "#fff1a6", a: "#d4831f", w: "#d9ecff" },
+        rows: [
+          "......kkkk......",
+          "......kcck......",
+          ".....kwwwwk.....",
+          "......kwwk......",
+          ".....kwwwwk.....",
+          "....kwGGGGwk....",
+          "...kwGgggggwk...",
+          "...kwGggggawk...",
+          "...kwggGggawk...",
+          "...kwggggaaak...",
+          "....kggaaaak....",
+          ".....kaaaak.....",
+          "......kkkk......",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      wiz_tonic: {
+        pal: { k: "#0d1a1f", c: "#cfa559", e: "#4ee0a6", E: "#b5ffe3", d: "#1f996e", w: "#d9f7ff" },
+        rows: [
+          "......kkkk......",
+          "......kcck......",
+          ".....kwwwwk.....",
+          "......kwwk......",
+          "....kkwwwwkk....",
+          "...kwEEEEEEwk...",
+          "...kwEeeeeewk...",
+          "...kwEeeEedwk...",
+          "....kweeeddk....",
+          "....kweedddk....",
+          ".....kedddk.....",
+          "......kddk......",
+          ".......kk.......",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      wiz_draught: {
+        pal: { k: "#14102b", c: "#cfa559", p: "#b374ff", P: "#e8d1ff", d: "#6f3cc2", w: "#e2e6ff" },
+        rows: [
+          "......kkkk......",
+          "......kcck......",
+          ".....kwwwwk.....",
+          "......kwwk......",
+          ".....kwwwwk.....",
+          "....kwPPPPwk....",
+          "...kwPpppppwk...",
+          "..kwPppPpppdwk..",
+          "..kwppppppddwk..",
+          "...kwpppdddwk...",
+          "....kpdddddk....",
+          ".....kddddk.....",
+          "......kkkk......",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      wiz_seed: {
+        pal: { k: "#0d1529", t: "#74f0dc", T: "#d4fff8", g: "#f2c96b" },
+        rows: [
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          ".......kk.......",
+          "......kTtk......",
+          ".....kTtgk......",
+          ".....ktttk......",
+          "......kkk.......",
+          "....kk...kk.....",
+          "...kTtk.kTtk....",
+          "....kk...kk.....",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      wiz_sprout: {
+        pal: { k: "#0c1c24", t: "#5cd9c6", T: "#b5fff3", d: "#298c80", g: "#f2c96b" },
+        rows: [
+          "................",
+          "................",
+          ".......kk.......",
+          "......kggk......",
+          ".......kk.......",
+          "...kkk....kkk...",
+          "..kTTtk..ktTTk..",
+          "..ktttktkttttk..",
+          "...kkdtkktdkk...",
+          "......kddk......",
+          "......kddk......",
+          ".....kddddk.....",
+          "......kkkk......",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      wiz_bud: {
+        pal: { k: "#11162b", t: "#64e3cf", T: "#ccfff6", p: "#c48aff", P: "#f0dbff", g: "#f5c851" },
+        rows: [
+          "......kkkk......",
+          ".....kPPPPk.....",
+          "....kPppppPk....",
+          "....kppggppk....",
+          ".....kppppk.....",
+          "...kk.kTTk.kk...",
+          "..kTTtkttkTTtk..",
+          "...kttttttttk...",
+          "....kkttttkk....",
+          "......kttk......",
+          "......kttk......",
+          ".....kttttk.....",
+          "......kkkk......",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      wiz_moonroot: {
+        pal: { k: "#0c172b", t: "#74f0dc", T: "#dcfff9", d: "#2d9c92", g: "#f2c96b" },
+        rows: [
+          ".....kk..kk.....",
+          "....kTTkkTTk....",
+          "...ktttggtttk...",
+          "....kkttttkk....",
+          ".....kTTTTk.....",
+          "....kTTttttk....",
+          "....kTttttdk....",
+          "....kttttddk....",
+          ".....kttddk.....",
+          ".....kttddk.....",
+          "......ktdk......",
+          "......kddk......",
+          ".......kk.......",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      wiz_emberberry: {
+        pal: { k: "#26101b", r: "#ff5c72", R: "#ffb3bd", g: "#ffd25a", d: "#ad223e", l: "#5ce0b8" },
+        rows: [
+          "......kkkk......",
+          "....kkllllkk....",
+          ".....kllllk.....",
+          "....kkRRRRkk....",
+          "...kRRrrrrrrk...",
+          "..kRrrggrrrddk..",
+          "..krrrgrrrrddk..",
+          "..krrrrrrrrddk..",
+          "...krrrrrrddk...",
+          "....krrrrddk....",
+          ".....krrddk.....",
+          "......kkkk......",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      wiz_lotus: {
+        pal: { k: "#17112e", p: "#c58aff", P: "#f2e0ff", t: "#74f0dc", g: "#ffe27a", d: "#7a44c2" },
+        rows: [
+          "......kkkk......",
+          ".....kPPPPk.....",
+          "..kkkPppppPkkk..",
+          ".kPPppggggppPPk.",
+          ".kPpppggggpppPk.",
+          "..kppddddddppk..",
+          "..kkTTTTTTTTkk..",
+          ".kTTttttttttTTk.",
+          "..kttttttttttk..",
+          "...kkttttttkk...",
+          ".....kkkkkk.....",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      wiz_starberry: {
+        pal: { k: "#0f1530", b: "#6ea8ff", B: "#d1e5ff", g: "#ffe27a", d: "#365eb8", l: "#64e3cf" },
+        rows: [
+          "......kkkk......",
+          ".....kllllk.....",
+          "....kkBBBBkk....",
+          "...kBBbbbbbbk...",
+          "..kBbbgbbgbbdk..",
+          "..kbbbbggbbbdk..",
+          "..kbbbgbbgbbdk..",
+          "...kbbbbbbbdk...",
+          "....kbbbbbdk....",
+          ".....kkddkk.....",
+          ".......kk.......",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      wiz_sunorb: {
+        pal: { k: "#291a08", g: "#ffd45c", G: "#fff5bd", o: "#e09124", a: "#a85c10" },
+        rows: [
+          "......kkkk......",
+          "....kkGGGGkk....",
+          "...kGGggggggk...",
+          "..kGGggggggook..",
+          "..kGggGGGGgook..",
+          "..kGggGGGGgook..",
+          "..kGggggggoook..",
+          "..kggggggoooak..",
+          "...kggggoooak...",
+          "....kkoooakk....",
+          "......kkkk......",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      wiz_phoenix: {
+        pal: { k: "#2b0d14", r: "#ff5c47", R: "#ffb099", g: "#ffe066", G: "#fff7c2", d: "#b52424" },
+        rows: [
+          ".......kk.......",
+          "......kGGk......",
+          ".....kGggGk.....",
+          "....kRrrrrRk....",
+          "...kRrrGGrrdk...",
+          "..kRrrGggGrrdk..",
+          "..krrGgggggrdk..",
+          "...krrggggddk...",
+          "....krrggddk....",
+          ".....krrddk.....",
+          "......kddk......",
+          ".......kk.......",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      wiz_hexberry: {
+        pal: { k: "#1e0d2b", m: "#e066ff", M: "#f7c7ff", d: "#8c2eb5", l: "#64e3cf" },
+        rows: [
+          ".....kkkkkk.....",
+          "....kllllllk....",
+          "...kkMMkkMMkk...",
+          "..kMMmmkkMMmmk..",
+          "..kMmmmddMmmmkk.",
+          "..kmmmddddmmmdk.",
+          "...kmmddddmmdk..",
+          "....kkMMmmkk....",
+          "....kMmmmmddk...",
+          ".....kmmmddk....",
+          "......kkkkk.....",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      wiz_wispgourd: {
+        pal: { k: "#0d1b26", t: "#64e3cf", T: "#d4fff8", d: "#278580", g: "#ffe27a" },
+        rows: [
+          "......kkkk......",
+          "......kggk......",
+          "....kkTTTTkk....",
+          "...kTTttttTTk...",
+          "..kTttgttgttdk..",
+          "..kTttgttgttdk..",
+          "..ktttttttttddk.",
+          "..kttggggtttddk.",
+          "...ktttttttddk..",
+          "....kkdddddkk...",
+          "......kkkkk.....",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      wiz_dragonbloom: {
+        pal: { k: "#260d18", r: "#ff4778", R: "#ffb3c9", g: "#ffe066", d: "#9e1c47", l: "#5ce0b8" },
+        rows: [
+          "....kk....kk....",
+          "...kRRk..kRRk...",
+          "..kRrrRkkRrrRk..",
+          "..krrrgggggrrk..",
+          "...krrgggggrk...",
+          "..kRrrgggggrRk..",
+          "...krrdddddrk...",
+          "....kkllllkk....",
+          ".....kllllk.....",
+          "......kllk......",
+          "......kllk......",
+          ".......kk.......",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      wiz_frostbulb: {
+        pal: { k: "#0e1d36", c: "#8cd8ff", C: "#e8f8ff", d: "#3f8ec9", g: "#ffe999" },
+        rows: [
+          ".....kk..kk.....",
+          "....kCCkkCCk....",
+          "...kcccggccck...",
+          "....kkcccckk....",
+          ".....kCCCCk.....",
+          "....kCCcccck....",
+          "....kCccccdk....",
+          "....kccccddk....",
+          ".....kccddk.....",
+          "......kcdk......",
+          "......kddk......",
+          ".......kk.......",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      wiz_astralplum: {
+        pal: { k: "#131033", i: "#7e74ff", I: "#cfc9ff", g: "#ffe27a", d: "#443aa8", l: "#74f0dc" },
+        rows: [
+          "......kkkk......",
+          ".....kllllk.....",
+          "....kkIIIIkk....",
+          "...kIIiiiiiik...",
+          "..kIiiigiiiidk..",
+          "..kiiiiiiiigdk..",
+          "..kiiiiiiiiiidk.",
+          "...kiiiiiiiddk..",
+          "....kiiiiiddk...",
+          ".....kkdddkk....",
+          ".......kkk......",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      wiz_cometshard: {
+        pal: { k: "#0d1a2e", t: "#74f0dc", T: "#e6fffb", g: "#ffe27a", b: "#5fa8ff" },
+        rows: [
+          ".......kk.......",
+          "......kTTk......",
+          ".....kTTttk.....",
+          "....kTTttggk....",
+          "...kTTttggbbk...",
+          "...kTtttggbbk...",
+          "....ktttbbbk....",
+          ".....kttbbk.....",
+          "......ktbk......",
+          ".......kk.......",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      wiz_broom: {
+        pal: { k: "#171124", w: "#b57b42", W: "#deaa68", g: "#f5c851", s: "#d9b066", S: "#f5dc9d" },
+        rows: [
+          "...........kk...",
+          "..........kWWk..",
+          ".........kWwk...",
+          "........kWwk....",
+          ".......kWwk.....",
+          "......kWwk......",
+          ".....kggk.......",
+          "....kggk........",
+          "...kSSSk........",
+          "..kSSsssk.......",
+          ".kSSssssk.......",
+          ".ksssssk........",
+          "..kkkkk.........",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      wiz_astrolabe: {
+        pal: { k: "#171429", g: "#f2c96b", G: "#fff2b8", o: "#b88428", t: "#74f0dc" },
+        rows: [
+          "......kkkk......",
+          "....kkGGGGkk....",
+          "...kGgkkkgGgk...",
+          "..kGgktttkggok..",
+          "..kggktGtkggok..",
+          "..kggktttkggok..",
+          "...kgkkkkggok...",
+          "....kkoooook....",
+          "......kook......",
+          ".....koooook....",
+          "....kkkkkkkk....",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      wiz_cauldron: {
+        pal: { k: "#0c1020", m: "#454e70", M: "#6f7aa3", t: "#74f0dc", T: "#d4fff8" },
+        rows: [
+          ".....kk..kk.....",
+          "....kTtkkTtk....",
+          "...kkTTTTTTkk...",
+          "..kMMttttttMMk..",
+          "..kMMMMMMMMMMk..",
+          "..kMmmmmmmmmmk..",
+          "..kMmmmmmmmmmk..",
+          "..kmmmmmmmmmmk..",
+          "...kmmmmmmmmk...",
+          "....kmmkkmmk....",
+          "....kkk..kkk....",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      wiz_orb: {
+        pal: { k: "#111429", p: "#b374ff", P: "#efe0ff", t: "#74f0dc", g: "#cfa559" },
+        rows: [
+          ".....kkkkkk.....",
+          "...kkPPPPPPkk...",
+          "..kPPppppppppk..",
+          "..kPpppttttppk..",
+          "..kppptttttppk..",
+          "..kppppppppppk..",
+          "...kkppppppkk...",
+          ".....kkggkk.....",
+          "....kggggggk....",
+          "...kkkkkkkkkk...",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      wiz_spire: {
+        pal: { k: "#0d1226", g: "#f2c96b", G: "#fff2b8", b: "#384c85", B: "#5a72b5", t: "#74f0dc" },
+        rows: [
+          ".......kk.......",
+          "......kGGk......",
+          "......kggk......",
+          ".....kBBBBk.....",
+          "....kBBbbbbk....",
+          "...kBBbbbbbbk...",
+          "....kBbtbbbk....",
+          "....kBbttbbk....",
+          "....kBbbbbbk....",
+          "...kBBbtbbbbk...",
+          "...kBbbbbbbbk...",
+          "..kggggggggggk..",
+          "..kkkkkkkkkkkk..",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      // --- MOCHI TEA HOUSE (WAGASHI) SPRITES ---
+      mochi_dough: {
+        pal: { k: "#6e3e4d", w: "#fff8f2", s: "#f0dce3", b: "#d9a973", B: "#b57d47" },
+        rows: [
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          ".....kkkkkk.....",
+          "...kkwwwwwwkk...",
+          "..kwwwwwwwwwwk..",
+          "..kwwwwwsssswk..",
+          "..kssssssssssk..",
+          ".kkbbbbbbbbbbkk.",
+          ".kBBBBBBBBBBBBk.",
+          "..kkkkkkkkkkkk..",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      mochi_steam: {
+        pal: { k: "#6e3e4d", w: "#ffffff", c: "#ffe3ee", b: "#e3b57d", B: "#b88248", d: "#8c5b2b" },
+        rows: [
+          ".....k....k.....",
+          "....kwk..kwk....",
+          ".....k..kwk.....",
+          "....kwk..k......",
+          "...kkkkkkkkkk...",
+          "..kbbbbbbbbbbk..",
+          "..kBbbbbbbbbBk..",
+          "..kddddddddddk..",
+          "..kbbbbbbbbbbk..",
+          "..kBbbbbbbbbBk..",
+          "..kddddddddddk..",
+          "...kkkkkkkkkk...",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      mochi_shape: {
+        pal: { k: "#6e3e4d", p: "#ffb3cc", P: "#ffe8f0", w: "#fffaf5", g: "#7bc462", G: "#51943c" },
+        rows: [
+          "................",
+          "................",
+          ".....kk..kk.....",
+          "....kggkkggk....",
+          "...kkPPPPPPkk...",
+          "..kPPppppppPPk..",
+          "..kPppwwwwppPk..",
+          "..kppwwwwwwppk..",
+          "..kppppppppppk..",
+          "...kGGppppGGk...",
+          "....kkGGGGkk....",
+          "......kkkk......",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      mochi_matcha: {
+        pal: { k: "#3a252e", g: "#8fd46e", G: "#d6f7be", d: "#53993b", c: "#f7ece1", s: "#d4bfb0", b: "#cfa063" },
+        rows: [
+          "..........kk....",
+          ".........kbbk...",
+          "........kbbk....",
+          "...kkkkkkbkkk...",
+          "..kGGggggggGGk..",
+          "..kGggddddggGk..",
+          "..kccccccccssk..",
+          "..kccccccccssk..",
+          "...kccccccssk...",
+          "....kssssssk....",
+          ".....kkkkkk.....",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      mochi_yuzu: {
+        pal: { k: "#522d39", y: "#ffd954", Y: "#fff3b0", o: "#eb9e23", w: "#fff7ed", s: "#e3c5b3" },
+        rows: [
+          "......k..k......",
+          ".....kwkkwk.....",
+          "......k..k......",
+          "...kkkkkkkkkk...",
+          "..kYYyyyyyyYYk..",
+          "..kYyyoooooyYk..",
+          "..kwwwwwwwwssk..",
+          "..kwwwwwwwwssk..",
+          "...kwwwwwwssk...",
+          "....kssssssk....",
+          ".....kkkkkk.....",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      mochi_sencha: {
+        pal: { k: "#2d4238", t: "#98d9b6", T: "#d9fae8", d: "#5da37f", g: "#f5c851" },
+        rows: [
+          "......kkkk......",
+          ".....kggggk.....",
+          "....kkTTTTkk....",
+          "..kkTTTTTTTTkk..",
+          ".kttTttttttddkk.",
+          ".ktkTttttttddtk.",
+          "..k.kttttttddk..",
+          "....kttttdddk...",
+          ".....kdddddk....",
+          "......kkkkk.....",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      mochi_sakura: {
+        pal: { k: "#5e293b", p: "#ffa6c4", P: "#ffe0ec", d: "#e36d97", g: "#6ebf58", G: "#478f36", y: "#ffe066" },
+        rows: [
+          "................",
+          "....kkkkkkkk....",
+          "...kPPppppPPk...",
+          "..kPpppPPpppPk..",
+          "..kppppypppppdk.",
+          ".kkggggggggggdk.",
+          ".kggGggggggGggk.",
+          ".kggGggggggGggk.",
+          "..kGGGGGGGGGGk..",
+          "...kkkkkkkkkk...",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      mochi_ichigo: {
+        pal: { k: "#5e293b", r: "#f03e65", R: "#ff8ca6", g: "#65bd4f", w: "#fff8fa", s: "#f5d3df", p: "#ffa6c4" },
+        rows: [
+          "......kkkk......",
+          ".....kggggk.....",
+          "....kRRrrrRk....",
+          "...kRrrrrrrRk...",
+          "..kkwwwwwwwwkk..",
+          "..kwwwwwwwwwwk..",
+          "..kwwkwwwwkwwk..",
+          "..kwpwwwwwwpwk..",
+          "..kwwsssssswwk..",
+          "...kksssssskk...",
+          ".....kkkkkk.....",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      mochi_dango: {
+        pal: { k: "#5c3340", p: "#ff9ebb", P: "#ffd9e6", w: "#fffbf5", s: "#ebd5dc", g: "#8dd16f", G: "#cbf2b8", b: "#c4925a" },
+        rows: [
+          "......kkkk......",
+          ".....kPPppk.....",
+          ".....kppppk.....",
+          "......kkkk......",
+          ".....kwwwwk.....",
+          ".....kwwssk.....",
+          "......kkkk......",
+          ".....kGGggk.....",
+          ".....kggggk.....",
+          "......kbbk......",
+          "......kbbk......",
+          "......kbbk......",
+          ".......kk.......",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      mochi_raindrop: {
+        pal: { k: "#3a5b7a", c: "#b8ebff", C: "#ffffff", b: "#7ec8f2", o: "#b8732a", y: "#e8ba66" },
+        rows: [
+          "................",
+          ".....kkkkkk.....",
+          "...kkCCCCCCkk...",
+          "..kCCccccccbbk..",
+          "..kCccCccccbbk..",
+          "..kccccccccbbk..",
+          "..kcccbbbbbbbk..",
+          "..kbbbooooobkk..",
+          ".kkoyyyyyyyyoKk.".replace("K", "k"),
+          "..kkkkkkkkkkkk..",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      mochi_melon: {
+        pal: { k: "#365e32", g: "#9be37d", G: "#d9ffbf", d: "#61ab49", w: "#fffbf0", o: "#ffad5c" },
+        rows: [
+          "................",
+          ".....kkkkkk.....",
+          "...kkGGGGGGkk...",
+          "..kGGggGgggGGk..",
+          "..kGggwwwwggdk..",
+          "..kggwoooowgdk..",
+          "..kggwoooowgdk..",
+          "..kgggwwwwggdk..",
+          "...kggddddgdk...",
+          "....kkkkkkkk....",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      mochi_kakigori: {
+        pal: { k: "#4a3b52", y: "#ffe05c", Y: "#fff8c2", o: "#f7a528", b: "#7ec8f2", B: "#4b95c9" },
+        rows: [
+          "......kkkk......",
+          ".....kYYYYk.....",
+          "....kYYyyYYk....",
+          "...kYyyyyyyyK...".replace("K", "k"),
+          "..kYyyoooooyyk..",
+          "..kyyooooooooyk.",
+          "..kkkkkkkkkkkk..",
+          "..kbbbbbbbbbbk..",
+          "...kbbBBBBbbk...",
+          "....kBBBBBBk....",
+          ".....kkkkkk.....",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      mochi_warabi: {
+        pal: { k: "#5c3518", y: "#e8b458", Y: "#fae09b", d: "#b87f2c", g: "#73b85a" },
+        rows: [
+          "................",
+          ".....kkkkk......",
+          "....kYYYYdk.....",
+          "....kyyyyydk....",
+          "..kkkyydddkkk...",
+          ".kYYYYdkkYYYYk..",
+          ".kyyyydkkyyyydk.",
+          ".kyydddkkyydddk.",
+          "..kkkkkkggggkk..",
+          "..kggggggggggk..",
+          "...kkkkkkkkkk...",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      mochi_manju: {
+        pal: { k: "#4f2710", o: "#c9742c", O: "#f0a956", d: "#8c4614", c: "#fae4b8", y: "#fff5d1" },
+        rows: [
+          "................",
+          "....kkkkkkkk....",
+          "...kOOooooOOk...",
+          "..kOoyooooyOOk..",
+          "..kooooooooooDk.".replace("D", "d"),
+          "..koooooooooodk.",
+          "..kccccccccdddk.",
+          "..kccccccccdddk.",
+          "...kdddddddddk..",
+          "....kkkkkkkkk...",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      mochi_tsukimi: {
+        pal: { k: "#523240", w: "#fffbf5", s: "#e8d5de", b: "#c48b52", B: "#8f5d2c", y: "#ffe066" },
+        rows: [
+          "......kkkk......",
+          ".....kwwwwk.....",
+          "....kkwwsskk....",
+          "...kwwwwwwwwk...",
+          "..kkwwsswwsskk..",
+          "..kwwwwwwwwwwk..",
+          "..kwwsswwsswwk..",
+          ".kkkkkkkkkkkkkk.",
+          ".kbbbbbbbbbbbbk.",
+          "...kBBBBBBBBk...",
+          "...kBbbbbbbBk...",
+          "...kkkkkkkkkk...",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      mochi_sesame: {
+        pal: { k: "#1f1b24", g: "#5e576b", G: "#9b93a8", w: "#f2edf7", d: "#383242" },
+        rows: [
+          "................",
+          "....kkkkkkkk....",
+          "...kGGggggGGk...",
+          "..kGggwwwwggGk..",
+          "..kggwddddwggk..",
+          "..kggdggggdggk..",
+          "..kggddwwddggk..",
+          "..kgggddddgggk..",
+          "...kddddddddk...",
+          "....kkkkkkkk....",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      mochi_ume: {
+        pal: { k: "#63223a", p: "#ff85ad", P: "#ffd6e4", d: "#d94c7a", y: "#ffe066" },
+        rows: [
+          ".....kk..kk.....",
+          "....kPPkkPPk....",
+          "..kkPppPPppPkk..",
+          ".kPPppppppppPPk.",
+          ".kPpppyyyypppPk.",
+          "..kpppyyyyppdk..",
+          "..kPPppppppddk..",
+          "...kppdddddpk...",
+          "....kkddddkk....",
+          "......kkkk......",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      mochi_snowbunny: {
+        pal: { k: "#593b47", w: "#ffffff", s: "#e8d8e0", g: "#6ec458", r: "#eb3b5a", p: "#ffa6c4" },
+        rows: [
+          "....kk....kk....",
+          "...kggk..kggk...",
+          "...kggkkkkggk...",
+          "..kwwwwwwwwwwk..",
+          "..kwwwwwwwwwwk..",
+          "..kwwrwwwwrwwk..",
+          "..kwpwwwwwwpwk..",
+          "..kwwwwwwwwwwk..",
+          "..kwwsssssswwk..",
+          "...kksssssskk...",
+          ".....kkkkkk.....",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      mochi_lantern: {
+        pal: { k: "#4a1c28", r: "#f04d6c", R: "#ff9eb0", y: "#ffe885", g: "#d99e26" },
+        rows: [
+          ".......kk.......",
+          "......kggk......",
+          "....kkkkkkkk....",
+          "...kRRrrrrRRk...",
+          "..kRrrryyrrrRk..",
+          "..krrryyyyrrrk..",
+          "..kRRrryyrrRRk..",
+          "..krrrrrrrrrrk..",
+          "...krrrrrrrrk...",
+          "....kkkkkkkk....",
+          "......kggk......",
+          "......kyyk......",
+          ".......kk.......",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      mochi_neko: {
+        pal: { k: "#4a2a33", w: "#fffaf5", s: "#e6d2d8", r: "#e8435e", y: "#ffd447", p: "#ffa6c4" },
+        rows: [
+          "...kk......kk...",
+          "..kwwk....kwwk..",
+          "..kwpkkkkkkpwk..",
+          "..kwwwwwwwwwwk..",
+          "..kwwkwwwwkwwk..",
+          "..kwwwwpwwwwwk..",
+          "...krrrrrrrrk...",
+          "..kkwwyyyywwkk..",
+          "..kwkwwyywwk.k..",
+          "..kwwswwwwswk...",
+          "...kssssssssk...",
+          "....kkkkkkkk....",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      mochi_steamer: {
+        pal: { k: "#54321c", b: "#e6b87d", B: "#c28b4c", d: "#8c5b2b", w: "#ffffff" },
+        rows: [
+          ".....k...k......",
+          "....kwk.kwk.....",
+          "...kkkkkkkkkk...",
+          "..kbbbbbbbbbbk..",
+          "..kddddddddddk..",
+          "..kBbbbbbbbbBk..",
+          "..kddddddddddk..",
+          "..kbbbbbbbbbbk..",
+          "..kBbbbbbbbbBk..",
+          "..kddddddddddk..",
+          "...kkkkkkkkkk...",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      mochi_daruma: {
+        pal: { k: "#42151f", r: "#e63950", R: "#ff8293", w: "#fff5e6", y: "#ffd447" },
+        rows: [
+          ".....kkkkkk.....",
+          "...kkRRrrRRkk...",
+          "..kRRrwwwwrRRk..",
+          "..krrwkwwkwrrk..",
+          "..krrwwwwwwrrk..",
+          "..krrrkwwkrrrk..",
+          "..krrrryyrrrrk..",
+          "..krrryyyyrrrk..",
+          "...krrrrrrrrk...",
+          "....kkkkkkkk....",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
+      },
+      mochi_pagoda: {
+        pal: { k: "#4a1c28", g: "#f5c84c", G: "#fff2a8", r: "#e0465e", w: "#fff8f0" },
+        rows: [
+          ".......kk.......",
+          "......kGGk......",
+          "....kkggggkk....",
+          "..kkGGGGGGGGkk..",
+          "....krrwwrrk....",
+          "...kkggggggkk...",
+          ".kkGGGGGGGGGGkk.",
+          "...krrrwwrrrk...",
+          "..kkggggggggkk..",
+          "..krrrwwwwrrrk..",
+          "..krrrrrrrrrrk..",
+          "..kkkkkkkkkkkk..",
+          "................",
+          "................",
+          "................",
+          "................"
+        ]
       }
     };
+
+    const WIZARD_SKIN = {
+      crops: {
+        parsnip:     { name: "Moonroot",     sprite: "wiz_moonroot" },
+        strawberry:  { name: "Ember Berry",  sprite: "wiz_emberberry" },
+        cauliflower: { name: "Crystal Lotus",sprite: "wiz_lotus" },
+        blueberry:   { name: "Starberry",    sprite: "wiz_starberry" },
+        melon:       { name: "Sun Orb",      sprite: "wiz_sunorb" },
+        sunfruit:    { name: "Phoenix Pod",  sprite: "wiz_phoenix" },
+        cranberry:   { name: "Hex Berry",    sprite: "wiz_hexberry" },
+        pumpkin:     { name: "Wisp Gourd",   sprite: "wiz_wispgourd" },
+        rubyberry:   { name: "Dragon Bloom", sprite: "wiz_dragonbloom" },
+        frostturnip: { name: "Frost Bulb",   sprite: "wiz_frostbulb" },
+        frostplum:   { name: "Astral Plum",  sprite: "wiz_astralplum" },
+        iceberry:    { name: "Comet Shard",  sprite: "wiz_cometshard" }
+      },
+      brews: {
+        coffee:  { name: "Sight Elixir", short: "Elixir",  sprite: "wiz_elixir" },
+        tea:     { name: "Aegis Tonic",  short: "Tonic",   sprite: "wiz_tonic" },
+        clarity: { name: "Mind Draught", short: "Draught", sprite: "wiz_draught" }
+      },
+      diffs: {
+        sprout:  "Novice",
+        farmer:  "Adept",
+        artisan: "Enchanter",
+        master:  "Archmage"
+      },
+      weathers: {
+        sunny:  { name: "Candlelit Sky",    bonus: "+10g on first 3x3 box" },
+        rainy:  { name: "Starfall Shower",  bonus: "0 mistakes = +1 extra growth day!" },
+        breezy: { name: "Arcane Breeze",    bonus: "+15g on every completed 3x3 box" },
+        lucky:  { name: "Comet Alignment",  bonus: "+25% Gold on all reagents gathered today" }
+      },
+      decor: {
+        scarecrow: { name: "Floating Broom",     sprite: "wiz_broom",     desc: "Sweeps glowing dust beside your conservatory beds." },
+        lantern:   { name: "Brass Astrolabe",    sprite: "wiz_astrolabe", desc: "Casts a warm candlelit shimmer across your tower." },
+        terrarium:  { name: "Bubble Cauldron",    sprite: "wiz_cauldron",  desc: "Permanent +10g bonus on every gathered reagent!" },
+        sprite_hut: { name: "Familiar Orb",       sprite: "wiz_orb",       desc: "Welcomes a glowing arcane familiar to your tower." },
+        tower:      { name: "Grand Wizard Spire", sprite: "wiz_spire",     desc: "Permanent +25% bonus Gold on every solved puzzle!" }
+      },
+      npcRoles: {
+        bram:  "Cauldron Chef",
+        flora: "Moon Herbalist",
+        pip:   "Runic Artificer",
+        miso:  "Elixir Alchemist"
+      },
+      tileIcons: {
+        1: "Moonroot",
+        2: "Ember Berry",
+        3: "Starberry",
+        4: "Crystal Lotus",
+        5: "Wisp Gourd",
+        6: "Familiar Orb",
+        7: "Sun Orb",
+        8: "Aegis Tonic",
+        9: "Sight Elixir"
+      },
+      npcs: {
+        bram: {
+          perks: [
+            { hearts: 2, text: "2♥ Warm Simmer: +15g on Novice & Adept wins" },
+            { hearts: 4, text: "4♥ Ember Kettle: +1 free Sight Elixir if shelf is empty on new puzzle" },
+            { hearts: 5, text: "5♥ Guild Seal: +15g bonus on every Guild Order" }
+          ],
+          chats: [
+            "Nothing beats a warm cauldron brew after a crisp morning rune grid!",
+            "Fresh moonroots from your conservatory make the finest starlight broth.",
+            "Your tower's candle smoke smells enchanted from the guild hall today!",
+            "You're one of the finest alchemists in the order—saved you a golden vial!"
+          ],
+          orderQuotes: [
+            "My cauldron is simmering—could you bring fresh arcane reagents for today's brew?",
+            "A glowing batch of reagents and a sharp morning ritual would make my day!"
+          ]
+        },
+        flora: {
+          perks: [
+            { hearts: 2, text: "2♥ Moonlit Moss: +10g on every gathered reagent" },
+            { hearts: 4, text: "4♥ Starfall Blessing: +15g per growing reagent on Starfall wins" },
+            { hearts: 5, text: "5♥ Arcane Bloom: 30% chance newly set reagents sprout immediately" }
+          ],
+          chats: [
+            "Have you noticed how the conservatory beds shimmer when you finish a 3x3 box?",
+            "Starfall showers are magic—a spotless ritual gives every reagent an extra growth surge!",
+            "I pressed a glowing petal from your tower into my botanical grimoire.",
+            "The whole astral order shines brighter thanks to your apothecary!"
+          ],
+          orderQuotes: [
+            "I'm cataloging seasonal starlit specimens for the guild archive—can you spare a batch?",
+            "Would you help me gather this season's rarest luminous blooms?"
+          ]
+        },
+        pip: {
+          perks: [
+            { hearts: 2, text: "2♥ Runic Gears: +20g on Enchanter & Archmage wins" },
+            { hearts: 4, text: "4♥ Brass Astrolabe: +5g extra Gold on every completed 3x3 box" },
+            { hearts: 5, text: "5♥ Master Sigil: +1 free Mind Draught every new season" }
+          ],
+          chats: [
+            "A tidy rune grid ticks just like an enchanted brass astrolabe!",
+            "Try Mind Draught on tricky 3x3 boxes—instant precision candidate notes!",
+            "I tuned the spire chimes to ring whenever you hit a new spell streak.",
+            "Two sharp minds in one guild—let's conquer an Archmage grid soon!"
+          ],
+          orderQuotes: [
+            "My brass runes need a sharp puzzle rhythm—and a glowing reagent to power them!",
+            "Can you master a tricky board and bring by a crisp arcane specimen?"
+          ]
+        },
+        miso: {
+          perks: [
+            { hearts: 2, text: "2♥ Calm Distillation: +15g extra Flawless Bonus (0 mistakes)" },
+            { hearts: 4, text: "4♥ Alchemist Still: +1 free Aegis Tonic every 2 puzzles won" },
+            { hearts: 5, text: "5♥ Astral Blend: +25g bonus on every Guild Order" }
+          ],
+          chats: [
+            "Sip an Aegis Tonic before a tough guess—it keeps your flawless ritual intact.",
+            "Every season carries its own arcane aroma in the alembic. Which is your favorite?",
+            "Your companion stopped by the alchemy alcove earlier for a candlelit nap!",
+            "The guild study always has a warm lantern waiting just for you."
+          ],
+          orderQuotes: [
+            "I'm distilling a seasonal elixir—fresh luminous reagents would make it sing!",
+            "A calm ritual solve and a basket of glowing reagents would brighten the alcove."
+          ]
+        }
+      }
+    };
+
+    const WIZARD_HANDBOOK_HTML = `
+      <div class="parchment-box handbook-section">
+        <h3>1. The Daily Ritual (1 Puzzle = 1 Day)</h3>
+        <p>Every Sudoku puzzle you complete advances the astral calendar by one full day in your tower:</p>
+        <ol class="handbook-steps">
+          <li><strong>Grow Reagents:</strong> Pick a seasonal reagent below your conservatory and click empty beds to cultivate it.</li>
+          <li><strong>Solve the Grid:</strong> Completing any 3×3 box sends an arcane shimmer across your conservatory beds.</li>
+          <li><strong>End of Day:</strong> Solving the puzzle awards Gold, advances the calendar by <strong>1 Day</strong>, and matures all growing reagents by +1 stage.</li>
+          <li><strong>Gather &amp; Distill:</strong> Click glowing ripe reagents (or <em>Gather All</em>) for Gold and Potions, then acquire permanent upgrades in <strong>Curios</strong>.</li>
+        </ol>
+      </div>
+      <div class="parchment-box handbook-section">
+        <h3>2. Magical Seasons &amp; Years (4 Days per Season)</h3>
+        <p>After Day 4, the season rotates automatically: <strong>Spring → Summer → Fall → Winter → Year 2</strong>. The twilight sky, drifting embers, seasonal reagents, and guild requests all shift with the season.</p>
+        <p><strong>Season Safety Net:</strong> Any ripe reagents still in your conservatory on Day 4 are <em>automatically gathered</em> for full Gold, and unfinished reagents are refunded at full cost—so you never lose Gold when seasons turn.</p>
+        <table class="handbook-table">
+          <thead><tr><th>Season</th><th>Reagents (Cost → Gather · Days)</th></tr></thead>
+          <tbody>
+            <tr><td>Spring</td><td>Moonroot (15g→45g · 2d), Ember Berry (40g→115g · 2d), Crystal Lotus (75g→230g · 3d)</td></tr>
+            <tr><td>Summer</td><td>Starberry (25g→75g · 2d), Sun Orb (55g→165g · 2d), Phoenix Pod (110g→340g · 3d)</td></tr>
+            <tr><td>Fall</td><td>Hex Berry (30g→90g · 2d), Wisp Gourd (65g→195g · 2d), Dragon Bloom (130g→400g · 3d)</td></tr>
+            <tr><td>Winter</td><td>Frost Bulb (20g→60g · 2d), Astral Plum (50g→150g · 2d), Comet Shard (95g→290g · 3d)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="parchment-box handbook-section">
+        <h3>3. Astral Forecast &amp; Apothecary Potions</h3>
+        <p><strong>Astral Forecast:</strong> Each new day rolls a sky omen that shapes your strategy:</p>
+        <ul class="handbook-steps">
+          <li><strong>Candlelit Sky:</strong> +10g bonus on your first completed 3×3 box.</li>
+          <li><strong>Starfall Shower:</strong> Solving with <strong>0 mistakes</strong> matures all growing reagents <strong>+1 extra day</strong>!</li>
+          <li><strong>Arcane Breeze:</strong> Every completed 3×3 box drops <strong>+15g</strong> bonus Gold.</li>
+          <li><strong>Comet Alignment:</strong> Every reagent gathered today sells for <strong>+25% bonus Gold</strong>.</li>
+        </ul>
+        <p style="margin-top:6px;"><strong>Apothecary Potions:</strong> Gathering reagents pays full Gold <em>and</em> distills one-use puzzle potions automatically:</p>
+        <ul class="handbook-steps">
+          <li><strong>Sight Elixir</strong> (from fast 2-day reagents): Free tile reveal without spending 30g.</li>
+          <li><strong>Aegis Tonic</strong> (from mid-tier 2-day reagents): Shields 1 mistake on this puzzle to protect your Flawless &amp; Starfall bonuses!</li>
+          <li><strong>Mind Draught</strong> (from prized 3-day reagents): Auto-fills exact legal pencil notes for the selected 3×3 box.</li>
+        </ul>
+      </div>
+      <div class="parchment-box handbook-section">
+        <h3>4. Wizard's Guild, Orders &amp; Friendships</h3>
+        <p>Meet four fellow mages in the <strong>Wizard's Guild</strong>—<strong>Bram</strong> (Cauldron Chef), <strong>Flora</strong> (Moon Herbalist), <strong>Pip</strong> (Runic Artificer), and <strong>Miso</strong> (Elixir Alchemist). Chat once per day (+½ ♥) and fulfill their seasonal <strong>Guild Orders</strong> (+1 ♥ &amp; Gold) to unlock permanent perks at <strong>2 ♥, 4 ♥, and 5 ♥</strong>!</p>
+      </div>
+      <div class="parchment-box handbook-section">
+        <h3>5. Difficulty Rewards &amp; Arcane Curios</h3>
+        <table class="handbook-table">
+          <thead><tr><th>Difficulty</th><th>Clues</th><th>Base Gold</th><th>0-Mistake Bonus</th></tr></thead>
+          <tbody>
+            <tr><td>Novice</td><td>44</td><td>60g</td><td>+25g (85g)</td></tr>
+            <tr><td>Adept</td><td>36</td><td>110g</td><td>+25g (135g)</td></tr>
+            <tr><td>Enchanter</td><td>30</td><td>180g</td><td>+25g (205g)</td></tr>
+            <tr><td>Archmage</td><td>25</td><td>280g</td><td>+25g (305g)</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:8px;"><strong>Long-Term Upgrades (Curios):</strong> Save early for the <strong>Bubble Cauldron (260g)</strong> for <strong>+10g on every gathered reagent</strong>, then build toward the <strong>Grand Wizard Spire (750g)</strong> for <strong>+25% Gold on every solved puzzle</strong> alongside the Floating Broom, Brass Astrolabe, and Familiar Orb.</p>
+      </div>
+    `;
+
+    const MOCHI_SKIN = {
+      crops: {
+        parsnip:     { name: "Sakura Mochi",    sprite: "mochi_sakura" },
+        strawberry:  { name: "Ichigo Daifuku",  sprite: "mochi_ichigo" },
+        cauliflower: { name: "Hanami Dango",    sprite: "mochi_dango" },
+        blueberry:   { name: "Raindrop Mochi",  sprite: "mochi_raindrop" },
+        melon:       { name: "Matcha Daifuku",  sprite: "mochi_melon" },
+        sunfruit:    { name: "Yuzu Kakigori",   sprite: "mochi_kakigori" },
+        cranberry:   { name: "Kinako Warabi",   sprite: "mochi_warabi" },
+        pumpkin:     { name: "Kuri Manju",      sprite: "mochi_manju" },
+        rubyberry:   { name: "Tsukimi Dango",   sprite: "mochi_tsukimi" },
+        frostturnip: { name: "Sesame Mochi",    sprite: "mochi_sesame" },
+        frostplum:   { name: "Ume Nerikiri",    sprite: "mochi_ume" },
+        iceberry:    { name: "Snow Bunny",      sprite: "mochi_snowbunny" }
+      },
+      brews: {
+        coffee:  { name: "Matcha Whisk", short: "Matcha", sprite: "mochi_matcha" },
+        tea:     { name: "Yuzu Cup",     short: "Yuzu",   sprite: "mochi_yuzu" },
+        clarity: { name: "Sencha Zen",   short: "Sencha", sprite: "mochi_sencha" }
+      },
+      diffs: {
+        sprout:  "Novice",
+        farmer:  "Crafter",
+        artisan: "Wagashi",
+        master:  "Sensei"
+      },
+      weathers: {
+        sunny:  { name: "Blossom Breeze",   bonus: "+10g on first 3x3 box" },
+        rainy:  { name: "Misty Rain",       bonus: "0 mistakes = +1 extra prep day!" },
+        breezy: { name: "Lantern Festival", bonus: "+15g on every completed 3x3 box" },
+        lucky:  { name: "Golden Moon",      bonus: "+25% Gold on all sweets plated today" }
+      },
+      decor: {
+        scarecrow:  { name: "Paper Lantern",  sprite: "mochi_lantern", desc: "Casts a warm rosy festival glow beside your counter." },
+        lantern:    { name: "Maneki-neko",    sprite: "mochi_neko",    desc: "Waves a lucky paw to welcome guests to your tea house." },
+        terrarium:  { name: "Bamboo Steamer", sprite: "mochi_steamer", desc: "Permanent +10g bonus on every plated wagashi sweet!" },
+        sprite_hut: { name: "Daruma Doll",    sprite: "mochi_daruma",  desc: "Brings cheerful good fortune to your sweet counter." },
+        tower:      { name: "Golden Pagoda",  sprite: "mochi_pagoda",  desc: "Permanent +25% bonus Gold on every solved puzzle!" }
+      },
+      npcRoles: {
+        bram:  "Mochi Pounder",
+        flora: "Blossom Florist",
+        pip:   "Lantern Maker",
+        miso:  "Matcha Master"
+      },
+      tileIcons: {
+        1: "Sakura Mochi",
+        2: "Ichigo Daifuku",
+        3: "Raindrop Mochi",
+        4: "Hanami Dango",
+        5: "Kuri Manju",
+        6: "Daruma Doll",
+        7: "Matcha Daifuku",
+        8: "Yuzu Cup",
+        9: "Matcha Whisk"
+      },
+      npcs: {
+        bram: {
+          perks: [
+            { hearts: 2, text: "2♥ Soft Pound: +15g on Novice & Crafter wins" },
+            { hearts: 4, text: "4♥ Morning Whisk: +1 free Matcha Whisk if shelf is empty on new puzzle" },
+            { hearts: 5, text: "5♥ Festival Ribbon: +15g bonus on every Tea Street Order" }
+          ],
+          chats: [
+            "Nothing beats freshly pounded rice dough after a crisp morning puzzle!",
+            "Your Sakura Mochi has the softest chew on all of Tea Street.",
+            "The whole lane smells like warm roasted kinako from your steamer today!",
+            "You're the finest sweet maker in the district—saved you a lucky ribbon!"
+          ],
+          orderQuotes: [
+            "My wooden mallet is ready—could you plate some fresh wagashi for the morning rush?",
+            "A soft batch of seasonal sweets and a sharp morning puzzle would make my day!"
+          ]
+        },
+        flora: {
+          perks: [
+            { hearts: 2, text: "2♥ Blossom Garnish: +10g on every plated sweet" },
+            { hearts: 4, text: "4♥ Misty Bloom: +15g per steaming sweet on Misty Rain wins" },
+            { hearts: 5, text: "5♥ Spring Hand: 30% chance newly set sweets start halfway steamed" }
+          ],
+          chats: [
+            "Have you noticed how the bamboo trays shimmer when you finish a 3x3 box?",
+            "Misty Rain days are lovely—a spotless solve gives every tray an extra prep day!",
+            "I arranged fresh cherry blossoms on a ceramic saucer just for your counter.",
+            "Every guest on Tea Street smiles wider thanks to your wagashi!"
+          ],
+          orderQuotes: [
+            "I'm arranging a seasonal blossom platter for the festival—can you spare a batch?",
+            "Would you help me plate this season's most colorful wagashi treats?"
+          ]
+        },
+        pip: {
+          perks: [
+            { hearts: 2, text: "2♥ Paper Craft: +20g on Wagashi & Sensei wins" },
+            { hearts: 4, text: "4♥ Lantern Glow: +5g extra Gold on every completed 3x3 box" },
+            { hearts: 5, text: "5♥ Origami Seal: +1 free Sencha Zen every new season" }
+          ],
+          chats: [
+            "A clean Sudoku grid folds together just like crisp washi paper!",
+            "Try Sencha Zen on tricky 3x3 boxes—instant precision pencil notes!",
+            "I hung festive paper chimes to ring whenever you hit a new win streak.",
+            "Two sharp craftspeople on one street—let's conquer a Sensei grid soon!"
+          ],
+          orderQuotes: [
+            "My lantern stall needs a sharp puzzle rhythm—and a colorful sweet to celebrate!",
+            "Can you master a tricky board and bring by a fresh seasonal treat?"
+          ]
+        },
+        miso: {
+          perks: [
+            { hearts: 2, text: "2♥ Quiet Pour: +15g extra Flawless Bonus (0 mistakes)" },
+            { hearts: 4, text: "4♥ Yuzu Kettle: +1 free Yuzu Cup every 2 puzzles won" },
+            { hearts: 5, text: "5♥ Ceremonial Bowl: +25g bonus on every Tea Street Order" }
+          ],
+          chats: [
+            "Sip a Yuzu Cup before a tough guess—it keeps your flawless streak intact.",
+            "Every season pairs with its own wagashi and whisked brew. Which is your favorite?",
+            "Your little companion stopped by the tatami lounge earlier for a cozy nap!",
+            "The tea alcove always has a warm ceramic cup waiting just for you."
+          ],
+          orderQuotes: [
+            "I'm hosting a seasonal tasting—hand-shaped wagashi would make the tray shine!",
+            "A calm flawless solve and a plate of soft sweets would brighten the tea room."
+          ]
+        }
+      }
+    };
+
+    const MOCHI_HANDBOOK_HTML = `
+      <div class="parchment-box handbook-section">
+        <h3>1. The Daily Craft (1 Puzzle = 1 Day)</h3>
+        <p>Every Sudoku puzzle you complete advances the seasonal calendar by one full day in your tea house:</p>
+        <ol class="handbook-steps">
+          <li><strong>Prep Sweets:</strong> Pick a seasonal sweet below your bamboo counter and click empty trays to start steaming.</li>
+          <li><strong>Solve the Grid:</strong> Completing any 3×3 box sends a fragrant steam shimmer across your counter trays.</li>
+          <li><strong>End of Day:</strong> Solving the puzzle awards Gold, advances the calendar by <strong>1 Day</strong>, and advances every tray by +1 prep stage.</li>
+          <li><strong>Plate &amp; Whisk:</strong> Click glowing finished sweets (or <em>Plate All</em>) for Gold and Tea Drinks, then unlock permanent charm pieces in <strong>Decor</strong>.</li>
+        </ol>
+      </div>
+      <div class="parchment-box handbook-section">
+        <h3>2. Wagashi Seasons &amp; Years (4 Days per Season)</h3>
+        <p>After Day 4, the season rotates automatically: <strong>Spring → Summer → Fall → Winter → Year 2</strong>. The pastel sky, drifting petals, seasonal wagashi menu, and music-box scale all shift with the season.</p>
+        <p><strong>Season Safety Net:</strong> Any finished sweets still on your counter on Day 4 are <em>automatically plated</em> for full Gold, and unfinished trays are refunded at full cost—so you never lose Gold when seasons turn.</p>
+        <table class="handbook-table">
+          <thead><tr><th>Season</th><th>Wagashi Sweets (Cost → Plate · Days)</th></tr></thead>
+          <tbody>
+            <tr><td>Spring</td><td>Sakura Mochi (15g→45g · 2d), Ichigo Daifuku (40g→115g · 2d), Hanami Dango (75g→230g · 3d)</td></tr>
+            <tr><td>Summer</td><td>Raindrop Mochi (25g→75g · 2d), Matcha Daifuku (55g→165g · 2d), Yuzu Kakigori (110g→340g · 3d)</td></tr>
+            <tr><td>Fall</td><td>Kinako Warabi (30g→90g · 2d), Kuri Manju (65g→195g · 2d), Tsukimi Dango (130g→400g · 3d)</td></tr>
+            <tr><td>Winter</td><td>Sesame Mochi (20g→60g · 2d), Ume Nerikiri (50g→150g · 2d), Snow Bunny (95g→290g · 3d)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="parchment-box handbook-section">
+        <h3>3. Morning Forecast &amp; Tea House Drinks</h3>
+        <p><strong>Morning Forecast:</strong> Each new day rolls a festival omen that shapes your strategy:</p>
+        <ul class="handbook-steps">
+          <li><strong>Blossom Breeze:</strong> +10g bonus on your first completed 3×3 box.</li>
+          <li><strong>Misty Rain:</strong> Solving with <strong>0 mistakes</strong> advances all steaming sweets <strong>+1 extra day</strong>!</li>
+          <li><strong>Lantern Festival:</strong> Every completed 3×3 box drops <strong>+15g</strong> bonus Gold.</li>
+          <li><strong>Golden Moon:</strong> Every sweet plated today sells for <strong>+25% bonus Gold</strong>.</li>
+        </ul>
+        <p style="margin-top:6px;"><strong>Tea House Drinks:</strong> Plating sweets earns Gold <em>and</em> whisks one-use puzzle drinks automatically:</p>
+        <ul class="handbook-steps">
+          <li><strong>Matcha Whisk</strong> (from quick 2-day sweets): Free tile reveal without spending 30g.</li>
+          <li><strong>Yuzu Cup</strong> (from mid-tier 2-day sweets): Shields 1 mistake on this puzzle to protect your Flawless &amp; Misty Rain bonuses!</li>
+          <li><strong>Sencha Zen</strong> (from prized 3-day sweets): Auto-fills exact legal pencil notes for the selected 3×3 box.</li>
+        </ul>
+      </div>
+      <div class="parchment-box handbook-section">
+        <h3>4. Tea Street, Orders &amp; Regulars</h3>
+        <p>Meet four neighbors along <strong>Tea Street</strong>—<strong>Bram</strong> (Mochi Pounder), <strong>Flora</strong> (Blossom Florist), <strong>Pip</strong> (Lantern Maker), and <strong>Miso</strong> (Matcha Master). Chat once per day (+½ ♥) and fulfill their seasonal <strong>Tea Street Orders</strong> (+1 ♥ &amp; Gold) to unlock permanent perks at <strong>2 ♥, 4 ♥, and 5 ♥</strong>!</p>
+      </div>
+      <div class="parchment-box handbook-section">
+        <h3>5. Difficulty Rewards &amp; Tea House Decor</h3>
+        <table class="handbook-table">
+          <thead><tr><th>Difficulty</th><th>Clues</th><th>Base Gold</th><th>0-Mistake Bonus</th></tr></thead>
+          <tbody>
+            <tr><td>Novice</td><td>44</td><td>60g</td><td>+25g (85g)</td></tr>
+            <tr><td>Crafter</td><td>36</td><td>110g</td><td>+25g (135g)</td></tr>
+            <tr><td>Wagashi</td><td>30</td><td>180g</td><td>+25g (205g)</td></tr>
+            <tr><td>Sensei</td><td>25</td><td>280g</td><td>+25g (305g)</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:8px;"><strong>Long-Term Upgrades (Decor):</strong> Save early for the <strong>Bamboo Steamer (260g)</strong> for <strong>+10g on every plated sweet</strong>, then build toward the <strong>Golden Pagoda (750g)</strong> for <strong>+25% Gold on every solved puzzle</strong> alongside the Paper Lantern, Maneki-neko, and Daruma Doll.</p>
+      </div>
+    `;
+
+    function getWorldMode() {
+      const w = state && state.prefs && state.prefs.worldTheme;
+      return (w === "wizard" || w === "mochi") ? w : "farm";
+    }
+    function isWizardWorld() {
+      return getWorldMode() === "wizard";
+    }
+    function isMochiWorld() {
+      return getWorldMode() === "mochi";
+    }
+    function getActiveSkin() {
+      const w = getWorldMode();
+      if (w === "wizard") return WIZARD_SKIN;
+      if (w === "mochi") return MOCHI_SKIN;
+      return null;
+    }
+    function wTileIconName(digit) {
+      const skin = getActiveSkin();
+      if (skin && skin.tileIcons[digit]) return skin.tileIcons[digit];
+      return TILE_ICONS[digit]?.name || String(digit);
+    }
+    function wNpcPerks(npc) {
+      const skin = getActiveSkin();
+      if (skin && skin.npcs[npc.id]) return skin.npcs[npc.id].perks;
+      return npc.perks;
+    }
+    function wNpcChats(npc) {
+      const skin = getActiveSkin();
+      if (skin && skin.npcs[npc.id]) return skin.npcs[npc.id].chats;
+      return npc.chats;
+    }
+    function wNpcOrderQuote(order, npc) {
+      const skin = getActiveSkin();
+      if (skin && skin.npcs[npc.id]) {
+        const quotes = skin.npcs[npc.id].orderQuotes;
+        const hash = String(order.uid || "").split("").reduce((a, ch) => a + ch.charCodeAt(0), 0);
+        return quotes[hash % quotes.length];
+      }
+      return order.quote;
+    }
+    function wCropName(cropId) {
+      const skin = getActiveSkin();
+      if (skin && skin.crops[cropId]) return skin.crops[cropId].name;
+      return CROPS[cropId]?.name || "Crop";
+    }
+    function wCropSprite(cropId) {
+      const skin = getActiveSkin();
+      if (skin && skin.crops[cropId]) return skin.crops[cropId].sprite;
+      return CROPS[cropId]?.sprite || "parsnip";
+    }
+    function wStageSprite(stageKey) {
+      const w = getWorldMode();
+      if (w === "wizard") {
+        const map = { stage_seed: "wiz_seed", stage_sprout: "wiz_sprout", stage_bud: "wiz_bud" };
+        return map[stageKey] || stageKey;
+      }
+      if (w === "mochi") {
+        const map = { stage_seed: "mochi_dough", stage_sprout: "mochi_steam", stage_bud: "mochi_shape" };
+        return map[stageKey] || stageKey;
+      }
+      return stageKey;
+    }
+    function wBrewName(key) {
+      const skin = getActiveSkin();
+      if (skin && skin.brews[key]) return skin.brews[key].name;
+      return BREW_META[key]?.name || "Brew";
+    }
+    function wBrewShort(key) {
+      const skin = getActiveSkin();
+      if (skin && skin.brews[key]) return skin.brews[key].short;
+      const map = { coffee: "Coffee", tea: "Tea", clarity: "Clarity" };
+      return map[key] || "Brew";
+    }
+    function wBrewSprite(key) {
+      const skin = getActiveSkin();
+      if (skin && skin.brews[key]) return skin.brews[key].sprite;
+      const map = { coffee: "coffee", tea: "tealeaf", clarity: "sunflower" };
+      return map[key] || "coffee";
+    }
+    function wDiffName(diffKey) {
+      const skin = getActiveSkin();
+      if (skin && skin.diffs[diffKey]) return skin.diffs[diffKey];
+      return DIFFICULTIES[diffKey]?.name || "Farmer";
+    }
+    function wWeather(weatherId) {
+      const skin = getActiveSkin();
+      if (skin && skin.weathers[weatherId]) return skin.weathers[weatherId];
+      return WEATHERS[weatherId] || WEATHERS.sunny;
+    }
+    function wDecor(item) {
+      const skin = getActiveSkin();
+      if (skin && skin.decor[item.id]) return { ...item, ...skin.decor[item.id] };
+      return { ...item, sprite: item.id };
+    }
+    function wNpcRole(npc) {
+      const skin = getActiveSkin();
+      if (skin && skin.npcRoles[npc.id]) return skin.npcRoles[npc.id];
+      return npc.role;
+    }
 
     function getSpriteSVG(name) {
       const def = SPRITE_DEFS[name];
@@ -3209,7 +5413,12 @@
     }
 
     function getTileIconSVG(digit) {
-      const map = [null, "parsnip", "strawberry", "blueberry", "sunflower", "pumpkin", "amethyst", "melon", "tealeaf", "coffee"];
+      const w = getWorldMode();
+      const map = w === "wizard"
+        ? [null, "wiz_moonroot", "wiz_emberberry", "wiz_starberry", "wiz_lotus", "wiz_wispgourd", "wiz_orb", "wiz_sunorb", "wiz_tonic", "wiz_elixir"]
+        : (w === "mochi"
+          ? [null, "mochi_sakura", "mochi_ichigo", "mochi_raindrop", "mochi_dango", "mochi_manju", "mochi_daruma", "mochi_melon", "mochi_yuzu", "mochi_matcha"]
+          : [null, "parsnip", "strawberry", "blueberry", "sunflower", "pumpkin", "amethyst", "melon", "tealeaf", "coffee"]);
       return getSpriteSVG(map[digit]);
     }
 
@@ -3465,6 +5674,22 @@
         rect(5, 1, 10, 3, "#a86836");
         rect(5, 3, 10, 1, "#522b12");
         rect(7, 1, 6, 1, "#c7834c");
+      } else if (hat === 7) { // Wizard Hat
+        rect(2, 4, 16, 1, "#334791");
+        rect(4, 3, 12, 1, "#f2c96b");
+        rect(5, 2, 10, 1, "#455eb8");
+        rect(6, 1, 8, 1, "#5c78db");
+        rect(8, 0, 5, 1, "#455eb8");
+        px(9, 3, "#fff4b8"); px(10, 2, "#74f0dc");
+      } else if (hat === 8) { // Kitsune Mask (perched on side of hair)
+        rect(5, 4, 10, 1, "#e8435e"); // red festival cord
+        rect(11, 1, 2, 2, "#fff9f5"); // left fox ear
+        rect(15, 1, 2, 2, "#fff9f5"); // right fox ear
+        px(12, 2, "#ff8ca6"); px(15, 2, "#ff8ca6");
+        rect(11, 3, 6, 3, "#fff9f5"); // mask face
+        rect(12, 5, 4, 1, "#ffe8ee");
+        px(12, 4, "#e8435e"); px(15, 4, "#e8435e"); // crimson eye slits
+        px(13, 3, "#e8435e"); px(14, 3, "#e8435e"); // forehead mark
       }
 
       // Convert pixel matrix to merged SVG rects
@@ -3485,7 +5710,47 @@
 
     function renderPetSVG(petIdx) {
       const pet = PETS[petIdx] || PETS[0];
-      const pal = { k: "#2f1a0d", b: pet.body, s: pet.shade, a: pet.accent, n: pet.nose, r: "#d93b3b", e: "#1f1a17" };
+      const pal = { k: "#2f1a0d", b: pet.body, s: pet.shade, a: pet.accent, n: pet.nose, r: "#d93b3b", e: "#1f1a17", g: "#ffe680" };
+      if (pet.kind === "bunny") {
+        return renderPixelSVG([
+          "....kk....kk....",
+          "...kbak..kbak...",
+          "...kbak..kbak...",
+          "...kbbkkkkbbk...",
+          "..kbbbbbbbbbbk..",
+          "..kbbebbbbebbk..",
+          "..kbanbbbbnabk..",
+          "...kbbbbbbbbk...",
+          "...kbbbaabbbk...",
+          "..kbbbaaaabbbkk.",
+          "..kbbbbbbbbbbbk.",
+          "..kssbbbbbbsskk.",
+          "...kssssssssk...",
+          "....kk....kk....",
+          "................",
+          "................"
+        ], pal);
+      }
+      if (pet.kind === "owl") {
+        return renderPixelSVG([
+          "................",
+          "....kk....kk....",
+          "...kbbk..kbbk...",
+          "...kbbbbbbbbk...",
+          "..kbbggbbggbbk..",
+          "..kbbgebbgebbk..",
+          "..kbbbbnnbbbbk..",
+          "..ksbbaaabbsk...",
+          "..ksbaaaaabsk...",
+          "..kssbaaaabssk..",
+          "...kssaaaassk...",
+          "....kssssssk....",
+          ".....knggnk.....",
+          ".....kk..kk.....",
+          "................",
+          "................"
+        ], pal);
+      }
       if (pet.kind === "cat") {
         return renderPixelSVG([
           "................",
@@ -3813,60 +6078,151 @@
           sfx: true,
           music: false,
           themeOverride: "auto", // "auto" | "spring" | "summer" | "fall" | "winter"
+          worldTheme: "farm", // "farm" | "wizard"
           phonePreview: false
         }
       };
     }
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createDefaultState();
-        const parsed = JSON.parse(raw);
-        const def = createDefaultState();
-        return {
-          created: Boolean(parsed.created),
-          farmer: { ...def.farmer, ...(parsed.farmer || {}) },
-          farm: {
-            ...def.farm,
-            ...(parsed.farm || {}),
-            weather: WEATHERS[parsed.farm?.weather] ? parsed.farm.weather : def.farm.weather,
-            plots: Array.isArray(parsed.farm?.plots) && parsed.farm.plots.length === 9 ? parsed.farm.plots : def.farm.plots,
-            decor: Array.isArray(parsed.farm?.decor) ? parsed.farm.decor : [],
-            brews: { ...def.farm.brews, ...(parsed.farm?.brews || {}) }
-          },
-          puzzle: {
-            ...def.puzzle,
-            ...(parsed.puzzle || {}),
-            notes: Array.isArray(parsed.puzzle?.notes) && parsed.puzzle.notes.length === 81 ? parsed.puzzle.notes : def.puzzle.notes,
-            undoStack: Array.isArray(parsed.puzzle?.undoStack) ? parsed.puzzle.undoStack.slice(-40) : [],
-            completedBoxes: Array.isArray(parsed.puzzle?.completedBoxes) ? parsed.puzzle.completedBoxes : [],
-            shieldActive: Boolean(parsed.puzzle?.shieldActive)
-          },
-          town: {
-            hearts: { ...def.town.hearts, ...(parsed.town?.hearts || {}) },
-            chattedToday: parsed.town?.chattedToday && typeof parsed.town.chattedToday === "object" ? parsed.town.chattedToday : {},
-            orders: Array.isArray(parsed.town?.orders) ? parsed.town.orders : [],
-            completedOrders: Number(parsed.town?.completedOrders) || 0
-          },
-          prefs: { ...def.prefs, ...(parsed.prefs || {}) }
-        };
-      } catch {
-        return createDefaultState();
-      }
+    function normalizeState(parsed) {
+      const def = createDefaultState();
+      if (!parsed || typeof parsed !== "object") return def;
+      return {
+        created: Boolean(parsed.created),
+        farmer: { ...def.farmer, ...(parsed.farmer || {}) },
+        farm: {
+          ...def.farm,
+          ...(parsed.farm || {}),
+          weather: WEATHERS[parsed.farm?.weather] ? parsed.farm.weather : def.farm.weather,
+          plots: Array.isArray(parsed.farm?.plots) && parsed.farm.plots.length === 9 ? parsed.farm.plots : def.farm.plots,
+          decor: Array.isArray(parsed.farm?.decor) ? parsed.farm.decor : [],
+          brews: { ...def.farm.brews, ...(parsed.farm?.brews || {}) }
+        },
+        puzzle: {
+          ...def.puzzle,
+          ...(parsed.puzzle || {}),
+          notes: Array.isArray(parsed.puzzle?.notes) && parsed.puzzle.notes.length === 81 ? parsed.puzzle.notes : def.puzzle.notes,
+          undoStack: Array.isArray(parsed.puzzle?.undoStack) ? parsed.puzzle.undoStack.slice(-40) : [],
+          completedBoxes: Array.isArray(parsed.puzzle?.completedBoxes) ? parsed.puzzle.completedBoxes : [],
+          shieldActive: Boolean(parsed.puzzle?.shieldActive)
+        },
+        town: {
+          hearts: { ...def.town.hearts, ...(parsed.town?.hearts || {}) },
+          chattedToday: parsed.town?.chattedToday && typeof parsed.town.chattedToday === "object" ? parsed.town.chattedToday : {},
+          orders: Array.isArray(parsed.town?.orders) ? parsed.town.orders : [],
+          completedOrders: Number(parsed.town?.completedOrders) || 0
+        },
+        prefs: { ...def.prefs, ...(parsed.prefs || {}) }
+      };
     }
 
-    let state = loadState();
+    let state = createDefaultState();
     let selectedCell = 40; // Center cell by default
     let draftFarmer = null;
     let timerInterval = null;
     let lastChatMessages = {};
+    let cloudUser = null;
+    let cloudSyncState = "signed-out";
+
+    function updateCloudUI(fallbackUrl) {
+      const hudBtn = document.getElementById("cloudSaveBtn");
+      const mTitle = document.getElementById("mCloudStatusTitle");
+      const mSub = document.getElementById("mCloudStatusSub");
+      const mBtn = document.getElementById("mCloudAuthBtn");
+      const creatorBtn = document.getElementById("creatorSignInBtn");
+      const victoryRow = document.getElementById("victoryCloudRow");
+      const fallbackLink = document.getElementById("openStandaloneSignInLink");
+
+      if (fallbackLink) {
+        if (fallbackUrl) {
+          fallbackLink.href = fallbackUrl;
+          fallbackLink.classList.remove("hidden");
+        } else if (cloudUser) {
+          fallbackLink.classList.add("hidden");
+        }
+      }
+
+      const w = getWorldMode();
+      const placeNoun = w === "wizard" ? "tower" : (w === "mochi" ? "tea house" : "farm");
+      const placeCap = w === "wizard" ? "Tower" : (w === "mochi" ? "Shop" : "Farm");
+
+      if (cloudUser) {
+        const label = cloudUser.displayName || cloudUser.email || "Signed In";
+        if (hudBtn) {
+          hudBtn.textContent = cloudSyncState === "saving" ? "Saving..." : "Saved ✓";
+          hudBtn.classList.remove("wood-dark-btn");
+          hudBtn.classList.add("synced");
+          hudBtn.title = `Signed in as ${label} — your ${placeNoun} syncs automatically across devices`;
+        }
+        if (mTitle) mTitle.textContent = label;
+        if (mSub) {
+          mSub.textContent = cloudSyncState === "saving"
+            ? `Saving ${placeNoun} progress...`
+            : cloudSyncState === "error"
+              ? "Sync paused — tap to retry"
+              : `${placeCap} synced across devices`;
+        }
+        if (mBtn) {
+          mBtn.textContent = "Sign Out";
+          mBtn.classList.remove("gold");
+        }
+        if (creatorBtn) creatorBtn.style.display = "none";
+        if (victoryRow) victoryRow.style.display = "none";
+      } else {
+        if (hudBtn) {
+          hudBtn.textContent = `Save ${placeCap}`;
+          hudBtn.classList.remove("synced");
+          hudBtn.classList.add("wood-dark-btn");
+          hudBtn.title = `Sign in with Google to save your ${placeNoun} across devices`;
+        }
+        if (mTitle) mTitle.textContent = "Cloud Save";
+        if (mSub) mSub.textContent = `Sign in with Google to save & sync your ${placeNoun}`;
+        if (mBtn) {
+          mBtn.textContent = "Sign In";
+          mBtn.classList.add("gold");
+        }
+        if (creatorBtn) creatorBtn.style.display = "inline-flex";
+        if (victoryRow) victoryRow.style.display = "flex";
+      }
+    }
+
+    async function handleCloudSignInAndSave() {
+      const w = getWorldMode();
+      if (!window.HarvestCloud) {
+        showToast("Cloud sync is unavailable in offline mode.");
+        return;
+      }
+      if (cloudUser) {
+        try {
+          await window.HarvestCloud.writeFarmSave(state);
+          showToast(w === "wizard" ? "Tower progress saved!" : (w === "mochi" ? "Tea house progress saved!" : "Farm progress saved!"));
+        } catch {
+          showToast("Could not save right now — please try again.");
+        }
+        return;
+      }
+
+      const res = await window.HarvestCloud.signInWithGoogle();
+      if (res && res.redirected) return;
+      if (res && res.user) {
+        const fallbackRole = w === "wizard" ? "Wizard" : (w === "mochi" ? "Chef" : "Farmer");
+        showToast(`Signed in as ${res.user.displayName || fallbackRole}!`);
+        // If user already started or created a farm in this session, onRemoteState handles merging/saving
+        return;
+      }
+      if (res && res.needsStandaloneBrowser) {
+        updateCloudUI(res.standaloneUrl || window.HarvestCloud.getStandaloneUrl());
+        document.getElementById("phoneMenuModal").classList.remove("hidden");
+        const appName = w === "wizard" ? "Potion Grid" : (w === "mochi" ? "Mochi Grid" : "Harvest Grid");
+        showToast(`Open ${appName} in a full browser tab to sign in with Google.`);
+      } else if (res && res.error) {
+        showToast("Sign-in cancelled — you can sign in anytime to save.");
+      }
+    }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {
-        // Ignore storage quota errors cleanly
+      if (window.HarvestCloud && window.HarvestCloud.getCurrentUser()) {
+        window.HarvestCloud.scheduleSave(state);
       }
     }
 
@@ -3988,7 +6344,12 @@
           if (!wasReady && isOrderReady(o)) becameReady = true;
         }
       });
-      if (becameReady) showToast("A Town Harvest Order is ready to deliver!");
+      if (becameReady) {
+        const w = getWorldMode();
+        showToast(w === "wizard"
+          ? "A Guild Order is ready to deliver!"
+          : (w === "mochi" ? "A Tea Street Order is ready to deliver!" : "A Town Harvest Order is ready to deliver!"));
+      }
     }
 
     function recordPuzzleForOrders(diffKey) {
@@ -4039,8 +6400,9 @@
       const npc = TOWNSFOLK.find(v => v.id === npcId);
       if (!npc) return;
       const hearts = getVillagerHearts(npcId);
-      const chatIdx = Math.min(npc.chats.length - 1, Math.floor(hearts / 1.5));
-      lastChatMessages[npcId] = npc.chats[chatIdx];
+      const chats = wNpcChats(npc);
+      const chatIdx = Math.min(chats.length - 1, Math.floor(hearts / 1.5));
+      lastChatMessages[npcId] = chatIdx;
 
       if (!state.town.chattedToday[npcId]) {
         state.town.chattedToday[npcId] = true;
@@ -4089,14 +6451,16 @@
 
         const cropDone = order.cropProg >= order.cropTarget;
         const puzzleDone = order.puzzleProg >= order.puzzleTarget;
+        const w = getWorldMode();
+        const verb = w === "wizard" ? "Gather" : (w === "mochi" ? "Plate" : "Harvest");
         let reqHtml = `
           <div class="order-req${cropDone ? " done" : ""}">
-            <span>Harvest ${order.cropTarget} ${crop.name}</span>
+            <span>${verb} ${order.cropTarget} ${wCropName(order.cropId)}</span>
             <span>${order.cropProg}/${order.cropTarget}${cropDone ? " ✓" : ""}</span>
           </div>
         `;
         if (order.puzzleTarget > 0) {
-          const diffLabel = DIFFICULTIES[order.puzzleMinDiff]?.name || "Farmer";
+          const diffLabel = wDiffName(order.puzzleMinDiff);
           reqHtml += `
             <div class="order-req${puzzleDone ? " done" : ""}">
               <span>Win ${order.puzzleTarget} ${diffLabel}+ puzzle</span>
@@ -4114,11 +6478,11 @@
             <div class="npc-portrait">${renderFarmerSVG(npc.profile)}</div>
             <div>
               <div class="villager-title">${npc.name}'s Request</div>
-              <div class="villager-role">${npc.role}</div>
+              <div class="villager-role">${wNpcRole(npc)}</div>
               ${renderHeartsHTML(npc.id)}
             </div>
           </div>
-          <div class="order-quote">"${order.quote}"</div>
+          <div class="order-quote">"${wNpcOrderQuote(order, npc)}"</div>
           <div class="order-req-list">${reqHtml}</div>
           <div class="order-footer">
             <span>Reward: +${order.rewardGold + orderBonus}g &amp; +1 ♥</span>
@@ -4144,18 +6508,22 @@
         const card = document.createElement("div");
         card.className = "parchment-box villager-card";
 
-        const perksHtml = npc.perks.map(p =>
+        const perksHtml = wNpcPerks(npc).map(p =>
           `<div class="perk-row${hearts >= p.hearts ? " unlocked" : ""}">${hearts >= p.hearts ? "★ " : ""}${p.text}</div>`
         ).join("");
 
-        const chatLine = lastChatMessages[npc.id] || npc.chats[Math.min(npc.chats.length - 1, Math.floor(hearts / 1.5))];
+        const chats = wNpcChats(npc);
+        const chatIdx = typeof lastChatMessages[npc.id] === "number"
+          ? Math.min(chats.length - 1, lastChatMessages[npc.id])
+          : Math.min(chats.length - 1, Math.floor(hearts / 1.5));
+        const chatLine = chats[chatIdx];
 
         card.innerHTML = `
           <div class="villager-head">
             <div class="npc-portrait">${renderFarmerSVG(npc.profile)}</div>
             <div style="flex:1; min-width:0;">
               <div class="villager-title">${npc.name}</div>
-              <div class="villager-role">${npc.role}</div>
+              <div class="villager-role">${wNpcRole(npc)}</div>
               ${renderHeartsHTML(npc.id)}
             </div>
           </div>
@@ -4257,24 +6625,238 @@
       }
     }
 
+    let farmHandbookHTMLCache = null;
+
     function renderTheme() {
       const season = getDisplayedSeason();
-      document.getElementById("gameRoot").dataset.season = season;
+      const w = getWorldMode();
+      const wiz = w === "wizard";
+      const mochi = w === "mochi";
+      const pick = (farmVal, wizVal, mochiVal) => (wiz ? wizVal : (mochi ? mochiVal : farmVal));
+
+      const root = document.getElementById("gameRoot");
+      root.dataset.season = season;
+      root.dataset.world = w;
+      document.body.style.background = pick("#4e8c45", "#0c1d26", "#bce2a7");
+      document.title = pick(
+        "Harvest Grid — Cozy Farm Sudoku",
+        "Potion Grid — Candlelit Apothecary Sudoku",
+        "Mochi Grid — Wagashi Tea House Sudoku"
+      );
+
       const label = state.prefs.themeOverride === "auto" ? "Auto" : SEASON_LABELS[season];
       const mTheme = document.getElementById("mThemeVal");
       if (mTheme) mTheme.textContent = label;
+
+      const mWorld = document.getElementById("mWorldThemeVal");
+      if (mWorld) mWorld.textContent = pick("Cozy Farm", "Wizard Apothecary", "Mochi Tea House");
+
+      const cFarm = document.getElementById("creatorWorldFarmBtn");
+      const cWiz = document.getElementById("creatorWorldWizardBtn");
+      const cMochi = document.getElementById("creatorWorldMochiBtn");
+      if (cFarm) cFarm.classList.toggle("active", w === "farm");
+      if (cWiz) cWiz.classList.toggle("active", wiz);
+      if (cMochi) cMochi.classList.toggle("active", mochi);
+
+      // Update difficulty labels & World-flavored headings
+      document.querySelectorAll(".diff-btn").forEach(btn => {
+        btn.textContent = wDiffName(btn.dataset.diff);
+      });
+      const openWardrobe = document.getElementById("openWardrobeBtn");
+      if (openWardrobe) openWardrobe.title = pick("Customize your farmer & farm", "Customize your wizard & tower", "Customize your chef & tea house");
+      const townBtn = document.getElementById("townBtn");
+      if (townBtn) {
+        if (townBtn.firstChild) townBtn.firstChild.textContent = pick("Town ", "Guild ", "Street ");
+        townBtn.title = pick("Village Orders & Townsfolk Relationships", "Wizard's Guild Orders & Fellow Mages", "Tea Street Orders & Regulars");
+      }
+      const hbBtn = document.getElementById("handbookBtn");
+      if (hbBtn) {
+        hbBtn.textContent = pick("Handbook", "Grimoire", "Guide");
+        hbBtn.title = pick("How Harvest Grid plays out over time", "Wizard's Grimoire — how the apothecary plays out over time", "Wagashi Guide — how the tea house plays out over time");
+      }
+      const mHbLbl = document.getElementById("mHandbookLabel");
+      if (mHbLbl) mHbLbl.textContent = pick("Farmer's Handbook", "Wizard's Grimoire", "Wagashi Guide");
+
+      const fTitle = document.getElementById("farmSectionTitle");
+      if (fTitle) fTitle.textContent = pick("Garden Plot", "Apothecary", "Tea House");
+      const sBtn = document.getElementById("shopBtn");
+      if (sBtn) sBtn.textContent = pick("Farm Shop", "Curios", "Decor");
+      const sHint = document.getElementById("seedPlantHint");
+      if (sHint) sHint.textContent = pick("Click empty soil to plant", "Click empty bed to grow", "Click empty tray to prep");
+      const statHLbl = document.getElementById("statHarvestedLabel");
+      if (statHLbl) statHLbl.textContent = pick("Harvested:", "Gathered:", "Plated:");
+
+      // Tooltips on Brews / Potions / Drinks, Hint, Tile Mode, Weather & Notice Strip
+      const hintBtn = document.getElementById("hintBtn");
+      if (hintBtn) hintBtn.title = pick(
+        "Spend 30g to reveal a tile (H) — or sip Coffee for free!",
+        "Spend 30g to reveal a tile (H) — or sip Sight Elixir for free!",
+        "Spend 30g to reveal a tile (H) — or sip Matcha Whisk for free!"
+      );
+      const tileBtn = document.getElementById("tileModeBtn");
+      if (tileBtn) tileBtn.title = pick(
+        "Switch between 1-9 and Farm Icons (V)",
+        "Switch between 1-9 and Magic Icons (V)",
+        "Switch between 1-9 and Mochi Icons (V)"
+      );
+      const cBtn = document.getElementById("brewCoffeeBtn");
+      if (cBtn) cBtn.title = pick(
+        "Coffee (from fast 2-day crops): Reveal 1 tile for free without spending Gold",
+        "Sight Elixir (from fast 2-day reagents): Reveal 1 tile for free without spending Gold",
+        "Matcha Whisk (from quick 2-day sweets): Reveal 1 tile for free without spending Gold"
+      );
+      const tBtn = document.getElementById("brewTeaBtn");
+      if (tBtn) tBtn.title = pick(
+        "Herbal Tea (from mid-tier crops): Shields 1 mistake on this puzzle to protect your Flawless Bonus",
+        "Aegis Tonic (from mid-tier reagents): Shields 1 mistake on this puzzle to protect your Flawless Bonus",
+        "Yuzu Cup (from mid-tier sweets): Shields 1 mistake on this puzzle to protect your Flawless Bonus"
+      );
+      const clBtn = document.getElementById("brewClarityBtn");
+      if (clBtn) clBtn.title = pick(
+        "Clarity Brew (from prized 3-day crops): Auto-fills exact legal pencil notes for the selected 3x3 box",
+        "Mind Draught (from prized 3-day reagents): Auto-fills exact legal pencil notes for the selected 3x3 box",
+        "Sencha Zen (from prized 3-day sweets): Auto-fills exact legal pencil notes for the selected 3x3 box"
+      );
+      const wBanner = document.getElementById("weatherBanner");
+      if (wBanner) wBanner.title = pick("Today's Morning Weather Forecast", "Today's Astral Forecast", "Today's Tea Street Forecast");
+      const nStrip = document.getElementById("farmNoticeStrip");
+      if (nStrip) nStrip.title = pick("Open Town Square orders & friendships", "Open Wizard's Guild orders & friendships", "Open Tea Street orders & friendships");
+
+      // Mobile bottom tab labels
+      const tp = document.getElementById("tabPuzzleLabel");
+      const tg = document.getElementById("tabGardenLabel");
+      const tt = document.getElementById("tabTownLabel");
+      if (tp) tp.textContent = pick("Puzzle", "Runes", "Puzzle");
+      if (tg) tg.textContent = pick("Garden", "Cauldron", "Counter");
+      if (tt) tt.textContent = pick("Town", "Guild", "Street");
+
+      // Shop, Guild/Street, Victory, Help, Handbook & Creator text
+      const shopTitle = document.getElementById("shopModalTitle");
+      const shopDesc = document.getElementById("shopModalDesc");
+      if (shopTitle) shopTitle.textContent = pick("Village Farm Shop", "Candlelit Apothecary Curios", "Tea House Decor & Charms");
+      if (shopDesc) {
+        shopDesc.textContent = pick(
+          "Spruce up your garden plot with cozy farm upgrades! Seasonal seeds can be planted directly from the Seed Pouch below your garden.",
+          "Upgrade your candlelit conservatory with arcane curios! Seasonal reagents can be grown directly from your Reagent Pouch.",
+          "Brighten your bamboo counter with lucky Japanese tea house charms! Seasonal sweets can be prepped directly from your Sweet Menu."
+        );
+      }
+      const townTitle = document.getElementById("townModalTitle");
+      if (townTitle) townTitle.textContent = pick("Town Square — Orders & Neighbors", "Wizard's Guild — Orders & Fellow Mages", "Tea Street — Orders & Regulars");
+      const townOH = document.getElementById("townOrdersHead");
+      if (townOH) townOH.textContent = pick("Active Harvest Orders", "Active Guild Orders", "Active Tea Street Orders");
+      const townNH = document.getElementById("townNeighborsHead");
+      if (townNH) townNH.textContent = pick("Townsfolk & Friendships", "Guild Mages & Friendships", "Tea Street Regulars & Friendships");
+
+      const vFarmBtn = document.getElementById("victoryFarmBtn");
+      if (vFarmBtn) vFarmBtn.textContent = pick("Tend Garden First", "Tend Apothecary", "Check Tea Counter");
+
+      const helpTitle = document.getElementById("helpTitle");
+      if (helpTitle) helpTitle.textContent = pick("Almanac & Controls", "Grimoire Controls & Runes", "Tea House Controls & Icons");
+      const helpKb = document.getElementById("helpKeyboardLine");
+      if (helpKb) {
+        helpKb.innerHTML = pick(
+          "<strong>Keyboard:</strong> Arrow keys / WASD to move, <code>1-9</code> to place, <code>N</code> for pencil notes, <code>V</code> to toggle Numbers / Farm Icons, <code>H</code> for Hint, <code>U</code> or <code>Ctrl+Z</code> to Undo, <code>Backspace</code> to erase.",
+          "<strong>Keyboard:</strong> Arrow keys / WASD to move, <code>1-9</code> to place, <code>N</code> for pencil notes, <code>V</code> to toggle Numbers / Magic Icons, <code>H</code> for Hint, <code>U</code> or <code>Ctrl+Z</code> to Undo, <code>Backspace</code> to erase.",
+          "<strong>Keyboard:</strong> Arrow keys / WASD to move, <code>1-9</code> to place, <code>N</code> for pencil notes, <code>V</code> to toggle Numbers / Mochi Icons, <code>H</code> for Hint, <code>U</code> or <code>Ctrl+Z</code> to Undo, <code>Backspace</code> to erase."
+        );
+      }
+      const helpLoop = document.getElementById("helpLoopLine");
+      if (helpLoop) {
+        helpLoop.innerHTML = pick(
+          "<strong>Farm Loop:</strong> Buy &amp; plant seasonal seeds in the 3x3 garden. Every completed Sudoku puzzle earns Gold, advances 1 Day, and grows your crops! Every 4 Days the season turns (Spring → Summer → Fall → Winter).",
+          "<strong>Apothecary Loop:</strong> Grow seasonal reagents in your 3x3 conservatory. Every completed Sudoku puzzle earns Gold, advances 1 Day, and matures your reagents to distill Potions! Every 4 Days the season turns.",
+          "<strong>Tea House Loop:</strong> Steam seasonal wagashi sweets on your 3x3 bamboo counter. Every completed Sudoku puzzle earns Gold, advances 1 Day, and finishes your sweets to whisk Tea Drinks! Every 4 Days the season turns."
+        );
+      }
+      const helpLeg = document.getElementById("helpLegendTitle");
+      if (helpLeg) helpLeg.textContent = pick("Farm Icon Legend (1–9)", "Arcane Icon Legend (1–9)", "Mochi Icon Legend (1–9)");
+
+      // Handbook / Grimoire / Wagashi Guide swap
+      const hbTitle = document.getElementById("handbookTitle");
+      const hbBody = document.getElementById("handbookDocBody");
+      if (hbBody) {
+        if (farmHandbookHTMLCache === null) farmHandbookHTMLCache = hbBody.innerHTML;
+        hbBody.innerHTML = pick(farmHandbookHTMLCache, WIZARD_HANDBOOK_HTML, MOCHI_HANDBOOK_HTML);
+      }
+      if (hbTitle) {
+        hbTitle.textContent = pick(
+          "Farmer's Handbook — How the Game Plays Out",
+          "Wizard's Grimoire — How the Apothecary Plays Out",
+          "Wagashi Guide — How the Tea House Plays Out"
+        );
+      }
+
+      // Creator labels, placeholders & buttons
+      const lblName = document.getElementById("labelFarmerName");
+      const lblFarm = document.getElementById("labelFarmName");
+      if (lblName) lblName.textContent = pick("Farmer Name", "Wizard Name", "Chef Name");
+      if (lblFarm) lblFarm.textContent = pick("Farm Name", "Tower Name", "Tea House Name");
+      const lblPet = document.getElementById("labelCreatorPet");
+      if (lblPet) lblPet.textContent = pick("Pet", "Familiar", "Companion");
+      const captionEl = document.getElementById("creatorPreviewCaption");
+      if (captionEl) {
+        captionEl.textContent = pick(
+          "Your farmer & pet will live beside your Sudoku garden and cheer on every harvest!",
+          "Your wizard & familiar will live beside your apothecary conservatory and cheer on every brew!",
+          "Your chef & companion will live beside your wagashi counter and cheer on every plated sweet!"
+        );
+      }
+      const inFarm = document.getElementById("inputFarmName");
+      if (inFarm) inFarm.placeholder = pick("Clover", "Moonspire", "Sakura");
+      const inFav = document.getElementById("inputFavThing");
+      if (inFav) inFav.placeholder = pick("Warm Bread", "Candlelight", "Matcha Parfait");
+
+      const hudGold = document.getElementById("hudGold");
+      if (hudGold) hudGold.title = pick("Farm Gold", "Arcane Gold", "Tea House Gold");
+      const keypadEl = document.getElementById("keypad");
+      if (keypadEl) keypadEl.setAttribute("aria-label", pick("Number and farm icon keypad", "Number and arcane icon keypad", "Number and mochi icon keypad"));
+      const brewBarEl = document.querySelector(".brew-bar");
+      if (brewBarEl) brewBarEl.setAttribute("aria-label", pick("Harvest Pantry Brews", "Apothecary Potions", "Tea House Drinks"));
+      const farmPanelEl = document.querySelector(".farm-panel");
+      if (farmPanelEl) farmPanelEl.setAttribute("aria-label", pick("Mini Farm", "Candlelit Apothecary", "Mochi Tea House"));
+
+      const resetBtn = document.getElementById("startNewFarmResetBtn");
+      if (resetBtn) resetBtn.textContent = pick("Reset Farm Save", "Reset Tower Save", "Reset Shop Save");
+      const creatorTitle = document.getElementById("creatorModalTitle");
+      const confirmBtn = document.getElementById("confirmFarmerBtn");
+      if (creatorTitle) {
+        creatorTitle.textContent = !state.created
+          ? pick("Create Your Farmer", "Create Your Wizard", "Create Your Mochi Chef")
+          : pick("Farmer Wardrobe", "Wizard Wardrobe", "Chef Wardrobe");
+      }
+      if (confirmBtn) {
+        confirmBtn.textContent = !state.created
+          ? pick("Start Farming!", "Enter the Tower!", "Open Tea House!")
+          : "Save Look";
+      }
+      const creatorSign = document.getElementById("creatorSignInBtn");
+      if (creatorSign) creatorSign.title = pick(
+        "Sign in with Google to load or save your farm across devices",
+        "Sign in with Google to load or save your tower across devices",
+        "Sign in with Google to load or save your tea house across devices"
+      );
+      updateCloudUI();
     }
 
     function renderHUD() {
       const calSeason = getCalendarSeason();
-      const farmLabel = (state.farmer.farmName || "Clover").trim();
+      const w = getWorldMode();
+      const wiz = w === "wizard";
+      const mochi = w === "mochi";
+      const farmLabel = (state.farmer.farmName || (wiz ? "Moonspire" : (mochi ? "Sakura" : "Clover"))).trim();
       const farmerLabel = (state.farmer.name || "Rowan").trim();
       const phone = isPhoneLayout();
 
-      document.getElementById("hudFarmName").textContent = farmLabel.toLowerCase().endsWith("farm")
-        ? farmLabel
-        : `${farmLabel} Farm`;
-      document.getElementById("hudFarmerName").textContent = `Farmer ${farmerLabel}`;
+      const cleanBase = farmLabel.replace(/\s+(farm|tower|tea house)$/i, "").trim() || farmLabel;
+      document.getElementById("hudFarmName").textContent = wiz
+        ? `${cleanBase} Tower`
+        : (mochi
+          ? `${cleanBase} Tea House`
+          : (farmLabel.toLowerCase().endsWith("farm") ? farmLabel : `${farmLabel} Farm`));
+      document.getElementById("hudFarmerName").textContent = wiz
+        ? `Wizard ${farmerLabel}`
+        : (mochi ? `Chef ${farmerLabel}` : `Farmer ${farmerLabel}`);
       document.getElementById("hudPortrait").innerHTML = renderFarmerSVG(state.farmer);
       document.getElementById("hudSeasonIcon").innerHTML = `<span style="display:inline-flex;width:16px;height:16px;">${getSeasonIconSVG(calSeason)}</span>`;
       document.getElementById("hudCalendarText").textContent = phone
@@ -4299,7 +6881,8 @@
       const mMusic = document.getElementById("mMusicVal");
       if (mSfx) mSfx.textContent = sfxTxt;
       if (mMusic) mMusic.textContent = musicTxt;
-      document.getElementById("farmTitleIcon").innerHTML = `<span style="display:inline-flex;width:18px;height:18px;">${getSpriteSVG("stage_bud")}</span>`;
+      const titleSprite = wiz ? "wiz_cauldron" : (mochi ? "mochi_sakura" : "stage_bud");
+      document.getElementById("farmTitleIcon").innerHTML = `<span style="display:inline-flex;width:18px;height:18px;">${getSpriteSVG(titleSprite)}</span>`;
     }
 
     function getConflicts(entries) {
@@ -4384,7 +6967,7 @@
           } else {
             cell.textContent = String(val);
           }
-          cell.setAttribute("aria-label", `Row ${r + 1} Column ${c + 1}: ${iconMode ? TILE_ICONS[val].name : val}`);
+          cell.setAttribute("aria-label", `Row ${r + 1} Column ${c + 1}: ${iconMode ? wTileIconName(val) : val}`);
         } else if (notes[i] && notes[i].length > 0) {
           let html = '<span class="notes-grid">';
           for (let d = 1; d <= 9; d++) {
@@ -4393,7 +6976,7 @@
             if (!has) {
               html += '<span class="note-slot"></span>';
             } else if (iconMode) {
-              html += `<span class="note-slot${isMatch ? " note-match-icon" : ""}"><span class="note-dot" style="background:${TILE_ICONS[d].color}" title="${TILE_ICONS[d].name}"></span></span>`;
+              html += `<span class="note-slot${isMatch ? " note-match-icon" : ""}"><span class="note-dot" style="background:${TILE_ICONS[d].color}" title="${wTileIconName(d)}"></span></span>`;
             } else {
               html += `<span class="note-slot${isMatch ? " note-match-num" : ""}">${d}</span>`;
             }
@@ -4419,7 +7002,10 @@
       notesBtn.classList.toggle("active", state.prefs.notesMode);
 
       const tileBtn = document.getElementById("tileModeBtn");
-      tileBtn.textContent = iconMode ? "Tiles: Farm" : "Tiles: 1-9";
+      const tileW = getWorldMode();
+      tileBtn.textContent = iconMode
+        ? (tileW === "wizard" ? "Tiles: Magic" : (tileW === "mochi" ? "Tiles: Mochi" : "Tiles: Farm"))
+        : "Tiles: 1-9";
       tileBtn.classList.toggle("active", iconMode);
 
       const hintBtn = document.getElementById("hintBtn");
@@ -4443,7 +7029,7 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "pixel-btn key-btn" + (rem === 0 ? " completed" : "");
-        btn.title = `${d} — ${TILE_ICONS[d].name} (${rem} left)`;
+        btn.title = `${d} — ${wTileIconName(d)} (${rem} left)`;
         if (iconMode) {
           btn.innerHTML = `
             <span class="key-rem">${rem === 0 ? "★" : rem}</span>
@@ -4463,9 +7049,14 @@
 
     function renderBrews() {
       const b = state.farm.brews || { coffee: 0, tea: 0, clarity: 0 };
-      document.getElementById("brewCoffeeIcon").innerHTML = getSpriteSVG("coffee");
-      document.getElementById("brewTeaIcon").innerHTML = getSpriteSVG("tealeaf");
-      document.getElementById("brewClarityIcon").innerHTML = getSpriteSVG("sunflower");
+      document.getElementById("brewCoffeeIcon").innerHTML = getSpriteSVG(wBrewSprite("coffee"));
+      document.getElementById("brewTeaIcon").innerHTML = getSpriteSVG(wBrewSprite("tea"));
+      document.getElementById("brewClarityIcon").innerHTML = getSpriteSVG(wBrewSprite("clarity"));
+
+      const cName = document.getElementById("brewCoffeeName");
+      const clName = document.getElementById("brewClarityName");
+      if (cName) cName.textContent = wBrewShort("coffee");
+      if (clName) clName.textContent = wBrewShort("clarity");
 
       document.getElementById("brewCoffeeCount").textContent = String(b.coffee || 0);
       document.getElementById("brewTeaCount").textContent = String(b.tea || 0);
@@ -4475,7 +7066,7 @@
       const teaBtn = document.getElementById("brewTeaBtn");
       const shielded = Boolean(state.puzzle.shieldActive);
       teaBtn.classList.toggle("shield-on", shielded);
-      document.getElementById("brewTeaLabel").textContent = shielded ? "Shielded" : "Tea";
+      document.getElementById("brewTeaLabel").textContent = shielded ? "Shielded" : wBrewShort("tea");
       const teaSub = document.getElementById("brewTeaSub");
       if (teaSub) teaSub.textContent = shielded ? "Safe!" : "1× Shield";
       const shieldPill = document.getElementById("shieldStatusPill");
@@ -4487,38 +7078,49 @@
     function renderFarm() {
       ensureTownOrders(false);
       const season = getCalendarSeason();
+      const w = getWorldMode();
+      const wiz = w === "wizard";
+      const mochi = w === "mochi";
+      const pick = (farmVal, wizVal, mochiVal) => (wiz ? wizVal : (mochi ? mochiVal : farmVal));
       const seasonCropIds = SEASON_CROPS[season];
       if (!seasonCropIds.includes(state.farm.selectedSeed)) {
         state.farm.selectedSeed = seasonCropIds[0];
       }
 
-      // Morning Weather Banner
-      const weather = WEATHERS[state.farm.weather] || WEATHERS.sunny;
-      document.getElementById("weatherIcon").innerHTML = getWeatherIconSVG(weather.id);
+      // Morning Weather / Astral / Tea Street Forecast Banner
+      const weatherId = state.farm.weather || "sunny";
+      const weather = wWeather(weatherId);
+      document.getElementById("weatherIcon").innerHTML = getWeatherIconSVG(weatherId);
       document.getElementById("weatherName").textContent = weather.name;
       document.getElementById("weatherBonusText").textContent = weather.bonus;
 
-      // Farmer & Pet on the farm stage
+      // Character & Companion on the stage
       document.getElementById("farmFarmer").innerHTML = renderFarmerSVG(state.farmer);
       document.getElementById("farmPetInner").innerHTML = renderPetSVG(state.farmer.pet);
 
-      // Owned Decor shelf
+      // Owned Decor / Arcane Curios / Tea House Charms shelf
       const decorShelf = document.getElementById("decorShelf");
       decorShelf.innerHTML = "";
       state.farm.decor.forEach(id => {
-        const item = DECOR_ITEMS.find(d => d.id === id);
-        if (!item) return;
+        const rawItem = DECOR_ITEMS.find(d => d.id === id);
+        if (!rawItem) return;
+        const item = wDecor(rawItem);
         const wrap = document.createElement("div");
-        wrap.className = "decor-item" + (id === "lantern" || id === "tower" ? " glow" : "");
+        wrap.className = "decor-item" + (id === "lantern" || id === "tower" || wiz || (mochi && id === "scarecrow") ? " glow" : "");
         wrap.title = `${item.name} — ${item.desc}`;
-        wrap.innerHTML = getSpriteSVG(id);
+        wrap.innerHTML = getSpriteSVG(item.sprite);
         decorShelf.appendChild(wrap);
       });
 
-      // 3x3 Garden Plots
+      // 3x3 Garden / Conservatory / Bamboo Counter Plots
       const garden = document.getElementById("gardenGrid");
       garden.innerHTML = "";
       let matureCount = 0;
+
+      const actVerb = pick("Plant", "Grow", "Prep");
+      const collectVerb = pick("Harvest", "Gather", "Plate");
+      const collectLower = pick("harvest", "gather", "plate");
+      const brewVerb = pick("brews", "distills", "whisks");
 
       state.farm.plots.forEach((plot, idx) => {
         const tile = document.createElement("button");
@@ -4527,61 +7129,63 @@
         tile.dataset.plotIdx = idx;
 
         if (!plot) {
-          tile.innerHTML = `<span class="plot-empty-hint">+ Plant</span>`;
+          tile.innerHTML = `<span class="plot-empty-hint">+ ${actVerb}</span>`;
           const seed = CROPS[state.farm.selectedSeed];
-          tile.title = `Plant ${seed.name} (${seed.cost}g)`;
+          tile.title = `${actVerb} ${wCropName(state.farm.selectedSeed)} (${seed.cost}g)`;
           tile.addEventListener("click", () => plantCrop(idx));
         } else {
           const crop = CROPS[plot.cropId];
+          const cropLabel = wCropName(plot.cropId);
           const isMature = plot.age >= crop.days;
           tile.classList.add("planted");
           if (isMature) {
             matureCount++;
             tile.classList.add("mature");
           }
-          let spriteName = "stage_seed";
-          if (isMature) spriteName = crop.sprite;
-          else if (plot.age >= crop.days - 1 && crop.days >= 3) spriteName = "stage_bud";
-          else if (plot.age >= 1) spriteName = "stage_sprout";
+          let spriteName = wStageSprite("stage_seed");
+          if (isMature) spriteName = wCropSprite(plot.cropId);
+          else if (plot.age >= crop.days - 1 && crop.days >= 3) spriteName = wStageSprite("stage_bud");
+          else if (plot.age >= 1) spriteName = wStageSprite("stage_sprout");
 
           const left = Math.max(0, crop.days - plot.age);
-          const brewLabel = BREW_META[crop.brew]?.name || "Brew";
+          const brewLabel = wBrewName(crop.brew);
           tile.innerHTML = `
             <span class="plot-sprite">${getSpriteSVG(spriteName)}</span>
-            <span class="plot-badge">${isMature ? `Harvest +${getCropSellValue(crop)}g` : `${left}d left`}</span>
+            <span class="plot-badge">${isMature ? `${collectVerb} +${getCropSellValue(crop)}g` : `${left}d left`}</span>
           `;
           tile.title = isMature
-            ? `Click to harvest ${crop.name} for +${getCropSellValue(crop)}g & +1 ${brewLabel}!`
-            : `${crop.name} — ${left} puzzle day${left > 1 ? "s" : ""} until harvest (brews ${brewLabel})`;
+            ? `Click to ${collectLower} ${cropLabel} for +${getCropSellValue(crop)}g & +1 ${brewLabel}!`
+            : `${cropLabel} — ${left} puzzle day${left > 1 ? "s" : ""} until ready (${brewVerb} ${brewLabel})`;
           tile.addEventListener("click", () => {
             if (isMature) harvestCrop(idx, tile);
-            else showToast(`${crop.name} needs ${left} more completed puzzle${left > 1 ? "s" : ""} to mature!`);
+            else showToast(`${cropLabel} needs ${left} more completed puzzle${left > 1 ? "s" : ""} to be ready!`);
           });
         }
         garden.appendChild(tile);
       });
 
-      document.getElementById("harvestAllBtn").style.display = matureCount > 0 ? "inline-flex" : "none";
+      const hAllBtn = document.getElementById("harvestAllBtn");
+      hAllBtn.style.display = matureCount > 0 ? "inline-flex" : "none";
+      hAllBtn.textContent = `${collectVerb} All`;
       const ripeBadge = document.getElementById("phoneRipeBadge");
       if (ripeBadge) {
         ripeBadge.textContent = `${matureCount} ready`;
         ripeBadge.classList.toggle("hidden", matureCount === 0);
       }
 
-      // Seed Pouch Cards (with inline Brew chips & active Order badges)
-      document.getElementById("seedPouchTitle").textContent = `${SEASON_LABELS[season]} Seeds`;
+      // Seed / Reagent / Sweet Menu Cards
+      document.getElementById("seedPouchTitle").textContent = `${SEASON_LABELS[season]} ${pick("Seeds", "Reagents", "Sweets")}`;
       const neededCropIds = new Set(
         state.town.orders
           .filter(o => o.cropProg < o.cropTarget)
           .map(o => o.cropId)
       );
-      const brewShortLabel = { coffee: "Coffee", tea: "Tea", clarity: "Clarity" };
-      const brewIconSprite = { coffee: "coffee", tea: "tealeaf", clarity: "sunflower" };
 
       const seedCards = document.getElementById("seedCards");
       seedCards.innerHTML = "";
       seasonCropIds.forEach(cid => {
         const crop = CROPS[cid];
+        const cropLabel = wCropName(cid);
         const sellVal = getCropSellValue(crop);
         const isOrdered = neededCropIds.has(cid);
         const card = document.createElement("button");
@@ -4589,12 +7193,12 @@
         card.className = "seed-card" + (state.farm.selectedSeed === cid ? " selected" : "");
         card.innerHTML = `
           ${isOrdered ? `<span class="seed-order-tag">★ Order</span>` : ""}
-          ${getSpriteSVG(crop.sprite)}
-          <span class="seed-name">${crop.name}</span>
+          ${getSpriteSVG(wCropSprite(cid))}
+          <span class="seed-name">${cropLabel}</span>
           <span class="seed-meta">${crop.cost}g→${sellVal}g · ${crop.days}d</span>
-          <span class="seed-brew-chip">${getSpriteSVG(brewIconSprite[crop.brew])}<span>+${brewShortLabel[crop.brew]}</span></span>
+          <span class="seed-brew-chip">${getSpriteSVG(wBrewSprite(crop.brew))}<span>+${wBrewShort(crop.brew)}</span></span>
         `;
-        card.title = `Buy & plant for ${crop.cost}g, grows in ${crop.days} days, sells for ${sellVal}g & brews +1 ${BREW_META[crop.brew].name}${isOrdered ? " (Requested in Town Square!)" : ""}`;
+        card.title = `${actVerb} for ${crop.cost}g, takes ${crop.days} days, sells for ${sellVal}g & ${brewVerb} +1 ${wBrewName(crop.brew)}${isOrdered ? " (Requested in active order!)" : ""}`;
         card.addEventListener("click", () => {
           state.farm.selectedSeed = cid;
           AudioEngine.tap();
@@ -4604,12 +7208,12 @@
         seedCards.appendChild(card);
       });
 
-      // Compact Farm Stats Footer
+      // Compact Stats Footer
       document.getElementById("statSolved").textContent = String(state.farm.solved);
       document.getElementById("statHarvested").textContent = String(state.farm.harvested);
       document.getElementById("statStreak").textContent = String(state.farm.streak);
 
-      // Town Square badges & Active Orders Strip
+      // Town Square / Wizard's Guild / Tea Street badges & Active Orders Strip
       const readyOrders = getReadyOrderCount();
       const hudTownBadge = document.getElementById("hudTownBadge");
       const phoneTownBadge = document.getElementById("phoneTownBadge");
@@ -4627,17 +7231,17 @@
       if (noticeStrip && noticeText) {
         noticeStrip.classList.toggle("has-ready", readyOrders > 0);
         noticeText.textContent = readyOrders > 0
-          ? `★ ${readyOrders} Harvest Order${readyOrders > 1 ? "s" : ""} Ready!`
-          : `Town Square · Active Orders`;
+          ? `★ ${readyOrders} ${pick("Harvest", "Guild", "Tea Street")} Order${readyOrders > 1 ? "s" : ""} Ready!`
+          : `${pick("Town Square", "Wizard's Guild", "Tea Street")} · Active Orders`;
       }
       if (noticeOrders) {
+        const fallbackPlace = pick("Town", "Guild", "Street");
         const summaries = state.town.orders.map(o => {
           const npc = TOWNSFOLK.find(v => v.id === o.npcId);
-          const crop = CROPS[o.cropId];
           const readyTag = isOrderReady(o) ? " ✓" : "";
-          return `${npc ? npc.name : "Town"}: ${crop ? crop.name : "Crop"} ${o.cropProg}/${o.cropTarget}${readyTag}`;
+          return `${npc ? npc.name : fallbackPlace}: ${wCropName(o.cropId)} ${o.cropProg}/${o.cropTarget}${readyTag}`;
         });
-        noticeOrders.textContent = summaries.length ? summaries.join("  ·  ") : "Visit Town Square for new requests";
+        noticeOrders.textContent = summaries.length ? summaries.join("  ·  ") : "Visit for new requests";
       }
     }
 
@@ -4767,10 +7371,18 @@
         if (plot) plot.age += growthStep;
       });
 
-      // Miso 4♥ perk: +1 Tea Shield every 2 solves
+      // Miso 4♥ perk: +1 Tea Shield / Aegis Tonic / Yuzu Cup every 2 solves
+      const w = getWorldMode();
+      const pick = (farmVal, wizVal, mochiVal) => (w === "wizard" ? wizVal : (w === "mochi" ? mochiVal : farmVal));
       let bonusBrewMsg = "";
       if (hasVillagerPerk("miso", 4) && state.farm.solved % 2 === 0) {
-        if (grantBrew("tea", 1)) bonusBrewMsg = "Miso brewed you +1 Tea Shield!";
+        if (grantBrew("tea", 1)) {
+          bonusBrewMsg = pick(
+            "Miso brewed you +1 Tea Shield!",
+            "Miso distilled +1 Aegis Tonic!",
+            "Miso whisked +1 Yuzu Cup!"
+          );
+        }
       }
 
       const prevSeason = getCalendarSeason();
@@ -4793,18 +7405,18 @@
             grantBrew(crop.brew, 1);
             recordCropForOrders(crop.id, 1);
           } else {
-            autoHarvestGold += crop.cost; // Kind seed refund
+            autoHarvestGold += crop.cost; // Kind refund
           }
           return null;
         });
 
-        // Pip 5♥ perk: +1 Clarity Brew every new season
+        // Pip 5♥ perk: +1 Clarity Brew / Mind Draught / Sencha Zen every new season
         if (hasVillagerPerk("pip", 5)) {
           grantBrew("clarity", 1);
         }
       }
 
-      // Roll tomorrow's weather & reset daily villager chats
+      // Roll tomorrow's weather & reset daily chats
       state.farm.weather = rollNextWeather(state.farm.weather);
       state.town.chattedToday = {};
       ensureTownOrders(seasonChanged);
@@ -4817,35 +7429,40 @@
 
       // Populate Victory / End-of-Day Modal
       const newSeason = getCalendarSeason();
-      const nextWeather = WEATHERS[state.farm.weather] || WEATHERS.sunny;
+      const nextWeather = wWeather(state.farm.weather);
+      const diffTitle = wDiffName(state.puzzle.difficulty);
       document.getElementById("victoryTitle").textContent = seasonChanged
         ? `Welcome to ${SEASON_LABELS[newSeason]}!`
-        : `${diff.name} Puzzle Solved!`;
+        : `${diffTitle} ${pick("Puzzle", "Ritual", "Puzzle")} Solved!`;
 
       document.getElementById("victorySummaryText").textContent =
         `Finished in ${formatTime(state.puzzle.elapsedSec)} with ${state.puzzle.mistakes} mistake${state.puzzle.mistakes === 1 ? "" : "s"}. Tomorrow's forecast: ${nextWeather.name} (${nextWeather.bonus}).`;
 
       const quoteEl = document.getElementById("victoryFavorite");
-      const fav = (state.farmer.favThing || "Warm Bread").trim();
+      const fav = (state.farmer.favThing || pick("Warm Bread", "Candlelight", "Matcha Parfait")).trim();
       if (state.farm.solved === 1 || state.farm.solved % 3 === 0 || state.puzzle.difficulty === "master") {
         quoteEl.style.display = "block";
-        quoteEl.textContent = `★ A cozy victory — makes you smile and think of ${fav}!`;
+        quoteEl.textContent = pick(
+          `★ A cozy victory — makes you smile and think of ${fav}!`,
+          `★ An enchanting victory — fills the tower with the glow of ${fav}!`,
+          `★ A sweet victory — fills the tea house with the warmth of ${fav}!`
+        );
       } else {
         quoteEl.style.display = "none";
       }
 
       let ledgerHtml = `
-        <div class="shipping-row"><span>${diff.name} Puzzle Reward</span><span>+${baseGold}g</span></div>
+        <div class="shipping-row"><span>${diffTitle} Puzzle Reward</span><span>+${baseGold}g</span></div>
       `;
-      if (flawlessBonus) ledgerHtml += `<div class="shipping-row"><span>Flawless Harvest Bonus</span><span>+${flawlessBonus}g</span></div>`;
-      if (friendBonus) ledgerHtml += `<div class="shipping-row"><span>Town Friendship Bonus</span><span>+${friendBonus}g</span></div>`;
-      if (rainyBonus) ledgerHtml += `<div class="shipping-row"><span>Flora's Rainy Blessing</span><span>+${rainyBonus}g</span></div>`;
-      if (rainyGrowth && plantedCount > 0) ledgerHtml += `<div class="shipping-row"><span>Rainy Day Super-Growth</span><span>+1 Extra Day!</span></div>`;
-      if (towerBonus) ledgerHtml += `<div class="shipping-row"><span>Harvest Tower Bonus (+25%)</span><span>+${towerBonus}g</span></div>`;
+      if (flawlessBonus) ledgerHtml += `<div class="shipping-row"><span>${pick("Flawless Harvest Bonus", "Flawless Spell Bonus", "Flawless Craft Bonus")}</span><span>+${flawlessBonus}g</span></div>`;
+      if (friendBonus) ledgerHtml += `<div class="shipping-row"><span>${pick("Town Friendship Bonus", "Guild Friendship Bonus", "Tea Street Friendship Bonus")}</span><span>+${friendBonus}g</span></div>`;
+      if (rainyBonus) ledgerHtml += `<div class="shipping-row"><span>${pick("Flora's Rainy Blessing", "Flora's Starfall Blessing", "Flora's Misty Bloom")}</span><span>+${rainyBonus}g</span></div>`;
+      if (rainyGrowth && plantedCount > 0) ledgerHtml += `<div class="shipping-row"><span>${pick("Rainy Day Super-Growth", "Starfall Super-Growth", "Misty Rain Fast-Steam")}</span><span>+1 Extra Day!</span></div>`;
+      if (towerBonus) ledgerHtml += `<div class="shipping-row"><span>${pick("Harvest Tower Bonus (+25%)", "Grand Wizard Spire (+25%)", "Golden Pagoda Bonus (+25%)")}</span><span>+${towerBonus}g</span></div>`;
       if (seasonChanged && autoHarvestGold > 0) {
-        ledgerHtml += `<div class="shipping-row"><span>${SEASON_LABELS[prevSeason]} Auto-Harvest (${autoHarvestCount} crops)</span><span>+${autoHarvestGold}g</span></div>`;
+        ledgerHtml += `<div class="shipping-row"><span>${SEASON_LABELS[prevSeason]} ${pick("Auto-Harvest", "Auto-Gather", "Auto-Plate")} (${autoHarvestCount} ${pick("crops", "reagents", "sweets")})</span><span>+${autoHarvestGold}g</span></div>`;
       }
-      if (bonusBrewMsg) ledgerHtml += `<div class="shipping-row"><span>${bonusBrewMsg}</span><span>🍵</span></div>`;
+      if (bonusBrewMsg) ledgerHtml += `<div class="shipping-row"><span>${bonusBrewMsg}</span><span>${pick("🍵", "⚗", "🍵")}</span></div>`;
       ledgerHtml += `<div class="shipping-row total"><span>Total Gold Earned</span><span>+${totalGold}g</span></div>`;
       document.getElementById("shippingLedger").innerHTML = ledgerHtml;
       document.getElementById("victoryModal").classList.remove("hidden");
@@ -4878,11 +7495,11 @@
         if (!same) {
           if (digit !== state.puzzle.solution[selectedCell]) {
             if (state.puzzle.shieldActive) {
-              // Tea Shield absorbs the mistake cleanly!
+              // Tea Shield / Aegis Tonic absorbs the mistake cleanly!
               state.puzzle.shieldActive = false;
               state.puzzle.entries[selectedCell] = 0;
               AudioEngine.plant();
-              showToast("Tea Shield absorbed a mistake! Your Flawless streak is safe!");
+              showToast(`${wBrewName("tea")} absorbed a mistake! Your Flawless streak is safe!`);
               renderBrews();
             } else {
               state.puzzle.mistakes++;
@@ -4937,7 +7554,7 @@
       if (state.puzzle.won) return;
       const cost = 30;
       if (state.farm.gold < cost) {
-        showToast("Need 30g for a Hint — or sip Coffee for a free reveal!");
+        showToast(`Need 30g for a Hint — or sip ${wBrewName("coffee")} for a free reveal!`);
         AudioEngine.error();
         return;
       }
@@ -4975,14 +7592,22 @@
         void cellEl.offsetWidth;
         cellEl.classList.add("hint-pop");
       }
-      showToast(cost === 0 ? "A friendly forest sprite revealed a tile!" : "Forest sprite revealed a tile! (-30g)");
+      const hw = getWorldMode();
+      showToast(hw === "wizard"
+        ? "An arcane spark revealed a tile! (-30g)"
+        : (hw === "mochi" ? "A lucky bell revealed a tile! (-30g)" : "Forest sprite revealed a tile! (-30g)"));
       checkPuzzleVictory();
     }
 
     function useCoffee() {
       if (state.puzzle.won) return;
+      const w = getWorldMode();
       if ((state.farm.brews.coffee || 0) <= 0) {
-        showToast("Harvest fast crops (like Parsnips or Blueberries) to brew more Coffee!");
+        showToast(w === "wizard"
+          ? "Gather fast 2-day reagents (like Moonroot or Starberry) to distill more Sight Elixir!"
+          : (w === "mochi"
+            ? "Plate quick 2-day sweets (like Sakura Mochi or Raindrop Mochi) to whisk more Matcha Whisk!"
+            : "Harvest fast crops (like Parsnips or Blueberries) to brew more Coffee!"));
         return;
       }
       let target = selectedCell;
@@ -5014,14 +7639,19 @@
         void cellEl.offsetWidth;
         cellEl.classList.add("hint-pop");
       }
-      showToast("Sipped Coffee — revealed a tile for free!");
+      showToast(`Sipped ${wBrewName("coffee")} — revealed a tile for free!`);
       checkPuzzleVictory();
     }
 
     function useTeaShield() {
       if (state.puzzle.won || state.puzzle.shieldActive) return;
+      const w = getWorldMode();
       if ((state.farm.brews.tea || 0) <= 0) {
-        showToast("Harvest mid-tier crops (like Strawberries or Melons) to brew Tea Shield!");
+        showToast(w === "wizard"
+          ? "Gather mid-tier reagents (like Ember Berry or Sun Orb) to distill Aegis Tonic!"
+          : (w === "mochi"
+            ? "Plate mid-tier sweets (like Ichigo Daifuku or Matcha Daifuku) to whisk Yuzu Cup!"
+            : "Harvest mid-tier crops (like Strawberries or Melons) to brew Tea Shield!"));
         return;
       }
       state.farm.brews.tea--;
@@ -5029,13 +7659,18 @@
       AudioEngine.plant();
       saveState();
       renderBrews();
-      showToast("Tea Shield active! Your next mistake on this board will be forgiven.");
+      showToast(`${wBrewName("tea")} active! Your next mistake on this board will be forgiven.`);
     }
 
     function useClarity() {
       if (state.puzzle.won) return;
+      const w = getWorldMode();
       if ((state.farm.brews.clarity || 0) <= 0) {
-        showToast("Grow prized 3-day crops (like Cauliflower or Sunfruit) to brew Clarity!");
+        showToast(w === "wizard"
+          ? "Grow prized 3-day reagents (like Crystal Lotus or Phoenix Pod) to distill Mind Draught!"
+          : (w === "mochi"
+            ? "Steam prized 3-day sweets (like Hanami Dango or Yuzu Kakigori) to steep Sencha Zen!"
+            : "Grow prized 3-day crops (like Cauliflower or Sunfruit) to brew Clarity!"));
         return;
       }
       const selR = Math.floor(selectedCell / 9);
@@ -5064,7 +7699,7 @@
       }
       if (filledCells === 0) {
         state.puzzle.undoStack.pop();
-        showToast("Select a 3x3 box with empty cells to use Clarity Brew!");
+        showToast(`Select a 3x3 box with empty cells to use ${wBrewName("clarity")}!`);
         return;
       }
       state.farm.brews.clarity--;
@@ -5072,7 +7707,7 @@
       saveState();
       renderBoard();
       renderBrews();
-      showToast(`Clarity Brew filled exact notes for ${filledCells} cell${filledCells > 1 ? "s" : ""} in this 3x3 box!`);
+      showToast(`${wBrewName("clarity")} filled exact notes for ${filledCells} cell${filledCells > 1 ? "s" : ""} in this 3x3 box!`);
     }
 
     function startNewPuzzle(difficultyKey = state.puzzle.difficulty) {
@@ -5091,10 +7726,13 @@
         shieldActive: false,
         won: false
       };
-      // Bram 4♥ perk: +1 free Coffee if pantry is empty
+      // Bram 4♥ perk: +1 free Coffee / Sight Elixir / Matcha Whisk if shelf is empty
       if (hasVillagerPerk("bram", 4) && (state.farm.brews.coffee || 0) === 0) {
         grantBrew("coffee", 1);
-        showToast("Bram sent over a fresh mug of Coffee!");
+        const bw = getWorldMode();
+        showToast(bw === "wizard"
+          ? "Bram sent over a fresh vial of Sight Elixir!"
+          : (bw === "mochi" ? "Bram whisked you a fresh bowl of Matcha Whisk!" : "Bram sent over a fresh mug of Coffee!"));
       }
       // Select first empty cell
       const firstEmpty = givens.findIndex(v => v === 0);
@@ -5107,7 +7745,7 @@
     }
 
     /* =========================================================================
-       9. MINI-FARM ACTIONS (PLANT, HARVEST, SHOP)
+       9. MINI-FARM / APOTHECARY / TEA HOUSE ACTIONS
        ========================================================================= */
     function getCropSellValue(crop) {
       let val = crop.sell;
@@ -5121,8 +7759,14 @@
       if (state.farm.plots[plotIdx]) return;
       const crop = CROPS[state.farm.selectedSeed];
       if (!crop) return;
+      const w = getWorldMode();
+      const cropLabel = wCropName(crop.id);
       if (state.farm.gold < crop.cost) {
-        showToast(`Need ${crop.cost}g to plant ${crop.name}. Solve puzzles or harvest ripe crops!`);
+        showToast(w === "wizard"
+          ? `Need ${crop.cost}g to grow ${cropLabel}. Solve puzzles or gather ripe reagents!`
+          : (w === "mochi"
+            ? `Need ${crop.cost}g to prep ${cropLabel}. Solve puzzles or plate finished sweets!`
+            : `Need ${crop.cost}g to plant ${cropLabel}. Solve puzzles or harvest ripe crops!`));
         AudioEngine.error();
         return;
       }
@@ -5134,7 +7778,8 @@
       renderHUD();
       renderFarm();
       const tile = document.querySelector(`.plot-tile[data-plot-idx="${plotIdx}"]`);
-      spawnFloat(tile, greenThumb ? `-${crop.cost}g Sprout!` : `-${crop.cost}g`);
+      const bonusTag = w === "wizard" ? "Bloom!" : (w === "mochi" ? "Steamed!" : "Sprout!");
+      spawnFloat(tile, greenThumb ? `-${crop.cost}g ${bonusTag}` : `-${crop.cost}g`);
     }
 
     function harvestCrop(plotIdx, tileEl) {
@@ -5155,11 +7800,12 @@
       renderBrews();
       renderFarm();
       triggerFarmerCheer(`+${earned}g!`);
-      const brewNote = gotBrew ? ` +1 ${BREW_META[crop.brew].name}` : "";
-      if (tileEl) spawnFloat(document.getElementById("farmStage"), `+${earned}g ${crop.name}!${brewNote}`);
+      const brewNote = gotBrew ? ` +1 ${wBrewName(crop.brew)}` : "";
+      if (tileEl) spawnFloat(document.getElementById("farmStage"), `+${earned}g ${wCropName(crop.id)}!${brewNote}`);
     }
 
     function harvestAllMature() {
+      const w = getWorldMode();
       let total = 0, count = 0;
       const brewed = [];
       state.farm.plots.forEach((plot, idx) => {
@@ -5170,7 +7816,7 @@
           count++;
           state.farm.harvested++;
           state.farm.plots[idx] = null;
-          if (grantBrew(crop.brew, 1)) brewed.push(BREW_META[crop.brew].name);
+          if (grantBrew(crop.brew, 1)) brewed.push(wBrewName(crop.brew));
           recordCropForOrders(crop.id, 1);
         }
       });
@@ -5182,21 +7828,32 @@
         renderBrews();
         renderFarm();
         triggerFarmerCheer(`+${total}g!`);
-        const brewSummary = brewed.length ? ` & brewed ${brewed.length} perk${brewed.length > 1 ? "s" : ""}` : "";
-        showToast(`Harvested ${count} crop${count > 1 ? "s" : ""} for +${total}g${brewSummary}!`);
+        const brewSummary = brewed.length
+          ? (w === "wizard"
+            ? ` & distilled ${brewed.length} potion${brewed.length > 1 ? "s" : ""}`
+            : (w === "mochi"
+              ? ` & whisked ${brewed.length} drink${brewed.length > 1 ? "s" : ""}`
+              : ` & brewed ${brewed.length} perk${brewed.length > 1 ? "s" : ""}`))
+          : "";
+        showToast(w === "wizard"
+          ? `Gathered ${count} reagent${count > 1 ? "s" : ""} for +${total}g${brewSummary}!`
+          : (w === "mochi"
+            ? `Plated ${count} sweet${count > 1 ? "s" : ""} for +${total}g${brewSummary}!`
+            : `Harvested ${count} crop${count > 1 ? "s" : ""} for +${total}g${brewSummary}!`));
       }
     }
 
     function renderShop() {
       const grid = document.getElementById("decorShopGrid");
       grid.innerHTML = "";
-      DECOR_ITEMS.forEach(item => {
+      DECOR_ITEMS.forEach(rawItem => {
+        const item = wDecor(rawItem);
         const owned = state.farm.decor.includes(item.id);
         const canAfford = state.farm.gold >= item.cost;
         const card = document.createElement("div");
         card.className = "parchment-box shop-card";
         card.innerHTML = `
-          ${getSpriteSVG(item.id)}
+          ${getSpriteSVG(item.sprite)}
           <div class="shop-card-name">${item.name}</div>
           <div class="shop-card-desc">${item.desc}</div>
         `;
@@ -5214,8 +7871,10 @@
           renderHUD();
           renderFarm();
           renderShop();
-          triggerFarmerCheer("New Decor!");
-          showToast(`Placed ${item.name} on ${state.farmer.farmName} Farm!`);
+          const sw = getWorldMode();
+          triggerFarmerCheer(sw === "wizard" ? "New Curio!" : (sw === "mochi" ? "Lucky Charm!" : "New Decor!"));
+          const spot = sw === "wizard" ? "tower" : (sw === "mochi" ? "tea house" : "garden");
+          showToast(`Placed ${item.name} in your ${spot}!`);
         });
         card.appendChild(btn);
         grid.appendChild(card);
@@ -5227,8 +7886,30 @@
        ========================================================================= */
     function openCreatorModal(isFirstRun) {
       draftFarmer = { ...state.farmer };
-      document.getElementById("creatorModalTitle").textContent = isFirstRun ? "Create Your Farmer" : "Farmer Wardrobe";
-      document.getElementById("confirmFarmerBtn").textContent = isFirstRun ? "Start Farming!" : "Save Look";
+      const w = getWorldMode();
+      if (isFirstRun && w === "wizard") {
+        if (draftFarmer.farmName === "Clover") draftFarmer.farmName = "Moonspire";
+        if (draftFarmer.favThing === "Warm Bread") draftFarmer.favThing = "Candlelight";
+        if (draftFarmer.outfit === 0 && draftFarmer.hat === 1 && draftFarmer.pet === 0) {
+          draftFarmer.outfit = 6;
+          draftFarmer.hat = 7;
+          draftFarmer.pet = 4;
+        }
+      } else if (isFirstRun && w === "mochi") {
+        if (draftFarmer.farmName === "Clover") draftFarmer.farmName = "Sakura";
+        if (draftFarmer.favThing === "Warm Bread") draftFarmer.favThing = "Matcha Parfait";
+        if (draftFarmer.outfit === 0 && draftFarmer.hat === 1 && draftFarmer.pet === 0) {
+          draftFarmer.outfit = 7; // Sakura Kimono
+          draftFarmer.hat = 8;    // Kitsune Mask
+          draftFarmer.pet = 5;    // Mochi Bunny
+        }
+      }
+      document.getElementById("creatorModalTitle").textContent = isFirstRun
+        ? (w === "wizard" ? "Create Your Wizard" : (w === "mochi" ? "Create Your Mochi Chef" : "Create Your Farmer"))
+        : (w === "wizard" ? "Wizard Wardrobe" : (w === "mochi" ? "Chef Wardrobe" : "Farmer Wardrobe"));
+      document.getElementById("confirmFarmerBtn").textContent = isFirstRun
+        ? (w === "wizard" ? "Enter the Tower!" : (w === "mochi" ? "Open Tea House!" : "Start Farming!"))
+        : "Save Look";
       document.getElementById("closeCreatorBtn").style.display = isFirstRun ? "none" : "inline-flex";
       document.getElementById("startNewFarmResetBtn").style.display = isFirstRun ? "none" : "inline-flex";
 
@@ -5298,20 +7979,40 @@
     }
 
     function randomizeDraftFarmer() {
-      const names = ["Rowan", "Hazel", "Milo", "Clara", "Finn", "Juniper", "Theo", "Maple", "Nora", "Arthur"];
-      const farms = ["Clover", "Meadow", "Sunbeam", "Honeydew", "Acorn", "Bramble", "Willow", "Orchard"];
-      const favs  = ["Warm Bread", "Fresh Coffee", "Apple Pie", "Rainy Days", "Wildberries", "Puzzles"];
+      const w = getWorldMode();
+      const names = w === "wizard"
+        ? ["Rowan", "Lyra", "Alaric", "Seraphina", "Orin", "Vesper", "Caelum", "Sylvi", "Elowen", "Bramwell"]
+        : (w === "mochi"
+          ? ["Hana", "Sora", "Mochi", "Yuki", "Ren", "Mei", "Kaito", "Aoi", "Nori", "Haru"]
+          : ["Rowan", "Hazel", "Milo", "Clara", "Finn", "Juniper", "Theo", "Maple", "Nora", "Arthur"]);
+      const farms = w === "wizard"
+        ? ["Moonspire", "Starfall", "Obsidian", "Lantern", "Aether", "Cinder", "Solstice", "Velvet"]
+        : (w === "mochi"
+          ? ["Sakura", "Matcha", "Komorebi", "Hanami", "Yuzu", "Tsukimi", "Kitsune", "Hinoki"]
+          : ["Clover", "Meadow", "Sunbeam", "Honeydew", "Acorn", "Bramble", "Willow", "Orchard"]);
+      const favs = w === "wizard"
+        ? ["Candlelight", "Starlight Brew", "Ancient Tomes", "Moonbeams", "Spellcraft", "Arcane Runes"]
+        : (w === "mochi"
+          ? ["Matcha Parfait", "Warm Dango", "Sakura Petals", "Yuzu Fizz", "Lantern Nights", "Origami"]
+          : ["Warm Bread", "Fresh Coffee", "Apple Pie", "Rainy Days", "Wildberries", "Puzzles"]);
+      const wizOutfits = [6, 3, 4, 5];    // Midnight Robe, Honey Sweater, Berry Vest, Cream Apron
+      const wizHats = [7, 5, 3, 0];       // Wizard Hat, Round Glasses, Flower Crown, None
+      const wizPets = [4, 1, 0, 2, 3];
+      const mochiOutfits = [7, 5, 4, 3];  // Sakura Kimono, Cream Apron, Berry Vest, Honey Sweater
+      const mochiHats = [8, 4, 3, 5, 0];  // Kitsune Mask, Hair Bow, Flower Crown, Round Glasses, None
+      const mochiPets = [5, 0, 1, 2];     // Mochi Bunny + cozy companions
+      const pickArr = arr => arr[Math.floor(Math.random() * arr.length)];
       draftFarmer = {
-        name: names[Math.floor(Math.random() * names.length)],
-        farmName: farms[Math.floor(Math.random() * farms.length)],
-        favThing: favs[Math.floor(Math.random() * favs.length)],
+        name: pickArr(names),
+        farmName: pickArr(farms),
+        favThing: pickArr(favs),
         skin: Math.floor(Math.random() * SKIN_TONES.length),
         hairStyle: Math.floor(Math.random() * HAIR_STYLES.length),
         hairColor: Math.floor(Math.random() * HAIR_COLORS.length),
         eyeColor: Math.floor(Math.random() * EYE_COLORS.length),
-        outfit: Math.floor(Math.random() * OUTFITS.length),
-        hat: Math.floor(Math.random() * HATS.length),
-        pet: Math.floor(Math.random() * PETS.length)
+        outfit: w === "wizard" ? pickArr(wizOutfits) : (w === "mochi" ? pickArr(mochiOutfits) : Math.floor(Math.random() * OUTFITS.length)),
+        hat: w === "wizard" ? pickArr(wizHats) : (w === "mochi" ? pickArr(mochiHats) : Math.floor(Math.random() * HATS.length)),
+        pet: w === "wizard" ? pickArr(wizPets) : (w === "mochi" ? pickArr(mochiPets) : Math.floor(Math.random() * PETS.length))
       };
       document.getElementById("inputFarmerName").value = draftFarmer.name;
       document.getElementById("inputFarmName").value = draftFarmer.farmName;
@@ -5386,6 +8087,33 @@
             continue;
           }
 
+          if (isWizardWorld()) {
+            // Drifting candlelit golden embers & bioluminescent teal arcane motes
+            p.x += Math.sin(t * 0.9 + p.phase) * 0.00038;
+            p.y -= 0.00028 + p.vy * 0.25;
+            if (p.y < -0.04) { p.y = 1.04; p.x = Math.random(); }
+            if (p.x < -0.04) p.x = 1.04; if (p.x > 1.04) p.x = -0.04;
+            const alpha = 0.28 + 0.58 * (0.5 + 0.5 * Math.sin(t * 2.8 + p.phase));
+            ctx.fillStyle = p.phase > 3.1
+              ? `rgba(116, 240, 220, ${alpha.toFixed(2)})`
+              : `rgba(245, 206, 108, ${alpha.toFixed(2)})`;
+            ctx.fillRect(Math.floor(p.x * w), Math.floor(p.y * h), p.size - 1, p.size - 1);
+            continue;
+          }
+
+          if (isMochiWorld()) {
+            // Drifting sakura petals & pastel wagashi sugar confetti
+            p.y += p.vy * 0.85;
+            p.x += p.vx + Math.sin(t * 1.6 + p.phase) * 0.00045;
+            if (p.y > 1.05) { p.y = -0.04; p.x = Math.random(); }
+            if (p.x < -0.05) p.x = 1.04; if (p.x > 1.05) p.x = -0.04;
+            ctx.fillStyle = p.phase > 4.2
+              ? "rgba(255, 166, 196, 0.82)"
+              : (p.phase > 2.1 ? "rgba(255, 224, 236, 0.86)" : "rgba(182, 232, 155, 0.72)");
+            ctx.fillRect(Math.floor(p.x * w), Math.floor(p.y * h), p.size + 1, p.size - 1);
+            continue;
+          }
+
           if (season === "summer") {
             // Drifting glowing fireflies
             p.x += Math.sin(t + p.phase) * 0.00035;
@@ -5432,7 +8160,7 @@
       document.getElementById("eraseBtn").addEventListener("click", handleErase);
       document.getElementById("hintBtn").addEventListener("click", handleHint);
 
-      // Harvest Pantry Brews (crop-powered puzzle toolkit)
+      // Harvest Pantry Brews / Potions / Tea House Drinks
       document.getElementById("brewCoffeeBtn").addEventListener("click", useCoffee);
       document.getElementById("brewTeaBtn").addEventListener("click", useTeaShield);
       document.getElementById("brewClarityBtn").addEventListener("click", useClarity);
@@ -5452,10 +8180,11 @@
         renderKeypad();
       });
 
-      // Farmer & Pet interactions on mini-farm
+      // Character & Companion interactions
       document.getElementById("farmFarmer").addEventListener("click", () => {
         AudioEngine.tap();
-        triggerFarmerCheer("Let's farm!");
+        const w = getWorldMode();
+        triggerFarmerCheer(w === "wizard" ? "Cast away!" : (w === "mochi" ? "Sweet!" : "Let's farm!"));
       });
       document.getElementById("farmPet").addEventListener("click", () => {
         AudioEngine.pet();
@@ -5463,7 +8192,7 @@
         PetWander.pauseForPet();
       });
 
-      // Harvest All & Farm Shop
+      // Harvest All & Shop
       document.getElementById("harvestAllBtn").addEventListener("click", harvestAllMature);
       document.getElementById("shopBtn").addEventListener("click", () => {
         AudioEngine.tap();
@@ -5474,7 +8203,7 @@
         document.getElementById("shopModal").classList.add("hidden");
       });
 
-      // Town Square (Village Orders & Townsfolk Relationships)
+      // Town Square / Wizard's Guild / Tea Street
       function openTownModal() {
         AudioEngine.tap();
         renderTownModal();
@@ -5512,9 +8241,10 @@
 
       document.getElementById("confirmFarmerBtn").addEventListener("click", () => {
         if (!draftFarmer) return;
+        const w = getWorldMode();
         const name = document.getElementById("inputFarmerName").value.trim() || "Rowan";
-        const farmName = document.getElementById("inputFarmName").value.trim() || "Clover";
-        const favThing = document.getElementById("inputFavThing").value.trim() || "Warm Bread";
+        const farmName = document.getElementById("inputFarmName").value.trim() || (w === "wizard" ? "Moonspire" : (w === "mochi" ? "Sakura" : "Clover"));
+        const favThing = document.getElementById("inputFavThing").value.trim() || (w === "wizard" ? "Candlelight" : (w === "mochi" ? "Matcha Parfait" : "Warm Bread"));
         state.farmer = { ...draftFarmer, name, farmName, favThing };
         const wasNew = !state.created;
         state.created = true;
@@ -5524,16 +8254,51 @@
         renderAll();
         PetWander.syncPosition();
         triggerFarmerCheer(wasNew ? "Welcome!" : "Fresh look!");
-        if (wasNew) showToast(`Welcome to ${farmName} Farm, ${name}!`);
+        const placeSuffix = w === "wizard" ? "Tower" : (w === "mochi" ? "Tea House" : "Farm");
+        if (wasNew) showToast(`Welcome to ${farmName} ${placeSuffix}, ${name}!`);
       });
 
-      document.getElementById("startNewFarmResetBtn").addEventListener("click", () => {
-        if (!confirm("Start a brand-new farm from Spring Day 1? Your current farm progress will be reset.")) return;
-        localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("startNewFarmResetBtn").addEventListener("click", async () => {
+        const w = getWorldMode();
+        const place = w === "wizard" ? "tower" : (w === "mochi" ? "tea house" : "farm");
+        if (!confirm(`Start a brand-new ${place} from Spring Day 1? Your current ${place} progress will be reset.`)) return;
+        if (window.HarvestCloud && window.HarvestCloud.getCurrentUser()) {
+          try {
+            await window.HarvestCloud.deleteFarmSave();
+          } catch {
+            // Reset continues even if delete fails
+          }
+        }
+        const keepWorld = state.prefs.worldTheme;
         state = createDefaultState();
-        saveState();
+        state.prefs.worldTheme = keepWorld;
         renderAll();
         openCreatorModal(true);
+      });
+
+      // Cloud Save & Google Sign-In buttons
+      document.getElementById("cloudSaveBtn").addEventListener("click", () => {
+        AudioEngine.tap();
+        handleCloudSignInAndSave();
+      });
+      document.getElementById("creatorSignInBtn").addEventListener("click", () => {
+        AudioEngine.tap();
+        handleCloudSignInAndSave();
+      });
+      document.getElementById("victorySignInBtn").addEventListener("click", () => {
+        AudioEngine.tap();
+        handleCloudSignInAndSave();
+      });
+      document.getElementById("mCloudAuthBtn").addEventListener("click", async () => {
+        AudioEngine.tap();
+        if (cloudUser && window.HarvestCloud) {
+          await window.HarvestCloud.signOutUser();
+          const w = getWorldMode();
+          const place = w === "wizard" ? "tower" : (w === "mochi" ? "tea house" : "farm");
+          showToast(`Signed out — sign in anytime to sync your ${place}.`);
+        } else {
+          await handleCloudSignInAndSave();
+        }
       });
 
       // Victory modal buttons
@@ -5550,7 +8315,7 @@
         if (isPhoneLayout()) setPhoneTab("puzzle");
       });
 
-      // Farmer's Handbook modal (linked from top bar & Settings)
+      // Handbook / Grimoire / Wagashi Guide modal
       document.getElementById("handbookBtn").addEventListener("click", () => {
         AudioEngine.tap();
         document.getElementById("handbookModal").classList.remove("hidden");
@@ -5567,7 +8332,7 @@
         for (let d = 1; d <= 9; d++) {
           const item = document.createElement("div");
           item.className = "parchment-box legend-item";
-          item.innerHTML = `${getTileIconSVG(d)}<span>${d} · ${TILE_ICONS[d].name}</span>`;
+          item.innerHTML = `${getTileIconSVG(d)}<span>${d} · ${wTileIconName(d)}</span>`;
           legend.appendChild(item);
         }
         document.getElementById("helpModal").classList.remove("hidden");
@@ -5608,6 +8373,56 @@
         saveState();
         renderHUD();
       });
+      function setWorldTheme(nextWorld) {
+        const target = (nextWorld === "wizard" || nextWorld === "mochi") ? nextWorld : "farm";
+        state.prefs.worldTheme = target;
+        // On first-run Character Designer, swap untouched default look & names cleanly across all 3 worlds
+        if (!state.created && draftFarmer) {
+          const inFarm = document.getElementById("inputFarmName");
+          const inFav = document.getElementById("inputFavThing");
+          const defaultFarms = ["Clover", "Moonspire", "Sakura"];
+          const defaultFavs = ["Warm Bread", "Candlelight", "Matcha Parfait"];
+          const presets = {
+            farm:   { farm: "Clover",    fav: "Warm Bread",     outfit: 0, hat: 1, pet: 0 },
+            wizard: { farm: "Moonspire", fav: "Candlelight",    outfit: 6, hat: 7, pet: 4 },
+            mochi:  { farm: "Sakura",    fav: "Matcha Parfait", outfit: 7, hat: 8, pet: 5 }
+          };
+          const p = presets[target];
+          if (inFarm && defaultFarms.includes(inFarm.value.trim())) inFarm.value = p.farm;
+          if (inFav && defaultFavs.includes(inFav.value.trim())) inFav.value = p.fav;
+          const isDefaultGear =
+            (draftFarmer.outfit === 0 && draftFarmer.hat === 1 && draftFarmer.pet === 0) ||
+            (draftFarmer.outfit === 6 && draftFarmer.hat === 7 && draftFarmer.pet === 4) ||
+            (draftFarmer.outfit === 7 && draftFarmer.hat === 8 && draftFarmer.pet === 5);
+          if (isDefaultGear) {
+            draftFarmer.outfit = p.outfit;
+            draftFarmer.hat = p.hat;
+            draftFarmer.pet = p.pet;
+          }
+          renderCreatorControls();
+        }
+        AudioEngine.tap();
+        saveState();
+        renderAll();
+        showToast(target === "wizard"
+          ? "Entered the Candlelit Apothecary!"
+          : (target === "mochi" ? "Welcome to the Mochi Tea House!" : "Returned to Cozy Meadow Farm!"));
+      }
+      document.getElementById("mWorldThemeBtn").addEventListener("click", () => {
+        const order = ["farm", "wizard", "mochi"];
+        const idx = order.indexOf(getWorldMode());
+        setWorldTheme(order[(idx + 1) % order.length]);
+      });
+      document.getElementById("creatorWorldFarmBtn").addEventListener("click", () => {
+        setWorldTheme("farm");
+      });
+      document.getElementById("creatorWorldWizardBtn").addEventListener("click", () => {
+        setWorldTheme("wizard");
+      });
+      document.getElementById("creatorWorldMochiBtn").addEventListener("click", () => {
+        setWorldTheme("mochi");
+      });
+
       document.getElementById("mThemeCycleBtn").addEventListener("click", () => {
         const order = ["auto", "spring", "summer", "fall", "winter"];
         const idx = order.indexOf(state.prefs.themeOverride);
@@ -5827,6 +8642,42 @@
     renderAll();
     syncPhoneMode();
     PetWander.init();
+    updateCloudUI();
+
+    if (window.HarvestCloud) {
+      window.HarvestCloud.init({
+        onAuth(user) {
+          cloudUser = user;
+          updateCloudUI();
+        },
+        onSyncStatus(status) {
+          cloudSyncState = status;
+          updateCloudUI();
+        },
+        onRemoteState(remoteObj, meta) {
+          if (meta && meta.isNew) {
+            if (state.created) {
+              window.HarvestCloud.writeFarmSave(state).catch(() => {});
+            }
+            return;
+          }
+          if (remoteObj) {
+            state = normalizeState(remoteObj);
+            if (state.created) closeCreatorModal();
+            renderAll();
+            syncPhoneMode();
+            PetWander.syncPosition();
+            if (!meta || !meta.fromCache) {
+              const w = getWorldMode();
+              const base = (state.farmer.farmName || "your").replace(/\s+(farm|tower|tea house)$/i, "").trim() || "your";
+              const suffix = w === "wizard" ? "Tower" : (w === "mochi" ? "Tea House" : "Farm");
+              showToast(`Loaded ${base} ${suffix}!`);
+            }
+          }
+        }
+      });
+    }
+
     if (!state.created) {
       openCreatorModal(true);
     }

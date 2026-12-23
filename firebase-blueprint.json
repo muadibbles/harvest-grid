@@ -1,0 +1,110 @@
+{
+  "entities": {
+    "FarmSave": {
+      "title": "Farm Save",
+      "description": "A signed-in player's persisted Harvest Grid farm, farmer profile, puzzle progress, weather, Pantry Brews, and Town Square relationships.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the farm owner (matches document ID).",
+          "maxLength": 128
+        },
+        "farmerName": {
+          "type": "string",
+          "description": "Player's farmer name.",
+          "maxLength": 24
+        },
+        "farmName": {
+          "type": "string",
+          "description": "Player's farm name.",
+          "maxLength": 28
+        },
+        "favThing": {
+          "type": "string",
+          "description": "Player's favorite thing milestone text.",
+          "maxLength": 32
+        },
+        "gold": {
+          "type": "integer",
+          "description": "Current Farm Gold balance.",
+          "minimum": 0,
+          "maximum": 9999999
+        },
+        "seasonIdx": {
+          "type": "integer",
+          "description": "Current season index (0=Spring, 1=Summer, 2=Fall, 3=Winter).",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "day": {
+          "type": "integer",
+          "description": "Current day within the 4-day season.",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "year": {
+          "type": "integer",
+          "description": "Current in-game year.",
+          "minimum": 1,
+          "maximum": 9999
+        },
+        "solved": {
+          "type": "integer",
+          "description": "Total Sudoku puzzles solved.",
+          "minimum": 0,
+          "maximum": 999999
+        },
+        "harvested": {
+          "type": "integer",
+          "description": "Total crops harvested.",
+          "minimum": 0,
+          "maximum": 999999
+        },
+        "streak": {
+          "type": "integer",
+          "description": "Current puzzle win streak.",
+          "minimum": 0,
+          "maximum": 999999
+        },
+        "saveData": {
+          "type": "string",
+          "description": "Serialized JSON state snapshot covering farmer appearance, garden plots, weather, Pantry Brews, active Sudoku board, notes, Town Orders, villager hearts, and preferences.",
+          "maxLength": 50000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the farm save was first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest farm save."
+        }
+      },
+      "required": [
+        "ownerId",
+        "farmerName",
+        "farmName",
+        "favThing",
+        "gold",
+        "seasonIdx",
+        "day",
+        "year",
+        "solved",
+        "harvested",
+        "streak",
+        "saveData",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/farms/{farmId}": {
+      "schema": "FarmSave",
+      "description": "Per-user Harvest Grid farm save keyed by the authenticated user's UID."
+    }
+  }
+}

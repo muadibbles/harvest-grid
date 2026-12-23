@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "chromatic-nomad-d3zd3",
+    "production": "chromatic-nomad-d3zd3"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "apiKey": "AIzaSyBatQPxPiiTyJMvGgGHct8VD5Taccd5plk",
+  "appId": "1:36380655685:web:48dc0fa50acd52ea2ca32c",
+  "authDomain": "chromatic-nomad-d3zd3.firebaseapp.com",
+  "messagingSenderId": "36380655685",
+  "projectId": "chromatic-nomad-d3zd3",
+  "projectNumber": "36380655685",
+  "storageBucket": "chromatic-nomad-d3zd3.firebasestorage.app",
+  "version": "2",
+  "firestoreDatabaseId": "harvest-grid-db"
+}

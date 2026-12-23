@@ -1,0 +1,122 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// Collection farms (ID: {farmId} == request.auth.uid) -> fields:
+//   ownerId: string (required, immutable, == request.auth.uid, size 1..128)
+//   farmerName: string (required, size 1..24)
+//   farmName: string (required, size 1..28)
+//   favThing: string (required, size 1..32)
+//   gold: int (required, 0..9999999)
+//   seasonIdx: int (required, 0..3)
+//   day: int (required, 1..4)
+//   year: int (required, 1..9999)
+//   solved: int (required, 0..999999)
+//   harvested: int (required, 0..999999)
+//   streak: int (required, 0..999999)
+//   saveData: string (required, serialized game JSON, size 2..50000)
+//   createdAt: timestamp (required, immutable, == request.time on create)
+//   updatedAt: timestamp (required, == request.time on create/update)
+//
+// Access Matrix:
+// Collection farms ->
+//   get: owner only (farmId == request.auth.uid and ownerId == request.auth.uid if doc exists)
+//   list: owner only (resource.data.ownerId == request.auth.uid)
+//   create: owner only (farmId == request.auth.uid, ownerId == request.auth.uid, full schema validation)
+//   update: owner only (farmId == request.auth.uid, ownerId & createdAt immutable, full schema validation)
+//   delete: owner only (farmId == request.auth.uid and resource.data.ownerId == request.auth.uid)
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidIntRange(val, minVal, maxVal) {
+      return val is int && val >= minVal && val <= maxVal;
+    }
+
+    function isValidNonEmptyString(val, maxLen) {
+      return val is string && val.size() > 0 && val.size() <= maxLen;
+    }
+
+    function isValidFarmSave(data) {
+      let allowed = [
+        'ownerId',
+        'farmerName',
+        'farmName',
+        'favThing',
+        'gold',
+        'seasonIdx',
+        'day',
+        'year',
+        'solved',
+        'harvested',
+        'streak',
+        'saveData',
+        'createdAt',
+        'updatedAt'
+      ];
+      return hasRequiredFields(allowed)
+        && hasOnlyAllowedFields(allowed)
+        && isValidNonEmptyString(data.ownerId, 128)
+        && isValidNonEmptyString(data.farmerName, 24)
+        && isValidNonEmptyString(data.farmName, 28)
+        && isValidNonEmptyString(data.favThing, 32)
+        && isValidIntRange(data.gold, 0, 9999999)
+        && isValidIntRange(data.seasonIdx, 0, 3)
+        && isValidIntRange(data.day, 1, 4)
+        && isValidIntRange(data.year, 1, 9999)
+        && isValidIntRange(data.solved, 0, 999999)
+        && isValidIntRange(data.harvested, 0, 999999)
+        && isValidIntRange(data.streak, 0, 999999)
+        && data.saveData is string
+        && data.saveData.size() >= 2
+        && data.saveData.size() <= 50000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /farms/{farmId} {
+      allow get: if isOwner(farmId)
+        && (resource == null || resource.data.ownerId == request.auth.uid);
+
+      allow list: if isAuthenticated()
+        && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isOwner(farmId)
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && isValidFarmSave(request.resource.data);
+
+      allow update: if isOwner(farmId)
+        && resource.data.ownerId == request.auth.uid
+        && areImmutableFieldsUnchanged(['ownerId', 'createdAt'])
+        && request.resource.data.updatedAt == request.time
+        && isValidFarmSave(request.resource.data);
+
+      allow delete: if isOwner(farmId)
+        && resource.data.ownerId == request.auth.uid;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
