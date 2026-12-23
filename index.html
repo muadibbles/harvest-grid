@@ -168,6 +168,7 @@
 
     .parchment-box {
       background: var(--parchment-light);
+      color: var(--ink);
       border: 2px solid var(--parchment-line);
       border-radius: 4px;
       box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.65);
@@ -308,6 +309,22 @@
       font-weight: 800;
       box-shadow: inset 0 2px 0 #fff, 0 2px 0 rgba(40, 18, 6, 0.35);
     }
+    .season-pips {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-left: 2px;
+    }
+    .season-pip {
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+      background: var(--parchment-deep);
+      border: 1px solid var(--wood-dark);
+    }
+    .season-pip.filled {
+      background: #67bd47;
+    }
     .gold-pill {
       background: #fff5d1;
       color: #704103;
@@ -324,9 +341,9 @@
        ========================================================================= */
     .workspace {
       display: grid;
-      grid-template-columns: minmax(0, 1.28fr) minmax(300px, 0.92fr);
+      grid-template-columns: minmax(0, 1.15fr) minmax(330px, 0.95fr);
       gap: 14px;
-      align-items: start;
+      align-items: stretch;
     }
     @media (max-width: 880px) {
       .workspace {
@@ -340,7 +357,8 @@
     .sudoku-panel {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
+      justify-content: space-between;
     }
 
     .puzzle-topbar {
@@ -348,33 +366,62 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
+      max-width: 472px;
+      width: 100%;
+      margin: 0 auto;
     }
     .diff-group {
       display: inline-flex;
       flex-wrap: wrap;
       gap: 4px;
     }
-    .puzzle-stats {
+    .puzzle-util-group {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-size: 12px;
+      gap: 4px;
+    }
+    .puzzle-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      max-width: 472px;
+      width: 100%;
+      margin: 0 auto;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--ink-muted);
       background: var(--parchment-light);
       border: 2px solid var(--parchment-line);
       border-radius: 4px;
-      padding: 4px 9px;
+      padding: 4px 10px;
     }
-    .puzzle-stats strong {
+    .puzzle-subbar strong {
       color: var(--ink);
+    }
+    .puzzle-subbar-left, .puzzle-subbar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .shield-pill {
+      background: #77cc5a;
+      color: #15360f;
+      border: 1.5px solid #2d6622;
+      border-radius: 3px;
+      padding: 0 5px;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .shield-pill.hidden {
+      display: none;
     }
 
     /* Sudoku 9x9 Grid */
     .board-wrap {
       width: 100%;
-      max-width: 444px;
+      max-width: 472px;
       margin: 0 auto;
       background: var(--wood-dark);
       padding: 5px;
@@ -416,7 +463,7 @@
       justify-content: center;
       cursor: pointer;
       font-weight: 900;
-      font-size: clamp(16px, 2.6vw, 23px);
+      font-size: clamp(16px, 2.6vw, 24px);
       line-height: 1;
       color: #1f5c8a;
       transition: background 0.08s ease;
@@ -532,29 +579,25 @@
       box-shadow: 0 0 0 1.5px #fff7d6, 0 0 0 3px #b85d0b;
     }
 
-    /* Control Strip & 1-9 Keypad */
+    /* Control Strip & 1-9 Keypad (aligned cleanly to board width) */
     .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      max-width: 486px;
+      max-width: 472px;
       width: 100%;
       margin: 0 auto;
     }
-    .controls-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      align-items: center;
+    .controls-row .pixel-btn {
+      width: 100%;
+      padding: 6px 6px;
     }
 
     .keypad {
       display: grid;
       grid-template-columns: repeat(9, 1fr);
       gap: 5px;
-      max-width: 486px;
+      max-width: 472px;
       width: 100%;
       margin: 0 auto;
     }
@@ -612,7 +655,8 @@
     .farm-panel {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
+      justify-content: space-between;
     }
 
     .farm-header {
@@ -642,11 +686,11 @@
       overflow: hidden;
       background:
         repeating-conic-gradient(var(--grass-tile) 0% 25%, var(--grass-alt) 0% 50%) 50% / 24px 24px;
-      padding: 8px 10px 34px;
+      padding: 6px 10px 30px;
       box-shadow: inset 0 4px 0 rgba(255,255,255,0.18), inset 0 -4px 0 rgba(0,0,0,0.16);
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 5px;
     }
 
     .farm-actors-row {
@@ -654,7 +698,7 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 8px;
-      min-height: 54px;
+      min-height: 48px;
       padding: 0 4px;
     }
 
@@ -666,8 +710,8 @@
 
     .farm-character {
       position: relative;
-      width: 46px;
-      height: 54px;
+      width: 44px;
+      height: 50px;
       cursor: pointer;
       display: flex;
       align-items: flex-end;
@@ -677,12 +721,17 @@
     .farm-character.cheer {
       animation: happyJump 0.55s ease 2;
     }
+    .farm-character .float-pop {
+      left: calc(100% + 5px);
+      top: 6px;
+      transform: none;
+    }
     .farm-pet {
       position: absolute;
       left: 64px;
-      top: 26px;
-      width: 34px;
-      height: 34px;
+      top: 22px;
+      width: 32px;
+      height: 32px;
       cursor: pointer;
       display: flex;
       align-items: flex-end;
@@ -725,8 +774,8 @@
       justify-content: flex-end;
     }
     .decor-item {
-      width: 30px;
-      height: 34px;
+      width: 28px;
+      height: 32px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -744,7 +793,7 @@
     /* 3x3 Fenced Garden Plot */
     .garden-fence {
       width: 100%;
-      max-width: 268px;
+      max-width: 238px;
       margin: 0 auto;
       background: #9f6532;
       border: 3px solid var(--wood-dark);
@@ -758,7 +807,7 @@
       grid-template-rows: repeat(3, minmax(0, 1fr));
       width: 100%;
       aspect-ratio: 1 / 1;
-      gap: 6px;
+      gap: 5px;
     }
     .plot-tile {
       position: relative;
@@ -812,7 +861,7 @@
       left: 3px;
       right: 3px;
       text-align: center;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 900;
       color: #fff6dc;
       background: rgba(54, 27, 11, 0.78);
@@ -833,18 +882,23 @@
 
     /* Seed Pouch Bar */
     .seed-pouch {
-      padding: 9px 10px;
+      padding: 8px 9px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
     .seed-pouch-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11.5px;
+      gap: 8px;
+      font-size: 11px;
       font-weight: 800;
       color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .seed-pouch-head strong {
+      color: var(--ink);
     }
     .seed-cards {
       display: grid;
@@ -852,16 +906,17 @@
       gap: 6px;
     }
     .seed-card {
+      position: relative;
       font-family: inherit;
       cursor: pointer;
       background: var(--parchment);
       border: 2px solid var(--parchment-line);
       border-radius: 4px;
-      padding: 6px 4px;
+      padding: 6px 4px 5px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       color: var(--ink);
       transition: transform 0.1s ease, border-color 0.12s ease;
     }
@@ -874,9 +929,23 @@
       border-color: var(--wood-dark);
       box-shadow: inset 0 0 0 2px #e8a431;
     }
-    .seed-card svg {
-      width: 28px;
-      height: 28px;
+    .seed-order-tag {
+      position: absolute;
+      top: -6px;
+      right: 3px;
+      background: #f5b935;
+      color: #3a1c03;
+      border: 1.5px solid var(--wood-dark);
+      border-radius: 3px;
+      padding: 0 4px;
+      font-size: 8.5px;
+      font-weight: 900;
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+    }
+    .seed-card > svg {
+      width: 24px;
+      height: 24px;
     }
     .seed-name {
       font-size: 11px;
@@ -885,54 +954,42 @@
       line-height: 1.1;
     }
     .seed-meta {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
       color: var(--ink-muted);
       text-align: center;
     }
-
-    /* Farm Ledger & Season Bar */
-    .farm-ledger {
-      padding: 9px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-size: 12px;
-    }
-    .ledger-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      text-align: center;
-    }
-    .ledger-stat {
-      background: var(--parchment);
-      border: 1.5px solid var(--parchment-line);
-      border-radius: 4px;
-      padding: 5px 4px;
-    }
-    .ledger-stat .val {
-      display: block;
-      font-size: 15px;
-      font-weight: 900;
+    .seed-brew-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-top: 1px;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: rgba(91, 50, 24, 0.08);
+      border: 1px solid rgba(91, 50, 24, 0.2);
+      font-size: 9px;
+      font-weight: 800;
       color: var(--ink);
     }
-    .ledger-stat .lbl {
-      font-size: 10px;
-      font-weight: 700;
+    .seed-brew-chip svg {
+      width: 11px;
+      height: 11px;
+    }
+
+    /* Compact Farm Stats Footer */
+    .farm-stats-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 800;
       color: var(--ink-muted);
     }
-    .season-progress-bar {
-      height: 10px;
-      background: var(--parchment-deep);
-      border: 2px solid var(--wood-dark);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-    .season-progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #6dc44e, #f2b729);
-      transition: width 0.35s ease;
+    .farm-stats-bar strong {
+      color: var(--ink);
     }
 
     /* Floating Popups & Toasts */
@@ -953,7 +1010,7 @@
 
     .toast-stack {
       position: fixed;
-      bottom: 16px;
+      top: 86px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
@@ -968,8 +1025,8 @@
       color: #fff5db;
       border: 2px solid #e7a75b;
       border-radius: 5px;
-      padding: 8px 14px;
-      font-size: 12.5px;
+      padding: 7px 14px;
+      font-size: 12px;
       font-weight: 800;
       box-shadow: 0 5px 16px rgba(0,0,0,0.35);
       animation: toastIn 0.25s ease;
@@ -1425,6 +1482,9 @@
       font-size: 11px;
       gap: 4px;
     }
+    .game-root.phone-mode .season-pips {
+      display: none;
+    }
     .game-root.phone-mode .hud-actions {
       display: none;
     }
@@ -1434,11 +1494,15 @@
       padding: 7px 9px;
       font-size: 12px;
     }
+    .game-root.phone-mode .toast-stack {
+      top: 66px;
+    }
 
     /* Single-Pane Tabbed Workspace */
     .game-root.phone-mode .workspace {
       grid-template-columns: 1fr;
       gap: 8px;
+      padding-bottom: 6px;
     }
     .game-root.phone-mode[data-tab="puzzle"] .farm-panel {
       display: none;
@@ -1446,25 +1510,37 @@
     .game-root.phone-mode[data-tab="garden"] .sudoku-panel {
       display: none;
     }
+    .game-root.phone-mode .farm-panel {
+      padding-bottom: 16px;
+    }
 
     /* Mobile Sudoku Ergonomics */
     .game-root.phone-mode .puzzle-topbar {
-      gap: 6px;
+      max-width: 100%;
+      gap: 5px;
     }
     .game-root.phone-mode .diff-group {
-      flex: 1 1 auto;
+      flex: 1 1 100%;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 4px;
+    }
+    .game-root.phone-mode .puzzle-util-group {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+    }
+    .game-root.phone-mode .puzzle-util-group .pixel-btn {
+      width: 100%;
     }
     .game-root.phone-mode .diff-btn {
       padding: 6px 4px;
       font-size: 11px;
     }
-    .game-root.phone-mode .puzzle-stats {
-      width: 100%;
-      justify-content: space-between;
-      font-size: 11.5px;
+    .game-root.phone-mode .puzzle-subbar {
+      max-width: 100%;
+      font-size: 11px;
       padding: 4px 8px;
     }
     .game-root.phone-mode .board-wrap {
@@ -1481,18 +1557,9 @@
       max-width: 100%;
       gap: 5px;
     }
-    .game-root.phone-mode .controls-group {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-    }
-    .game-root.phone-mode .controls-group:last-child {
-      grid-template-columns: repeat(2, 1fr);
-    }
     .game-root.phone-mode .controls-row .pixel-btn {
-      padding: 8px 4px;
-      font-size: 11px;
+      padding: 8px 3px;
+      font-size: 10.5px;
       min-height: 36px;
     }
     .game-root.phone-mode .keypad {
@@ -1501,13 +1568,13 @@
       gap: 6px;
     }
     .game-root.phone-mode .key-btn {
-      height: 48px;
-      font-size: 19px;
+      height: 46px;
+      font-size: 18px;
     }
 
     /* Mobile Garden & Character Creator Ergonomics */
     .game-root.phone-mode .garden-fence {
-      max-width: 248px;
+      max-width: 244px;
     }
     .game-root.phone-mode .creator-grid {
       grid-template-columns: 1fr;
@@ -1534,8 +1601,8 @@
     /* Sticky Bottom iPhone Tab Bar */
     .game-root.phone-mode .phone-tabs {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
       position: sticky;
       bottom: 4px;
       z-index: 30;
@@ -1544,8 +1611,8 @@
     .phone-tab-btn {
       font-family: inherit;
       font-weight: 900;
-      font-size: 13.5px;
-      padding: 10px 8px;
+      font-size: 12.5px;
+      padding: 9px 5px;
       min-height: 44px;
       border: 2px solid var(--wood-dark);
       border-radius: 5px;
@@ -1556,7 +1623,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 5px;
       position: relative;
     }
     .phone-tab-btn.active {
@@ -1569,13 +1636,346 @@
       color: #fffef5;
       border: 1.5px solid var(--wood-dark);
       border-radius: 999px;
-      padding: 1px 6px;
-      font-size: 10px;
+      padding: 1px 5px;
+      font-size: 9.5px;
       font-weight: 900;
-      line-height: 1.3;
+      line-height: 1.25;
     }
     .phone-tab-badge.hidden {
       display: none;
+    }
+
+    /* =========================================================================
+       PANTRY BREWS, MORNING WEATHER & TOWN RELATIONSHIPS
+       ========================================================================= */
+    .brew-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      max-width: 472px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .brew-btn {
+      padding: 5px 7px;
+      font-size: 11px;
+      justify-content: space-between;
+      gap: 4px;
+      text-align: left;
+    }
+    .brew-btn .brew-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .brew-btn .brew-copy {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+      min-width: 0;
+    }
+    .brew-btn .brew-name {
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .brew-btn .brew-sub {
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+    }
+    .brew-btn.shield-on .brew-sub {
+      color: #15360f;
+    }
+    .brew-btn .brew-icon {
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      flex-shrink: 0;
+    }
+    .brew-btn .brew-icon svg {
+      width: 100%;
+      height: 100%;
+    }
+    .brew-count {
+      background: rgba(59, 35, 20, 0.14);
+      border: 1px solid rgba(59, 35, 20, 0.35);
+      border-radius: 3px;
+      padding: 1px 5px;
+      font-size: 10.5px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .brew-btn.shield-on {
+      background: linear-gradient(180deg, #98e685 0%, #58b347 100%);
+      color: #15360f;
+      box-shadow: inset 0 2px 0 #c9f7bc, inset 0 -2px 0 #36782a, 0 2px 0 var(--wood-dark);
+    }
+    .game-root.phone-mode .brew-bar {
+      max-width: 100%;
+      gap: 4px;
+    }
+    .game-root.phone-mode .brew-btn {
+      padding: 5px 5px;
+    }
+    .game-root.phone-mode .brew-btn .brew-name {
+      font-size: 10.5px;
+    }
+    .game-root.phone-mode .brew-btn .brew-sub {
+      font-size: 8.5px;
+    }
+
+    .weather-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .weather-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+    }
+    .weather-icon {
+      width: 17px;
+      height: 17px;
+      display: inline-flex;
+      flex-shrink: 0;
+    }
+    .weather-bonus {
+      color: var(--ink-muted);
+      font-size: 11px;
+      text-align: right;
+    }
+
+    .notice-strip {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 3px;
+      width: 100%;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: filter 0.12s ease;
+    }
+    .notice-strip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .notice-strip-orders {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .notice-strip:hover {
+      filter: brightness(1.03);
+    }
+    .notice-strip.has-ready {
+      background: #fff3c7;
+      border-color: #c78118;
+    }
+
+    .hud-badge {
+      background: #53b83d;
+      color: #fffef5;
+      border: 1.5px solid var(--wood-dark);
+      border-radius: 999px;
+      padding: 0 5px;
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 1.4;
+    }
+    .hud-badge.hidden {
+      display: none;
+    }
+
+    /* Town Square Modal (Harvest Orders & Townsfolk Relationships) */
+    .town-panel-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .town-section-head {
+      margin: 0 0 8px;
+      font-size: 12.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .orders-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 600px) {
+      .orders-grid { grid-template-columns: 1fr; }
+    }
+    .game-root.phone-mode .orders-grid {
+      grid-template-columns: 1fr;
+    }
+    .order-card {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .order-card.ready {
+      background: #fff6d4;
+      border-color: #c78118;
+      box-shadow: inset 0 0 0 2px #f5c956;
+    }
+    .order-top {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .npc-portrait {
+      width: 42px;
+      height: 46px;
+      background: linear-gradient(180deg, var(--sky-top), var(--meadow-top));
+      border: 2px solid var(--wood-dark);
+      box-shadow: inset 0 0 0 2px #e6b877;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .npc-portrait svg {
+      width: 100%;
+      height: 100%;
+    }
+    .order-quote {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      line-height: 1.35;
+      font-style: italic;
+    }
+    .order-req-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .order-req {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--parchment);
+      border: 1.5px solid var(--parchment-line);
+      border-radius: 4px;
+      padding: 4px 7px;
+    }
+    .order-req.done {
+      background: #e1f5d6;
+      border-color: #5ca342;
+      color: #215416;
+    }
+    .order-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 4px;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #7d4806;
+    }
+
+    .villager-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 600px) {
+      .villager-grid { grid-template-columns: 1fr; }
+    }
+    .game-root.phone-mode .villager-grid {
+      grid-template-columns: 1fr;
+    }
+    .villager-card {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .villager-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .villager-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .villager-role {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-muted);
+    }
+    .heart-row {
+      display: inline-flex;
+      gap: 2px;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+    .heart-full { color: #d93b55; }
+    .heart-half { color: #e88da0; }
+    .heart-empty { color: #c7ab82; }
+    .perk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .perk-row {
+      padding: 3px 6px;
+      border-radius: 3px;
+      background: var(--parchment);
+      color: var(--ink-muted);
+      border: 1px solid var(--parchment-line);
+    }
+    .perk-row.unlocked {
+      background: #fff2bf;
+      color: #522e04;
+      border-color: #cf921f;
+    }
+    .villager-chat-box {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fffaf0;
+      border: 1.5px dashed var(--parchment-line);
+      border-radius: 4px;
+      padding: 6px 8px;
+      line-height: 1.35;
     }
   </style>
 </head>
@@ -1595,9 +1995,10 @@
         </button>
 
         <div class="hud-center">
-          <div id="hudCalendar" class="calendar-pill" title="Completing puzzles advances days & seasons">
+          <div id="hudCalendar" class="calendar-pill" title="Each completed puzzle advances 1 day (4 days per season)">
             <span id="hudSeasonIcon"></span>
             <span id="hudCalendarText">Spring · Day 1 · Yr 1</span>
+            <span id="hudSeasonPips" class="season-pips" aria-label="Season day progress"></span>
           </div>
           <div id="hudGold" class="gold-pill" title="Farm Gold">
             <span id="hudCoinIcon"></span>
@@ -1606,12 +2007,9 @@
         </div>
 
         <div class="hud-actions">
-          <button id="sfxToggleBtn" class="pixel-btn wood-dark-btn sm" type="button" title="Toggle cozy sound effects">SFX: On</button>
-          <button id="musicToggleBtn" class="pixel-btn wood-dark-btn sm" type="button" title="Toggle seasonal music box">Music: Off</button>
-          <button id="themeCycleBtn" class="pixel-btn wood-dark-btn sm" type="button" title="Cycle visual season theme">Theme: Auto</button>
+          <button id="townBtn" class="pixel-btn gold sm" type="button" title="Village Orders & Townsfolk Relationships">Town <span id="hudTownBadge" class="hud-badge hidden">0</span></button>
           <button id="handbookBtn" class="pixel-btn wood-dark-btn sm" type="button" title="How Harvest Grid plays out over time">Handbook</button>
-          <button id="helpBtn" class="pixel-btn wood-dark-btn sm" type="button" title="Controls & Icon Legend">Controls</button>
-          <button id="phoneModeBtn" class="pixel-btn wood-dark-btn sm" type="button" title="Preview iPhone mobile layout">iPhone</button>
+          <button id="settingsBtn" class="pixel-btn wood-dark-btn sm" type="button" title="Audio, Theme, Controls & iPhone Layout">Settings</button>
         </div>
 
         <button id="phoneMenuBtn" class="pixel-btn wood-dark-btn sm phone-menu-btn" type="button" aria-label="Open menu">Menu</button>
@@ -1628,9 +2026,18 @@
               <button class="pixel-btn sm diff-btn" data-diff="artisan" type="button">Artisan</button>
               <button class="pixel-btn sm diff-btn" data-diff="master" type="button">Master</button>
             </div>
+            <div class="puzzle-util-group">
+              <button id="tileModeBtn" class="pixel-btn sm" type="button" title="Switch between 1-9 and Farm Icons (V)">Tiles: 1-9</button>
+              <button id="newPuzzleBtn" class="pixel-btn sm" type="button" title="Start a fresh puzzle">New</button>
+            </div>
+          </div>
 
-            <div class="puzzle-stats">
+          <div class="puzzle-subbar">
+            <div class="puzzle-subbar-left">
               <span>Time <strong id="timerText">00:00</strong></span>
+            </div>
+            <div class="puzzle-subbar-right">
+              <span id="shieldStatusPill" class="shield-pill hidden">Shield Active</span>
               <span>Mistakes <strong id="mistakesText">0</strong></span>
             </div>
           </div>
@@ -1640,19 +2047,38 @@
           </div>
 
           <div class="controls-row">
-            <div class="controls-group">
-              <button id="undoBtn" class="pixel-btn sm" type="button" title="Undo (U or Ctrl+Z)">Undo</button>
-              <button id="eraseBtn" class="pixel-btn sm" type="button" title="Erase cell (Backspace)">Erase</button>
-              <button id="notesBtn" class="pixel-btn sm" type="button" title="Toggle pencil notes (N)">Notes: Off</button>
-              <button id="hintBtn" class="pixel-btn sm gold" type="button" title="Garden Hint (H)">Hint (Free)</button>
-            </div>
-            <div class="controls-group">
-              <button id="tileModeBtn" class="pixel-btn sm" type="button" title="Switch between 1-9 and Farm Icons (V)">Tiles: 1-9</button>
-              <button id="newPuzzleBtn" class="pixel-btn sm primary" type="button">New Puzzle</button>
-            </div>
+            <button id="undoBtn" class="pixel-btn sm" type="button" title="Undo (U or Ctrl+Z)">Undo</button>
+            <button id="eraseBtn" class="pixel-btn sm" type="button" title="Erase cell (Backspace)">Erase</button>
+            <button id="notesBtn" class="pixel-btn sm" type="button" title="Toggle pencil notes (N)">Notes: Off</button>
+            <button id="hintBtn" class="pixel-btn sm gold" type="button" title="Spend 30g to reveal a tile (H) — or sip Coffee for free!">Hint (30g)</button>
           </div>
 
           <div id="keypad" class="keypad" aria-label="Number and farm icon keypad"></div>
+
+          <!-- PANTRY BREWS POWERED BY HARVESTED CROPS -->
+          <div class="brew-bar" role="group" aria-label="Harvest Pantry Brews">
+            <button id="brewCoffeeBtn" class="pixel-btn sm brew-btn" type="button" title="Coffee (from fast 2-day crops): Reveal 1 tile for free without spending Gold">
+              <span class="brew-left">
+                <span id="brewCoffeeIcon" class="brew-icon"></span>
+                <span class="brew-copy"><span class="brew-name">Coffee</span><span class="brew-sub">Free Reveal</span></span>
+              </span>
+              <span id="brewCoffeeCount" class="brew-count">2</span>
+            </button>
+            <button id="brewTeaBtn" class="pixel-btn sm brew-btn" type="button" title="Herbal Tea (from mid-tier crops): Shields 1 mistake on this puzzle to protect your Flawless Bonus">
+              <span class="brew-left">
+                <span id="brewTeaIcon" class="brew-icon"></span>
+                <span class="brew-copy"><span id="brewTeaLabel" class="brew-name">Tea</span><span id="brewTeaSub" class="brew-sub">1× Shield</span></span>
+              </span>
+              <span id="brewTeaCount" class="brew-count">1</span>
+            </button>
+            <button id="brewClarityBtn" class="pixel-btn sm brew-btn" type="button" title="Clarity Brew (from prized 3-day crops): Auto-fills exact legal pencil notes for the selected 3x3 box">
+              <span class="brew-left">
+                <span id="brewClarityIcon" class="brew-icon"></span>
+                <span class="brew-copy"><span class="brew-name">Clarity</span><span class="brew-sub">Box Notes</span></span>
+              </span>
+              <span id="brewClarityCount" class="brew-count">0</span>
+            </button>
+          </div>
         </section>
 
         <!-- RIGHT COLUMN: MINI-FARM & PROGRESSION -->
@@ -1666,6 +2092,14 @@
               <button id="harvestAllBtn" class="pixel-btn sm gold" type="button" style="display:none;">Harvest All</button>
               <button id="shopBtn" class="pixel-btn sm primary" type="button">Farm Shop</button>
             </div>
+          </div>
+
+          <div id="weatherBanner" class="parchment-box weather-banner" title="Today's Morning Weather Forecast">
+            <span class="weather-left">
+              <span id="weatherIcon" class="weather-icon"></span>
+              <strong id="weatherName">Sunny Day</strong>
+            </span>
+            <span id="weatherBonusText" class="weather-bonus">+10g on first 3x3 box</span>
           </div>
 
           <div id="farmStage" class="farm-stage">
@@ -1687,34 +2121,24 @@
 
           <div class="parchment-box seed-pouch">
             <div class="seed-pouch-head">
-              <span id="seedPouchTitle">Spring Seeds — click empty soil to plant</span>
-              <span id="selectedSeedInfo">Parsnip (15g)</span>
+              <strong id="seedPouchTitle">Spring Seeds</strong>
+              <span>Click empty soil to plant</span>
             </div>
             <div id="seedCards" class="seed-cards"></div>
           </div>
 
-          <div class="parchment-box farm-ledger">
-            <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; font-weight:800;">
-              <span id="seasonProgressLabel">Spring Progress: Day 1 / 4</span>
-              <span id="nextSeasonLabel">Next: Summer</span>
-            </div>
-            <div class="season-progress-bar">
-              <div id="seasonProgressFill" class="season-progress-fill" style="width:25%;"></div>
-            </div>
-            <div class="ledger-grid">
-              <div class="ledger-stat">
-                <span id="statSolved" class="val">0</span>
-                <span class="lbl">Puzzles Won</span>
-              </div>
-              <div class="ledger-stat">
-                <span id="statHarvested" class="val">0</span>
-                <span class="lbl">Harvested</span>
-              </div>
-              <div class="ledger-stat">
-                <span id="statStreak" class="val">0</span>
-                <span class="lbl">Win Streak</span>
-              </div>
-            </div>
+          <button id="farmNoticeStrip" class="parchment-box notice-strip" type="button" title="Open Town Square orders & friendships">
+            <span class="notice-strip-top">
+              <span id="farmNoticeText">Town Square · Active Orders</span>
+              <span style="color:#7c3f08;">Visit &gt;</span>
+            </span>
+            <span id="farmNoticeOrders" class="notice-strip-orders">Loading village requests...</span>
+          </button>
+
+          <div class="parchment-box farm-stats-bar">
+            <span>Wins: <strong id="statSolved">0</strong></span>
+            <span>Harvested: <strong id="statHarvested">0</strong></span>
+            <span>Streak: <strong id="statStreak">0</strong></span>
           </div>
         </aside>
       </main>
@@ -1727,6 +2151,10 @@
         <button id="tabGardenBtn" class="phone-tab-btn" type="button" data-phone-tab="garden">
           <span>Garden</span>
           <span id="phoneRipeBadge" class="phone-tab-badge hidden">0</span>
+        </button>
+        <button id="tabTownBtn" class="phone-tab-btn" type="button">
+          <span>Town</span>
+          <span id="phoneTownBadge" class="phone-tab-badge hidden">0</span>
         </button>
       </nav>
     </div>
@@ -1924,7 +2352,29 @@
           </div>
 
           <div class="parchment-box handbook-section">
-            <h3>3. Difficulty Rewards &amp; Farm Upgrades</h3>
+            <h3>3. Morning Weather &amp; Pantry Brews</h3>
+            <p><strong>Morning Weather Forecast:</strong> Each new day rolls weather that shapes your strategy:</p>
+            <ul class="handbook-steps">
+              <li><strong>Sunny:</strong> +10g morning cheer on your first completed 3×3 box.</li>
+              <li><strong>Rainy:</strong> Solving with <strong>0 mistakes</strong> grows all planted crops <strong>+1 extra day</strong>!</li>
+              <li><strong>Breezy:</strong> Every completed 3×3 Sudoku box drops <strong>+15g</strong> bonus Gold.</li>
+              <li><strong>Lucky Sparkle:</strong> Every crop harvested today sells for <strong>+25% bonus Gold</strong>.</li>
+            </ul>
+            <p style="margin-top:6px;"><strong>Harvest Pantry Brews:</strong> Harvesting crops gives Gold <em>and</em> brews one-use Sudoku perks automatically:</p>
+            <ul class="handbook-steps">
+              <li><strong>Coffee</strong> (from fast 2-day crops): Free tile reveal without spending 30g.</li>
+              <li><strong>Tea Shield</strong> (from mid-tier 2-day crops): Shields 1 mistake on this puzzle to protect your Flawless &amp; Rainy Day bonuses!</li>
+              <li><strong>Clarity Brew</strong> (from prized 3-day crops): Auto-fills exact legal pencil notes for the selected 3×3 box.</li>
+            </ul>
+          </div>
+
+          <div class="parchment-box handbook-section">
+            <h3>4. Town Square, Harvest Orders &amp; Friendships</h3>
+            <p>Meet four neighbors in <strong>Town Square</strong>—<strong>Bram</strong> (Baker), <strong>Flora</strong> (Botanist), <strong>Pip</strong> (Clockwright), and <strong>Miso</strong> (Tea Keeper). Chat once per day (+½ ♥) and fulfill their seasonal <strong>Harvest Orders</strong> (+1 ♥ &amp; Gold) to unlock permanent perks at <strong>2 ♥, 4 ♥, and 5 ♥</strong>!</p>
+          </div>
+
+          <div class="parchment-box handbook-section">
+            <h3>5. Difficulty Rewards &amp; Farm Upgrades</h3>
             <table class="handbook-table">
               <thead>
                 <tr><th>Difficulty</th><th>Clues</th><th>Base Gold</th><th>0-Mistake Bonus</th></tr>
@@ -1943,12 +2393,12 @@
     </div>
 
     <!-- =======================================================================
-         IPHONE MENU SHEET MODAL
+         UNIFIED SETTINGS & MENU MODAL (DESKTOP + IPHONE)
          ======================================================================= -->
     <div id="phoneMenuModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="phoneMenuTitle">
       <div class="wood-panel modal-card compact">
         <div class="modal-header">
-          <h2 id="phoneMenuTitle" class="modal-title">Menu</h2>
+          <h2 id="phoneMenuTitle" class="modal-title">Settings &amp; Menu</h2>
           <button id="closePhoneMenuBtn" class="pixel-btn sm" type="button">Close</button>
         </div>
         <div class="phone-menu-list">
@@ -1957,8 +2407,32 @@
           <button id="mThemeCycleBtn" class="pixel-btn" type="button"><span>Season Theme</span><strong id="mThemeVal">Auto</strong></button>
           <button id="mHandbookBtn" class="pixel-btn gold" type="button"><span>Farmer's Handbook</span><span>Read &gt;</span></button>
           <button id="mHelpBtn" class="pixel-btn" type="button"><span>Controls &amp; Icon Legend</span><span>View &gt;</span></button>
-          <button id="mExitPhoneBtn" class="pixel-btn primary" type="button" style="display:none;"><span>Return to Desktop Layout</span><span>Desktop</span></button>
+          <button id="mLayoutToggleBtn" class="pixel-btn" type="button"><span>Layout Mode</span><strong id="mLayoutVal">iPhone Preview</strong></button>
         </div>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         TOWN SQUARE MODAL (VILLAGE HARVEST ORDERS & TOWNSFOLK RELATIONSHIPS)
+         ======================================================================= -->
+    <div id="townModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="townModalTitle">
+      <div class="wood-panel modal-card">
+        <div class="modal-header">
+          <h2 id="townModalTitle" class="modal-title">Town Square — Orders &amp; Neighbors</h2>
+          <button id="closeTownBtn" class="pixel-btn sm" type="button">Close</button>
+        </div>
+
+        <h3 class="town-section-head">
+          <span>Active Harvest Orders</span>
+          <span id="townOrdersSubtitle" style="font-size:11px; color:var(--ink-muted); font-weight:800;">Complete goals to earn Gold &amp; Hearts</span>
+        </h3>
+        <div id="ordersGrid" class="orders-grid"></div>
+
+        <h3 class="town-section-head">
+          <span>Townsfolk &amp; Friendships</span>
+          <span style="font-size:11px; color:var(--ink-muted); font-weight:800;">Chat daily (+½ ♥) · Deliver orders (+1 ♥)</span>
+        </h3>
+        <div id="villagerGrid" class="villager-grid"></div>
       </div>
     </div>
 
@@ -1999,21 +2473,21 @@
 
     const CROPS = {
       // Spring
-      parsnip:     { id: "parsnip",     name: "Parsnip",      season: "spring", cost: 15,  sell: 45,  days: 2, sprite: "parsnip" },
-      strawberry:  { id: "strawberry",  name: "Strawberry",   season: "spring", cost: 40,  sell: 115, days: 2, sprite: "strawberry" },
-      cauliflower: { id: "cauliflower", name: "Cauliflower",  season: "spring", cost: 75,  sell: 230, days: 3, sprite: "cauliflower" },
+      parsnip:     { id: "parsnip",     name: "Parsnip",      season: "spring", cost: 15,  sell: 45,  days: 2, sprite: "parsnip",     brew: "coffee"  },
+      strawberry:  { id: "strawberry",  name: "Strawberry",   season: "spring", cost: 40,  sell: 115, days: 2, sprite: "strawberry",  brew: "tea"     },
+      cauliflower: { id: "cauliflower", name: "Cauliflower",  season: "spring", cost: 75,  sell: 230, days: 3, sprite: "cauliflower", brew: "clarity" },
       // Summer
-      blueberry:   { id: "blueberry",   name: "Blueberry",    season: "summer", cost: 25,  sell: 75,  days: 2, sprite: "blueberry" },
-      melon:       { id: "melon",       name: "Melon",        season: "summer", cost: 55,  sell: 165, days: 2, sprite: "melon" },
-      sunfruit:    { id: "sunfruit",    name: "Sunfruit",     season: "summer", cost: 110, sell: 340, days: 3, sprite: "sunfruit" },
+      blueberry:   { id: "blueberry",   name: "Blueberry",    season: "summer", cost: 25,  sell: 75,  days: 2, sprite: "blueberry",   brew: "coffee"  },
+      melon:       { id: "melon",       name: "Melon",        season: "summer", cost: 55,  sell: 165, days: 2, sprite: "melon",       brew: "tea"     },
+      sunfruit:    { id: "sunfruit",    name: "Sunfruit",     season: "summer", cost: 110, sell: 340, days: 3, sprite: "sunfruit",    brew: "clarity" },
       // Fall
-      cranberry:   { id: "cranberry",   name: "Cranberry",    season: "fall",   cost: 30,  sell: 90,  days: 2, sprite: "cranberry" },
-      pumpkin:     { id: "pumpkin",     name: "Pumpkin",      season: "fall",   cost: 65,  sell: 195, days: 2, sprite: "pumpkin" },
-      rubyberry:   { id: "rubyberry",   name: "Ruby Berry",   season: "fall",   cost: 130, sell: 400, days: 3, sprite: "rubyberry" },
+      cranberry:   { id: "cranberry",   name: "Cranberry",    season: "fall",   cost: 30,  sell: 90,  days: 2, sprite: "cranberry",   brew: "coffee"  },
+      pumpkin:     { id: "pumpkin",     name: "Pumpkin",      season: "fall",   cost: 65,  sell: 195, days: 2, sprite: "pumpkin",     brew: "tea"     },
+      rubyberry:   { id: "rubyberry",   name: "Ruby Berry",   season: "fall",   cost: 130, sell: 400, days: 3, sprite: "rubyberry",   brew: "clarity" },
       // Winter
-      frostturnip: { id: "frostturnip", name: "Frost Turnip", season: "winter", cost: 20,  sell: 60,  days: 2, sprite: "frostturnip" },
-      frostplum:   { id: "frostplum",   name: "Frost Plum",   season: "winter", cost: 50,  sell: 150, days: 2, sprite: "frostplum" },
-      iceberry:    { id: "iceberry",    name: "Ice Berry",    season: "winter", cost: 95,  sell: 290, days: 3, sprite: "iceberry" }
+      frostturnip: { id: "frostturnip", name: "Frost Turnip", season: "winter", cost: 20,  sell: 60,  days: 2, sprite: "frostturnip", brew: "coffee"  },
+      frostplum:   { id: "frostplum",   name: "Frost Plum",   season: "winter", cost: 50,  sell: 150, days: 2, sprite: "frostplum",   brew: "tea"     },
+      iceberry:    { id: "iceberry",    name: "Ice Berry",    season: "winter", cost: 95,  sell: 290, days: 3, sprite: "iceberry",    brew: "clarity" }
     };
 
     const SEASON_CROPS = {
@@ -2029,6 +2503,107 @@
       { id: "terrarium",  name: "Glass Terrarium", cost: 260, desc: "Attracts meadow butterflies & +10g per harvest." },
       { id: "sprite_hut", name: "Sprite House",    cost: 400, desc: "A friendly forest sprite cheers every victory!" },
       { id: "tower",      name: "Harvest Tower",   cost: 750, desc: "Heirloom monument: +25% puzzle Gold!" }
+    ];
+
+    const WEATHERS = {
+      sunny:  { id: "sunny",  name: "Sunny Day",     bonus: "+10g on first 3x3 box" },
+      rainy:  { id: "rainy",  name: "Rainy Day",     bonus: "0-mistake win = +1 extra crop growth" },
+      breezy: { id: "breezy", name: "Breezy Day",    bonus: "+15g on every completed 3x3 box" },
+      lucky:  { id: "lucky",  name: "Lucky Sparkle", bonus: "+25% Gold on crops harvested today" }
+    };
+    const WEATHER_KEYS = ["sunny", "rainy", "breezy", "lucky"];
+
+    const BREW_META = {
+      coffee:  { name: "Coffee",       max: 5, sprite: "coffee" },
+      tea:     { name: "Tea Shield",   max: 5, sprite: "tealeaf" },
+      clarity: { name: "Clarity Brew", max: 3, sprite: "sunflower" }
+    };
+
+    const TOWNSFOLK = [
+      {
+        id: "bram",
+        name: "Bram",
+        role: "Village Baker",
+        profile: { skin: 2, hairStyle: 0, hairColor: 4, eyeColor: 2, outfit: 5, hat: 2 },
+        perks: [
+          { hearts: 2, text: "2♥ Morning Loaf: +15g on Sprout & Farmer wins" },
+          { hearts: 4, text: "4♥ Warm Oven: +1 free Coffee if pantry is empty on new puzzle" },
+          { hearts: 5, text: "5♥ Golden Pretzel: +15g bonus on every Village Order" }
+        ],
+        chats: [
+          "Nothing beats warm bread after a clean morning puzzle!",
+          "Fresh root veggies from your garden make the finest hearth soup.",
+          "Your farm smells wonderful from the bakery porch today!",
+          "You're practically family around here—saved you the crispiest crust!"
+        ],
+        orderQuotes: [
+          "The oven's hot—could you bring fresh garden produce for today's bake?",
+          "A hearty batch of farm crops and a crisp morning solve would make my day!"
+        ]
+      },
+      {
+        id: "flora",
+        name: "Flora",
+        role: "Meadow Botanist",
+        profile: { skin: 0, hairStyle: 5, hairColor: 2, eyeColor: 0, outfit: 2, hat: 3 },
+        perks: [
+          { hearts: 2, text: "2♥ Rich Compost: +10g on every harvested crop" },
+          { hearts: 4, text: "4♥ Dewdrop Blessing: +15g per planted crop on Rainy wins" },
+          { hearts: 5, text: "5♥ Green Thumb: 30% chance planted seeds sprout immediately" }
+        ],
+        chats: [
+          "Have you noticed how the soil perks up every time you finish a 3x3 box?",
+          "Rainy days are magic—a spotless puzzle gives every sprout an extra growth spurt!",
+          "I pressed a petal from your meadow into my field journal.",
+          "Our valley blooms brighter than ever thanks to your garden!"
+        ],
+        orderQuotes: [
+          "I'm pressing seasonal specimens for the town herbarium—can you spare a harvest?",
+          "Would you help me catalog this season's finest blooms?"
+        ]
+      },
+      {
+        id: "pip",
+        name: "Pip",
+        role: "Tinker & Clockwright",
+        profile: { skin: 3, hairStyle: 6, hairColor: 3, eyeColor: 1, outfit: 0, hat: 5 },
+        perks: [
+          { hearts: 2, text: "2♥ Precision Gears: +20g on Artisan & Master wins" },
+          { hearts: 4, text: "4♥ Logic Lens: +5g extra Gold on every completed 3x3 box" },
+          { hearts: 5, text: "5♥ Master Blueprint: +1 free Clarity Brew every new season" }
+        ],
+        chats: [
+          "A tidy Sudoku grid ticks just like a brass pocket watch!",
+          "Try Clarity Brew on tricky 3x3 boxes—instant precision pencil marks!",
+          "I calibrated the town chime to ring whenever you hit a new win streak.",
+          "Two sharp minds in one valley—let's conquer a Master grid soon!"
+        ],
+        orderQuotes: [
+          "My gears need a sharp puzzle rhythm—and a snack from your garden!",
+          "Can you tackle a tricky board and bring by a crisp harvest?"
+        ]
+      },
+      {
+        id: "miso",
+        name: "Miso",
+        role: "Tea House Keeper",
+        profile: { skin: 1, hairStyle: 2, hairColor: 7, eyeColor: 4, outfit: 4, hat: 4 },
+        perks: [
+          { hearts: 2, text: "2♥ Calming Steep: +15g extra Flawless Bonus (0 mistakes)" },
+          { hearts: 4, text: "4♥ Tea Kettle: +1 free Tea Shield every 2 puzzles won" },
+          { hearts: 5, text: "5♥ Harmony Blend: +25g bonus on every Village Order" }
+        ],
+        chats: [
+          "Sip a Tea Shield before a tough guess—it keeps the calm intact.",
+          "Every season has its own aroma in the kettle. Which is your favorite?",
+          "Your pet stopped by the tea porch earlier for a sunny nap!",
+          "The tea house always has a warm corner waiting just for you."
+        ],
+        orderQuotes: [
+          "I'm steeping a seasonal blend—fresh garden fruit would make it sing!",
+          "A peaceful solve and a basket of seasonal harvest would brighten the tea house."
+        ]
+      }
     ];
 
     /* Character Designer Palettes */
@@ -2682,6 +3257,53 @@
       ], { k: "#3973a6", c: "#78ccf5", w: "#ffffff" });
     }
 
+    function getWeatherIconSVG(weather) {
+      if (weather === "rainy") {
+        return renderPixelSVG([
+          "....kkkk....",
+          "..kkcccckk..",
+          ".kccwwwwcck.",
+          "kcccccccccck",
+          ".kkkkkkkkkk.",
+          "..b..b..b...",
+          ".b..b..b....",
+          "............"
+        ], { k: "#3d5575", c: "#9db9d9", w: "#eef6ff", b: "#3c8ce0" });
+      }
+      if (weather === "breezy") {
+        return renderPixelSVG([
+          ".....kkkk...",
+          "..kkkggGGk..",
+          ".kcckkkggk..",
+          "kcccccckk...",
+          "...kkk......",
+          ".kcccccgk...",
+          "....kkkk....",
+          "............"
+        ], { k: "#346e4b", c: "#7ac7d9", g: "#57b85a", G: "#9ee88c" });
+      }
+      if (weather === "lucky") {
+        return renderPixelSVG([
+          "....kk....",
+          "....kYk...",
+          "..kkYwYkk.",
+          ".kYYwwwYYk",
+          "..kkYwYkk.",
+          "....kYk...",
+          "....kk...."
+        ], { k: "#b8740a", Y: "#ffd84d", w: "#fffbe0" });
+      }
+      return renderPixelSVG([
+        "....k..k....",
+        ".k..yyyy..k.",
+        "..kyYYYYyk..",
+        ".kyYYYYYYyk.",
+        "..kyYYYYyk..",
+        ".k..yyyy..k.",
+        "....k..k...."
+      ], { k: "#d97b14", y: "#f7b529", Y: "#fff078" });
+    }
+
     /* Layered Pixel Farmer SVG Renderer (20x24 Grid) */
     function renderFarmerSVG(profile) {
       const skin = SKIN_TONES[profile.skin] || SKIN_TONES[1];
@@ -3151,6 +3773,7 @@
           seasonIdx: 0,
           day: 1,
           year: 1,
+          weather: "sunny",
           selectedSeed: "parsnip",
           plots: [
             { cropId: "parsnip", age: 1 },
@@ -3159,6 +3782,7 @@
             null, null, null, null, null, null
           ],
           decor: [],
+          brews: { coffee: 2, tea: 1, clarity: 0 },
           solved: 0,
           harvested: 0,
           streak: 0
@@ -3174,7 +3798,14 @@
           hintsUsed: 0,
           elapsedSec: 0,
           completedBoxes: [],
+          shieldActive: false,
           won: false
+        },
+        town: {
+          hearts: { bram: 0, flora: 0, pip: 0, miso: 0 }, // half-heart points (0..10 => 0..5 hearts)
+          chattedToday: {},
+          orders: [],
+          completedOrders: 0
         },
         prefs: {
           tileMode: "numbers", // "numbers" | "icons"
@@ -3199,15 +3830,24 @@
           farm: {
             ...def.farm,
             ...(parsed.farm || {}),
+            weather: WEATHERS[parsed.farm?.weather] ? parsed.farm.weather : def.farm.weather,
             plots: Array.isArray(parsed.farm?.plots) && parsed.farm.plots.length === 9 ? parsed.farm.plots : def.farm.plots,
-            decor: Array.isArray(parsed.farm?.decor) ? parsed.farm.decor : []
+            decor: Array.isArray(parsed.farm?.decor) ? parsed.farm.decor : [],
+            brews: { ...def.farm.brews, ...(parsed.farm?.brews || {}) }
           },
           puzzle: {
             ...def.puzzle,
             ...(parsed.puzzle || {}),
             notes: Array.isArray(parsed.puzzle?.notes) && parsed.puzzle.notes.length === 81 ? parsed.puzzle.notes : def.puzzle.notes,
             undoStack: Array.isArray(parsed.puzzle?.undoStack) ? parsed.puzzle.undoStack.slice(-40) : [],
-            completedBoxes: Array.isArray(parsed.puzzle?.completedBoxes) ? parsed.puzzle.completedBoxes : []
+            completedBoxes: Array.isArray(parsed.puzzle?.completedBoxes) ? parsed.puzzle.completedBoxes : [],
+            shieldActive: Boolean(parsed.puzzle?.shieldActive)
+          },
+          town: {
+            hearts: { ...def.town.hearts, ...(parsed.town?.hearts || {}) },
+            chattedToday: parsed.town?.chattedToday && typeof parsed.town.chattedToday === "object" ? parsed.town.chattedToday : {},
+            orders: Array.isArray(parsed.town?.orders) ? parsed.town.orders : [],
+            completedOrders: Number(parsed.town?.completedOrders) || 0
           },
           prefs: { ...def.prefs, ...(parsed.prefs || {}) }
         };
@@ -3220,6 +3860,7 @@
     let selectedCell = 40; // Center cell by default
     let draftFarmer = null;
     let timerInterval = null;
+    let lastChatMessages = {};
 
     function saveState() {
       try {
@@ -3235,6 +3876,303 @@
 
     function getDisplayedSeason() {
       return state.prefs.themeOverride === "auto" ? getCalendarSeason() : state.prefs.themeOverride;
+    }
+
+    /* =========================================================================
+       5B. WEATHER, PANTRY BREWS & TOWN RELATIONSHIPS HELPERS
+       ========================================================================= */
+    function getVillagerHeartPts(npcId) {
+      return Math.min(10, Math.max(0, Number(state.town.hearts[npcId]) || 0));
+    }
+    function getVillagerHearts(npcId) {
+      return Math.floor(getVillagerHeartPts(npcId) / 2);
+    }
+    function hasVillagerPerk(npcId, requiredHearts) {
+      return getVillagerHearts(npcId) >= requiredHearts;
+    }
+
+    function rollNextWeather(prevWeather) {
+      const pool = WEATHER_KEYS.filter(w => w !== prevWeather || Math.random() < 0.25);
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function grantBrew(brewKey, amount = 1) {
+      const meta = BREW_META[brewKey];
+      if (!meta) return false;
+      const cur = Number(state.farm.brews[brewKey]) || 0;
+      if (cur >= meta.max) return false;
+      state.farm.brews[brewKey] = Math.min(meta.max, cur + amount);
+      return true;
+    }
+
+    function createOrder(season, excludeNpcIds = []) {
+      const candidates = TOWNSFOLK.filter(v => !excludeNpcIds.includes(v.id));
+      const npc = candidates[Math.floor(Math.random() * candidates.length)] || TOWNSFOLK[0];
+      const crops = SEASON_CROPS[season] || SEASON_CROPS.spring;
+
+      let cropId, cropTarget, puzzleTarget, puzzleMinDiff, rewardGold;
+      if (npc.id === "bram") {
+        cropId = crops[0]; // fast crop
+        cropTarget = 2;
+        puzzleTarget = 1;
+        puzzleMinDiff = "sprout";
+        rewardGold = 80;
+      } else if (npc.id === "flora") {
+        cropId = Math.random() < 0.55 ? crops[1] : crops[0];
+        cropTarget = cropId === crops[0] ? 3 : 2;
+        puzzleTarget = 0;
+        puzzleMinDiff = "sprout";
+        rewardGold = cropId === crops[0] ? 75 : 115;
+      } else if (npc.id === "pip") {
+        cropId = crops[Math.random() < 0.5 ? 0 : 1];
+        cropTarget = 1;
+        puzzleTarget = 1;
+        puzzleMinDiff = state.farm.solved >= 3 ? "artisan" : "farmer";
+        rewardGold = puzzleMinDiff === "artisan" ? 155 : 110;
+      } else {
+        cropId = crops[Math.random() < 0.65 ? 1 : 2];
+        cropTarget = cropId === crops[2] ? 1 : 2;
+        puzzleTarget = 1;
+        puzzleMinDiff = "farmer";
+        rewardGold = cropId === crops[2] ? 160 : 125;
+      }
+
+      const quote = npc.orderQuotes[Math.floor(Math.random() * npc.orderQuotes.length)];
+      return {
+        uid: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        npcId: npc.id,
+        season,
+        quote,
+        cropId,
+        cropTarget,
+        cropProg: 0,
+        puzzleTarget,
+        puzzleMinDiff,
+        puzzleProg: 0,
+        rewardGold
+      };
+    }
+
+    function ensureTownOrders(forceSeasonRefresh = false) {
+      const season = getCalendarSeason();
+      if (forceSeasonRefresh) {
+        // Keep ready orders or replace old-season incomplete orders cleanly
+        state.town.orders = state.town.orders.filter(o => isOrderReady(o) || o.season === season);
+      }
+      // Remove any orders referencing invalid crops
+      state.town.orders = state.town.orders.filter(o => CROPS[o.cropId]);
+      while (state.town.orders.length < 2) {
+        const used = state.town.orders.map(o => o.npcId);
+        state.town.orders.push(createOrder(season, used));
+      }
+    }
+
+    function isOrderReady(order) {
+      return order.cropProg >= order.cropTarget && order.puzzleProg >= order.puzzleTarget;
+    }
+
+    function getReadyOrderCount() {
+      return state.town.orders.filter(isOrderReady).length;
+    }
+
+    function diffRank(diffKey) {
+      return { sprout: 0, farmer: 1, artisan: 2, master: 3 }[diffKey] ?? 1;
+    }
+
+    function recordCropForOrders(cropId, count = 1) {
+      let becameReady = false;
+      state.town.orders.forEach(o => {
+        if (o.cropId === cropId && o.cropProg < o.cropTarget) {
+          const wasReady = isOrderReady(o);
+          o.cropProg = Math.min(o.cropTarget, o.cropProg + count);
+          if (!wasReady && isOrderReady(o)) becameReady = true;
+        }
+      });
+      if (becameReady) showToast("A Town Harvest Order is ready to deliver!");
+    }
+
+    function recordPuzzleForOrders(diffKey) {
+      const rank = diffRank(diffKey);
+      state.town.orders.forEach(o => {
+        if (o.puzzleTarget > 0 && o.puzzleProg < o.puzzleTarget && rank >= diffRank(o.puzzleMinDiff)) {
+          o.puzzleProg = Math.min(o.puzzleTarget, o.puzzleProg + 1);
+        }
+      });
+    }
+
+    function deliverOrder(uid) {
+      const idx = state.town.orders.findIndex(o => o.uid === uid);
+      if (idx === -1) return;
+      const order = state.town.orders[idx];
+      if (!isOrderReady(order)) return;
+
+      const npc = TOWNSFOLK.find(v => v.id === order.npcId);
+      let bonus = 0;
+      if (hasVillagerPerk("bram", 5)) bonus += 15;
+      if (hasVillagerPerk("miso", 5)) bonus += 25;
+      const total = order.rewardGold + bonus;
+
+      state.farm.gold += total;
+      state.town.completedOrders++;
+      const prevHearts = getVillagerHearts(order.npcId);
+      state.town.hearts[order.npcId] = Math.min(10, getVillagerHeartPts(order.npcId) + 2);
+      const newHearts = getVillagerHearts(order.npcId);
+
+      // Replace fulfilled order with a fresh seasonal order
+      const otherIds = state.town.orders.filter((_, i) => i !== idx).map(o => o.npcId);
+      state.town.orders.splice(idx, 1, createOrder(getCalendarSeason(), [...otherIds, order.npcId]));
+
+      AudioEngine.victory();
+      saveState();
+      renderAll();
+      renderTownModal();
+      triggerFarmerCheer(`+${total}g ♥`);
+
+      if (npc && newHearts > prevHearts && [2, 4, 5].includes(newHearts)) {
+        showToast(`♥ ${npc.name} reached ${newHearts} Hearts! New perk unlocked!`);
+      } else if (npc) {
+        showToast(`Delivered order to ${npc.name}! +${total}g & +1 ♥`);
+      }
+    }
+
+    function chatWithVillager(npcId) {
+      const npc = TOWNSFOLK.find(v => v.id === npcId);
+      if (!npc) return;
+      const hearts = getVillagerHearts(npcId);
+      const chatIdx = Math.min(npc.chats.length - 1, Math.floor(hearts / 1.5));
+      lastChatMessages[npcId] = npc.chats[chatIdx];
+
+      if (!state.town.chattedToday[npcId]) {
+        state.town.chattedToday[npcId] = true;
+        const prevHearts = getVillagerHearts(npcId);
+        state.town.hearts[npcId] = Math.min(10, getVillagerHeartPts(npcId) + 1);
+        const newHearts = getVillagerHearts(npcId);
+        AudioEngine.pet();
+        saveState();
+        renderHUD();
+        renderFarm();
+        renderTownModal();
+        if (newHearts > prevHearts && [2, 4, 5].includes(newHearts)) {
+          showToast(`♥ ${npc.name} reached ${newHearts} Hearts! New perk unlocked!`);
+        } else {
+          showToast(`Chatted with ${npc.name}! (+½ ♥)`);
+        }
+      } else {
+        AudioEngine.tap();
+        renderTownModal();
+      }
+    }
+
+    function renderHeartsHTML(npcId) {
+      const pts = getVillagerHeartPts(npcId);
+      let html = '<span class="heart-row" aria-label="' + (pts / 2) + ' out of 5 hearts">';
+      for (let h = 1; h <= 5; h++) {
+        if (pts >= h * 2) html += '<span class="heart-full">♥</span>';
+        else if (pts === h * 2 - 1) html += '<span class="heart-half">♥</span>';
+        else html += '<span class="heart-empty">♡</span>';
+      }
+      html += "</span>";
+      return html;
+    }
+
+    function renderTownModal() {
+      ensureTownOrders(false);
+      const ordersGrid = document.getElementById("ordersGrid");
+      ordersGrid.innerHTML = "";
+
+      state.town.orders.forEach(order => {
+        const npc = TOWNSFOLK.find(v => v.id === order.npcId) || TOWNSFOLK[0];
+        const crop = CROPS[order.cropId];
+        const ready = isOrderReady(order);
+        const card = document.createElement("div");
+        card.className = "parchment-box order-card" + (ready ? " ready" : "");
+
+        const cropDone = order.cropProg >= order.cropTarget;
+        const puzzleDone = order.puzzleProg >= order.puzzleTarget;
+        let reqHtml = `
+          <div class="order-req${cropDone ? " done" : ""}">
+            <span>Harvest ${order.cropTarget} ${crop.name}</span>
+            <span>${order.cropProg}/${order.cropTarget}${cropDone ? " ✓" : ""}</span>
+          </div>
+        `;
+        if (order.puzzleTarget > 0) {
+          const diffLabel = DIFFICULTIES[order.puzzleMinDiff]?.name || "Farmer";
+          reqHtml += `
+            <div class="order-req${puzzleDone ? " done" : ""}">
+              <span>Win ${order.puzzleTarget} ${diffLabel}+ puzzle</span>
+              <span>${order.puzzleProg}/${order.puzzleTarget}${puzzleDone ? " ✓" : ""}</span>
+            </div>
+          `;
+        }
+
+        let orderBonus = 0;
+        if (hasVillagerPerk("bram", 5)) orderBonus += 15;
+        if (hasVillagerPerk("miso", 5)) orderBonus += 25;
+
+        card.innerHTML = `
+          <div class="order-top">
+            <div class="npc-portrait">${renderFarmerSVG(npc.profile)}</div>
+            <div>
+              <div class="villager-title">${npc.name}'s Request</div>
+              <div class="villager-role">${npc.role}</div>
+              ${renderHeartsHTML(npc.id)}
+            </div>
+          </div>
+          <div class="order-quote">"${order.quote}"</div>
+          <div class="order-req-list">${reqHtml}</div>
+          <div class="order-footer">
+            <span>Reward: +${order.rewardGold + orderBonus}g &amp; +1 ♥</span>
+          </div>
+        `;
+
+        const deliverBtn = document.createElement("button");
+        deliverBtn.type = "button";
+        deliverBtn.className = "pixel-btn sm " + (ready ? "primary" : "");
+        deliverBtn.disabled = !ready;
+        deliverBtn.textContent = ready ? "Deliver!" : "In Progress";
+        deliverBtn.addEventListener("click", () => deliverOrder(order.uid));
+        card.querySelector(".order-footer").appendChild(deliverBtn);
+
+        ordersGrid.appendChild(card);
+      });
+
+      const vGrid = document.getElementById("villagerGrid");
+      vGrid.innerHTML = "";
+      TOWNSFOLK.forEach(npc => {
+        const hearts = getVillagerHearts(npc.id);
+        const chatted = Boolean(state.town.chattedToday[npc.id]);
+        const card = document.createElement("div");
+        card.className = "parchment-box villager-card";
+
+        const perksHtml = npc.perks.map(p =>
+          `<div class="perk-row${hearts >= p.hearts ? " unlocked" : ""}">${hearts >= p.hearts ? "★ " : ""}${p.text}</div>`
+        ).join("");
+
+        const chatLine = lastChatMessages[npc.id] || npc.chats[Math.min(npc.chats.length - 1, Math.floor(hearts / 1.5))];
+
+        card.innerHTML = `
+          <div class="villager-head">
+            <div class="npc-portrait">${renderFarmerSVG(npc.profile)}</div>
+            <div style="flex:1; min-width:0;">
+              <div class="villager-title">${npc.name}</div>
+              <div class="villager-role">${npc.role}</div>
+              ${renderHeartsHTML(npc.id)}
+            </div>
+          </div>
+          <div class="villager-chat-box">"${chatLine}"</div>
+          <div class="perk-list">${perksHtml}</div>
+        `;
+
+        const chatBtn = document.createElement("button");
+        chatBtn.type = "button";
+        chatBtn.className = "pixel-btn sm " + (chatted ? "" : "gold");
+        chatBtn.disabled = chatted;
+        chatBtn.textContent = chatted ? "Chatted Today ✓" : "Say Hello (+½ ♥)";
+        chatBtn.addEventListener("click", () => chatWithVillager(npc.id));
+        card.querySelector(".villager-head").appendChild(chatBtn);
+
+        vGrid.appendChild(card);
+      });
     }
 
     /* =========================================================================
@@ -3294,8 +4232,15 @@
       root.classList.toggle("phone-preview", preview);
       root.dataset.tab = activePhoneTab;
 
-      const exitBtn = document.getElementById("mExitPhoneBtn");
-      if (exitBtn) exitBtn.style.display = preview ? "inline-flex" : "none";
+      const layoutBtn = document.getElementById("mLayoutToggleBtn");
+      const layoutVal = document.getElementById("mLayoutVal");
+      if (layoutBtn) {
+        layoutBtn.style.display = window.innerWidth > 640 ? "inline-flex" : "none";
+        layoutBtn.classList.toggle("primary", preview);
+      }
+      if (layoutVal) {
+        layoutVal.textContent = preview ? "Desktop View" : "iPhone Preview";
+      }
 
       renderHUD();
       if (typeof PetWander !== "undefined") PetWander.syncPosition();
@@ -3316,7 +4261,6 @@
       const season = getDisplayedSeason();
       document.getElementById("gameRoot").dataset.season = season;
       const label = state.prefs.themeOverride === "auto" ? "Auto" : SEASON_LABELS[season];
-      document.getElementById("themeCycleBtn").textContent = `Theme: ${label}`;
       const mTheme = document.getElementById("mThemeVal");
       if (mTheme) mTheme.textContent = label;
     }
@@ -3336,13 +4280,21 @@
       document.getElementById("hudCalendarText").textContent = phone
         ? `${SEASON_LABELS[calSeason].slice(0, 3)} D${state.farm.day}`
         : `${SEASON_LABELS[calSeason]} · Day ${state.farm.day} · Yr ${state.farm.year}`;
+
+      const pipsEl = document.getElementById("hudSeasonPips");
+      if (pipsEl) {
+        let pipsHtml = "";
+        for (let d = 1; d <= DAYS_PER_SEASON; d++) {
+          pipsHtml += `<span class="season-pip${d <= state.farm.day ? " filled" : ""}"></span>`;
+        }
+        pipsEl.innerHTML = pipsHtml;
+      }
+
       document.getElementById("hudCoinIcon").innerHTML = `<span style="display:inline-flex;width:15px;height:15px;">${getSpriteSVG("coin")}</span>`;
       document.getElementById("hudGoldText").textContent = `${state.farm.gold}g`;
 
       const sfxTxt = state.prefs.sfx ? "On" : "Off";
       const musicTxt = state.prefs.music ? "On" : "Off";
-      document.getElementById("sfxToggleBtn").textContent = `SFX: ${sfxTxt}`;
-      document.getElementById("musicToggleBtn").textContent = `Music: ${musicTxt}`;
       const mSfx = document.getElementById("mSfxVal");
       const mMusic = document.getElementById("mMusicVal");
       if (mSfx) mSfx.textContent = sfxTxt;
@@ -3471,7 +4423,7 @@
       tileBtn.classList.toggle("active", iconMode);
 
       const hintBtn = document.getElementById("hintBtn");
-      hintBtn.textContent = state.puzzle.hintsUsed === 0 ? "Hint (Free)" : "Hint (30g)";
+      hintBtn.textContent = "Hint (30g)";
       hintBtn.disabled = state.puzzle.won;
       document.getElementById("undoBtn").disabled = state.puzzle.undoStack.length === 0 || state.puzzle.won;
     }
@@ -3509,12 +4461,42 @@
       }
     }
 
+    function renderBrews() {
+      const b = state.farm.brews || { coffee: 0, tea: 0, clarity: 0 };
+      document.getElementById("brewCoffeeIcon").innerHTML = getSpriteSVG("coffee");
+      document.getElementById("brewTeaIcon").innerHTML = getSpriteSVG("tealeaf");
+      document.getElementById("brewClarityIcon").innerHTML = getSpriteSVG("sunflower");
+
+      document.getElementById("brewCoffeeCount").textContent = String(b.coffee || 0);
+      document.getElementById("brewTeaCount").textContent = String(b.tea || 0);
+      document.getElementById("brewClarityCount").textContent = String(b.clarity || 0);
+
+      document.getElementById("brewCoffeeBtn").disabled = state.puzzle.won || (b.coffee || 0) <= 0;
+      const teaBtn = document.getElementById("brewTeaBtn");
+      const shielded = Boolean(state.puzzle.shieldActive);
+      teaBtn.classList.toggle("shield-on", shielded);
+      document.getElementById("brewTeaLabel").textContent = shielded ? "Shielded" : "Tea";
+      const teaSub = document.getElementById("brewTeaSub");
+      if (teaSub) teaSub.textContent = shielded ? "Safe!" : "1× Shield";
+      const shieldPill = document.getElementById("shieldStatusPill");
+      if (shieldPill) shieldPill.classList.toggle("hidden", !shielded);
+      teaBtn.disabled = state.puzzle.won || shielded || (b.tea || 0) <= 0;
+      document.getElementById("brewClarityBtn").disabled = state.puzzle.won || (b.clarity || 0) <= 0;
+    }
+
     function renderFarm() {
+      ensureTownOrders(false);
       const season = getCalendarSeason();
       const seasonCropIds = SEASON_CROPS[season];
       if (!seasonCropIds.includes(state.farm.selectedSeed)) {
         state.farm.selectedSeed = seasonCropIds[0];
       }
+
+      // Morning Weather Banner
+      const weather = WEATHERS[state.farm.weather] || WEATHERS.sunny;
+      document.getElementById("weatherIcon").innerHTML = getWeatherIconSVG(weather.id);
+      document.getElementById("weatherName").textContent = weather.name;
+      document.getElementById("weatherBonusText").textContent = weather.bonus;
 
       // Farmer & Pet on the farm stage
       document.getElementById("farmFarmer").innerHTML = renderFarmerSVG(state.farmer);
@@ -3563,13 +4545,14 @@
           else if (plot.age >= 1) spriteName = "stage_sprout";
 
           const left = Math.max(0, crop.days - plot.age);
+          const brewLabel = BREW_META[crop.brew]?.name || "Brew";
           tile.innerHTML = `
             <span class="plot-sprite">${getSpriteSVG(spriteName)}</span>
             <span class="plot-badge">${isMature ? `Harvest +${getCropSellValue(crop)}g` : `${left}d left`}</span>
           `;
           tile.title = isMature
-            ? `Click to harvest ${crop.name} for ${getCropSellValue(crop)}g!`
-            : `${crop.name} — ${left} puzzle day${left > 1 ? "s" : ""} until harvest`;
+            ? `Click to harvest ${crop.name} for +${getCropSellValue(crop)}g & +1 ${brewLabel}!`
+            : `${crop.name} — ${left} puzzle day${left > 1 ? "s" : ""} until harvest (brews ${brewLabel})`;
           tile.addEventListener("click", () => {
             if (isMature) harvestCrop(idx, tile);
             else showToast(`${crop.name} needs ${left} more completed puzzle${left > 1 ? "s" : ""} to mature!`);
@@ -3585,24 +4568,33 @@
         ripeBadge.classList.toggle("hidden", matureCount === 0);
       }
 
-      // Seed Pouch Cards
-      document.getElementById("seedPouchTitle").textContent = `${SEASON_LABELS[season]} Seeds — click empty soil`;
-      const selCrop = CROPS[state.farm.selectedSeed];
-      document.getElementById("selectedSeedInfo").textContent = `${selCrop.name} (${selCrop.cost}g → ${getCropSellValue(selCrop)}g)`;
+      // Seed Pouch Cards (with inline Brew chips & active Order badges)
+      document.getElementById("seedPouchTitle").textContent = `${SEASON_LABELS[season]} Seeds`;
+      const neededCropIds = new Set(
+        state.town.orders
+          .filter(o => o.cropProg < o.cropTarget)
+          .map(o => o.cropId)
+      );
+      const brewShortLabel = { coffee: "Coffee", tea: "Tea", clarity: "Clarity" };
+      const brewIconSprite = { coffee: "coffee", tea: "tealeaf", clarity: "sunflower" };
 
       const seedCards = document.getElementById("seedCards");
       seedCards.innerHTML = "";
       seasonCropIds.forEach(cid => {
         const crop = CROPS[cid];
+        const sellVal = getCropSellValue(crop);
+        const isOrdered = neededCropIds.has(cid);
         const card = document.createElement("button");
         card.type = "button";
         card.className = "seed-card" + (state.farm.selectedSeed === cid ? " selected" : "");
         card.innerHTML = `
+          ${isOrdered ? `<span class="seed-order-tag">★ Order</span>` : ""}
           ${getSpriteSVG(crop.sprite)}
           <span class="seed-name">${crop.name}</span>
-          <span class="seed-meta">${crop.cost}g · ${crop.days}d</span>
+          <span class="seed-meta">${crop.cost}g→${sellVal}g · ${crop.days}d</span>
+          <span class="seed-brew-chip">${getSpriteSVG(brewIconSprite[crop.brew])}<span>+${brewShortLabel[crop.brew]}</span></span>
         `;
-        card.title = `Buy & plant for ${crop.cost}g, grows in ${crop.days} days, sells for ${getCropSellValue(crop)}g`;
+        card.title = `Buy & plant for ${crop.cost}g, grows in ${crop.days} days, sells for ${sellVal}g & brews +1 ${BREW_META[crop.brew].name}${isOrdered ? " (Requested in Town Square!)" : ""}`;
         card.addEventListener("click", () => {
           state.farm.selectedSeed = cid;
           AudioEngine.tap();
@@ -3612,14 +4604,41 @@
         seedCards.appendChild(card);
       });
 
-      // Season progress & ledger
-      const nextSeason = SEASONS[(state.farm.seasonIdx + 1) % 4];
-      document.getElementById("seasonProgressLabel").textContent = `${SEASON_LABELS[season]}: Day ${state.farm.day} / ${DAYS_PER_SEASON}`;
-      document.getElementById("nextSeasonLabel").textContent = `Next: ${SEASON_LABELS[nextSeason]}`;
-      document.getElementById("seasonProgressFill").style.width = `${(state.farm.day / DAYS_PER_SEASON) * 100}%`;
+      // Compact Farm Stats Footer
       document.getElementById("statSolved").textContent = String(state.farm.solved);
       document.getElementById("statHarvested").textContent = String(state.farm.harvested);
       document.getElementById("statStreak").textContent = String(state.farm.streak);
+
+      // Town Square badges & Active Orders Strip
+      const readyOrders = getReadyOrderCount();
+      const hudTownBadge = document.getElementById("hudTownBadge");
+      const phoneTownBadge = document.getElementById("phoneTownBadge");
+      if (hudTownBadge) {
+        hudTownBadge.textContent = String(readyOrders);
+        hudTownBadge.classList.toggle("hidden", readyOrders === 0);
+      }
+      if (phoneTownBadge) {
+        phoneTownBadge.textContent = `${readyOrders}!`;
+        phoneTownBadge.classList.toggle("hidden", readyOrders === 0);
+      }
+      const noticeStrip = document.getElementById("farmNoticeStrip");
+      const noticeText = document.getElementById("farmNoticeText");
+      const noticeOrders = document.getElementById("farmNoticeOrders");
+      if (noticeStrip && noticeText) {
+        noticeStrip.classList.toggle("has-ready", readyOrders > 0);
+        noticeText.textContent = readyOrders > 0
+          ? `★ ${readyOrders} Harvest Order${readyOrders > 1 ? "s" : ""} Ready!`
+          : `Town Square · Active Orders`;
+      }
+      if (noticeOrders) {
+        const summaries = state.town.orders.map(o => {
+          const npc = TOWNSFOLK.find(v => v.id === o.npcId);
+          const crop = CROPS[o.cropId];
+          const readyTag = isOrderReady(o) ? " ✓" : "";
+          return `${npc ? npc.name : "Town"}: ${crop ? crop.name : "Crop"} ${o.cropProg}/${o.cropTarget}${readyTag}`;
+        });
+        noticeOrders.textContent = summaries.length ? summaries.join("  ·  ") : "Visit Town Square for new requests";
+      }
     }
 
     function renderAll() {
@@ -3627,11 +4646,12 @@
       renderHUD();
       renderBoard();
       renderKeypad();
+      renderBrews();
       renderFarm();
     }
 
     /* =========================================================================
-       8. SUDOKU GAMEPLAY ACTIONS
+       8. SUDOKU GAMEPLAY ACTIONS & PANTRY BREWS
        ========================================================================= */
     function pushUndo() {
       state.puzzle.undoStack.push({
@@ -3670,8 +4690,19 @@
           if (!ok) break;
         }
         if (ok) {
+          const isFirstBox = state.puzzle.completedBoxes.length === 0;
           state.puzzle.completedBoxes.push(b);
           AudioEngine.boxComplete();
+
+          let boxGold = 0;
+          if (state.farm.weather === "breezy") boxGold += 15;
+          else if (state.farm.weather === "sunny" && isFirstBox) boxGold += 10;
+          if (hasVillagerPerk("pip", 4)) boxGold += 5;
+          if (boxGold > 0) {
+            state.farm.gold += boxGold;
+            renderHUD();
+          }
+
           for (let dr = 0; dr < 3; dr++) {
             for (let dc = 0; dc < 3; dc++) {
               const cell = boardCells[(br + dr) * 9 + (bc + dc)];
@@ -3688,7 +4719,7 @@
             void t.offsetWidth;
             t.classList.add("watered-flash");
           });
-          triggerFarmerCheer("Nice 3x3!");
+          triggerFarmerCheer(boxGold > 0 ? `+${boxGold}g!` : "Nice 3x3!");
         }
       }
     }
@@ -3703,18 +4734,44 @@
 
       const diff = DIFFICULTIES[state.puzzle.difficulty] || DIFFICULTIES.farmer;
       const baseGold = diff.reward;
-      const flawlessBonus = state.puzzle.mistakes === 0 ? 25 : 0;
+      const isFlawless = state.puzzle.mistakes === 0;
+      const flawlessBase = isFlawless ? 25 : 0;
+      const misoFlawless = (isFlawless && hasVillagerPerk("miso", 2)) ? 15 : 0;
+      const flawlessBonus = flawlessBase + misoFlawless;
+
+      let friendBonus = 0;
+      if (hasVillagerPerk("bram", 2) && (state.puzzle.difficulty === "sprout" || state.puzzle.difficulty === "farmer")) {
+        friendBonus += 15;
+      }
+      if (hasVillagerPerk("pip", 2) && (state.puzzle.difficulty === "artisan" || state.puzzle.difficulty === "master")) {
+        friendBonus += 20;
+      }
+
+      const plantedCount = state.farm.plots.filter(Boolean).length;
+      const rainyBonus = (state.farm.weather === "rainy" && hasVillagerPerk("flora", 4)) ? plantedCount * 15 : 0;
+      const rainyGrowth = (state.farm.weather === "rainy" && isFlawless);
+
       const hasTower = state.farm.decor.includes("tower");
       const towerBonus = hasTower ? Math.round((baseGold + flawlessBonus) * 0.25) : 0;
       let autoHarvestGold = 0;
       let autoHarvestCount = 0;
 
-      // Advance Day & grow crops
+      // Record puzzle progress for active Town Harvest Orders
+      recordPuzzleForOrders(state.puzzle.difficulty);
+
+      // Advance Day & grow crops (+2 stages on Rainy Day flawless solve!)
       state.farm.solved++;
       state.farm.streak++;
+      const growthStep = rainyGrowth ? 2 : 1;
       state.farm.plots.forEach(plot => {
-        if (plot) plot.age++;
+        if (plot) plot.age += growthStep;
       });
+
+      // Miso 4♥ perk: +1 Tea Shield every 2 solves
+      let bonusBrewMsg = "";
+      if (hasVillagerPerk("miso", 4) && state.farm.solved % 2 === 0) {
+        if (grantBrew("tea", 1)) bonusBrewMsg = "Miso brewed you +1 Tea Shield!";
+      }
 
       const prevSeason = getCalendarSeason();
       let seasonChanged = false;
@@ -3733,14 +4790,26 @@
             autoHarvestGold += getCropSellValue(crop);
             autoHarvestCount++;
             state.farm.harvested++;
+            grantBrew(crop.brew, 1);
+            recordCropForOrders(crop.id, 1);
           } else {
             autoHarvestGold += crop.cost; // Kind seed refund
           }
           return null;
         });
+
+        // Pip 5♥ perk: +1 Clarity Brew every new season
+        if (hasVillagerPerk("pip", 5)) {
+          grantBrew("clarity", 1);
+        }
       }
 
-      const totalGold = baseGold + flawlessBonus + towerBonus + autoHarvestGold;
+      // Roll tomorrow's weather & reset daily villager chats
+      state.farm.weather = rollNextWeather(state.farm.weather);
+      state.town.chattedToday = {};
+      ensureTownOrders(seasonChanged);
+
+      const totalGold = baseGold + flawlessBonus + friendBonus + rainyBonus + towerBonus + autoHarvestGold;
       state.farm.gold += totalGold;
       saveState();
       renderAll();
@@ -3748,12 +4817,13 @@
 
       // Populate Victory / End-of-Day Modal
       const newSeason = getCalendarSeason();
+      const nextWeather = WEATHERS[state.farm.weather] || WEATHERS.sunny;
       document.getElementById("victoryTitle").textContent = seasonChanged
         ? `Welcome to ${SEASON_LABELS[newSeason]}!`
         : `${diff.name} Puzzle Solved!`;
 
       document.getElementById("victorySummaryText").textContent =
-        `Finished in ${formatTime(state.puzzle.elapsedSec)} with ${state.puzzle.mistakes} mistake${state.puzzle.mistakes === 1 ? "" : "s"}. A new morning dawns on ${state.farmer.farmName} Farm!`;
+        `Finished in ${formatTime(state.puzzle.elapsedSec)} with ${state.puzzle.mistakes} mistake${state.puzzle.mistakes === 1 ? "" : "s"}. Tomorrow's forecast: ${nextWeather.name} (${nextWeather.bonus}).`;
 
       const quoteEl = document.getElementById("victoryFavorite");
       const fav = (state.farmer.favThing || "Warm Bread").trim();
@@ -3768,10 +4838,14 @@
         <div class="shipping-row"><span>${diff.name} Puzzle Reward</span><span>+${baseGold}g</span></div>
       `;
       if (flawlessBonus) ledgerHtml += `<div class="shipping-row"><span>Flawless Harvest Bonus</span><span>+${flawlessBonus}g</span></div>`;
+      if (friendBonus) ledgerHtml += `<div class="shipping-row"><span>Town Friendship Bonus</span><span>+${friendBonus}g</span></div>`;
+      if (rainyBonus) ledgerHtml += `<div class="shipping-row"><span>Flora's Rainy Blessing</span><span>+${rainyBonus}g</span></div>`;
+      if (rainyGrowth && plantedCount > 0) ledgerHtml += `<div class="shipping-row"><span>Rainy Day Super-Growth</span><span>+1 Extra Day!</span></div>`;
       if (towerBonus) ledgerHtml += `<div class="shipping-row"><span>Harvest Tower Bonus (+25%)</span><span>+${towerBonus}g</span></div>`;
       if (seasonChanged && autoHarvestGold > 0) {
         ledgerHtml += `<div class="shipping-row"><span>${SEASON_LABELS[prevSeason]} Auto-Harvest (${autoHarvestCount} crops)</span><span>+${autoHarvestGold}g</span></div>`;
       }
+      if (bonusBrewMsg) ledgerHtml += `<div class="shipping-row"><span>${bonusBrewMsg}</span><span>🍵</span></div>`;
       ledgerHtml += `<div class="shipping-row total"><span>Total Gold Earned</span><span>+${totalGold}g</span></div>`;
       document.getElementById("shippingLedger").innerHTML = ledgerHtml;
       document.getElementById("victoryModal").classList.remove("hidden");
@@ -3803,13 +4877,22 @@
 
         if (!same) {
           if (digit !== state.puzzle.solution[selectedCell]) {
-            state.puzzle.mistakes++;
-            AudioEngine.error();
-            const cellEl = boardCells[selectedCell];
-            if (cellEl) {
-              cellEl.classList.remove("shake");
-              void cellEl.offsetWidth;
-              cellEl.classList.add("shake");
+            if (state.puzzle.shieldActive) {
+              // Tea Shield absorbs the mistake cleanly!
+              state.puzzle.shieldActive = false;
+              state.puzzle.entries[selectedCell] = 0;
+              AudioEngine.plant();
+              showToast("Tea Shield absorbed a mistake! Your Flawless streak is safe!");
+              renderBrews();
+            } else {
+              state.puzzle.mistakes++;
+              AudioEngine.error();
+              const cellEl = boardCells[selectedCell];
+              if (cellEl) {
+                cellEl.classList.remove("shake");
+                void cellEl.offsetWidth;
+                cellEl.classList.add("shake");
+              }
             }
           } else {
             AudioEngine.place(digit);
@@ -3852,9 +4935,9 @@
 
     function handleHint() {
       if (state.puzzle.won) return;
-      const cost = state.puzzle.hintsUsed === 0 ? 0 : 30;
-      if (cost > 0 && state.farm.gold < cost) {
-        showToast("Not enough Gold (30g) for an extra Garden Hint!");
+      const cost = 30;
+      if (state.farm.gold < cost) {
+        showToast("Need 30g for a Hint — or sip Coffee for a free reveal!");
         AudioEngine.error();
         return;
       }
@@ -3896,6 +4979,102 @@
       checkPuzzleVictory();
     }
 
+    function useCoffee() {
+      if (state.puzzle.won) return;
+      if ((state.farm.brews.coffee || 0) <= 0) {
+        showToast("Harvest fast crops (like Parsnips or Blueberries) to brew more Coffee!");
+        return;
+      }
+      let target = selectedCell;
+      if (state.puzzle.entries[target] === state.puzzle.solution[target]) {
+        const unsolved = [];
+        for (let i = 0; i < 81; i++) {
+          if (state.puzzle.entries[i] !== state.puzzle.solution[i]) unsolved.push(i);
+        }
+        if (unsolved.length === 0) return;
+        target = unsolved[Math.floor(Math.random() * unsolved.length)];
+      }
+      pushUndo();
+      state.farm.brews.coffee--;
+      selectedCell = target;
+      const ans = state.puzzle.solution[target];
+      state.puzzle.entries[target] = ans;
+      state.puzzle.notes[target] = [];
+      clearPeerNotes(target, ans);
+
+      AudioEngine.harvest();
+      checkCompletedBoxes();
+      saveState();
+      renderBoard();
+      renderKeypad();
+      renderBrews();
+      const cellEl = boardCells[target];
+      if (cellEl) {
+        cellEl.classList.remove("hint-pop");
+        void cellEl.offsetWidth;
+        cellEl.classList.add("hint-pop");
+      }
+      showToast("Sipped Coffee — revealed a tile for free!");
+      checkPuzzleVictory();
+    }
+
+    function useTeaShield() {
+      if (state.puzzle.won || state.puzzle.shieldActive) return;
+      if ((state.farm.brews.tea || 0) <= 0) {
+        showToast("Harvest mid-tier crops (like Strawberries or Melons) to brew Tea Shield!");
+        return;
+      }
+      state.farm.brews.tea--;
+      state.puzzle.shieldActive = true;
+      AudioEngine.plant();
+      saveState();
+      renderBrews();
+      showToast("Tea Shield active! Your next mistake on this board will be forgiven.");
+    }
+
+    function useClarity() {
+      if (state.puzzle.won) return;
+      if ((state.farm.brews.clarity || 0) <= 0) {
+        showToast("Grow prized 3-day crops (like Cauliflower or Sunfruit) to brew Clarity!");
+        return;
+      }
+      const selR = Math.floor(selectedCell / 9);
+      const selC = selectedCell % 9;
+      const br = Math.floor(selR / 3) * 3;
+      const bc = Math.floor(selC / 3) * 3;
+
+      let filledCells = 0;
+      pushUndo();
+      for (let dr = 0; dr < 3; dr++) {
+        for (let dc = 0; dc < 3; dc++) {
+          const r = br + dr, c = bc + dc, idx = r * 9 + c;
+          if (state.puzzle.entries[idx] !== 0) continue;
+          const used = new Set();
+          for (let k = 0; k < 9; k++) {
+            if (state.puzzle.entries[r * 9 + k]) used.add(state.puzzle.entries[r * 9 + k]);
+            if (state.puzzle.entries[k * 9 + c]) used.add(state.puzzle.entries[k * 9 + c]);
+            const bi = (br + Math.floor(k / 3)) * 9 + (bc + (k % 3));
+            if (state.puzzle.entries[bi]) used.add(state.puzzle.entries[bi]);
+          }
+          const legal = [];
+          for (let d = 1; d <= 9; d++) if (!used.has(d)) legal.push(d);
+          state.puzzle.notes[idx] = legal;
+          filledCells++;
+        }
+      }
+      if (filledCells === 0) {
+        state.puzzle.undoStack.pop();
+        showToast("Select a 3x3 box with empty cells to use Clarity Brew!");
+        return;
+      }
+      state.farm.brews.clarity--;
+      AudioEngine.boxComplete();
+      saveState();
+      renderBoard();
+      renderBrews();
+      showToast(`Clarity Brew filled exact notes for ${filledCells} cell${filledCells > 1 ? "s" : ""} in this 3x3 box!`);
+    }
+
     function startNewPuzzle(difficultyKey = state.puzzle.difficulty) {
       const { solution, givens } = SudokuEngine.generatePuzzle(difficultyKey);
       state.puzzle = {
@@ -3909,8 +5088,14 @@
         hintsUsed: 0,
         elapsedSec: 0,
         completedBoxes: [],
+        shieldActive: false,
         won: false
       };
+      // Bram 4♥ perk: +1 free Coffee if pantry is empty
+      if (hasVillagerPerk("bram", 4) && (state.farm.brews.coffee || 0) === 0) {
+        grantBrew("coffee", 1);
+        showToast("Bram sent over a fresh mug of Coffee!");
+      }
       // Select first empty cell
       const firstEmpty = givens.findIndex(v => v === 0);
       selectedCell = firstEmpty !== -1 ? firstEmpty : 0;
@@ -3918,14 +5103,18 @@
       saveState();
       renderBoard();
       renderKeypad();
+      renderBrews();
     }
 
     /* =========================================================================
        9. MINI-FARM ACTIONS (PLANT, HARVEST, SHOP)
        ========================================================================= */
     function getCropSellValue(crop) {
-      const bonus = state.farm.decor.includes("terrarium") ? 10 : 0;
-      return crop.sell + bonus;
+      let val = crop.sell;
+      if (state.farm.decor.includes("terrarium")) val += 10;
+      if (hasVillagerPerk("flora", 2)) val += 10;
+      if (state.farm.weather === "lucky") val = Math.round(val * 1.25);
+      return val;
     }
 
     function plantCrop(plotIdx) {
@@ -3938,13 +5127,14 @@
         return;
       }
       state.farm.gold -= crop.cost;
-      state.farm.plots[plotIdx] = { cropId: crop.id, age: 0 };
+      const greenThumb = hasVillagerPerk("flora", 5) && Math.random() < 0.30;
+      state.farm.plots[plotIdx] = { cropId: crop.id, age: greenThumb ? 1 : 0 };
       AudioEngine.plant();
       saveState();
       renderHUD();
       renderFarm();
       const tile = document.querySelector(`.plot-tile[data-plot-idx="${plotIdx}"]`);
-      spawnFloat(tile, `-${crop.cost}g`);
+      spawnFloat(tile, greenThumb ? `-${crop.cost}g Sprout!` : `-${crop.cost}g`);
     }
 
     function harvestCrop(plotIdx, tileEl) {
@@ -3956,16 +5146,22 @@
       state.farm.gold += earned;
       state.farm.harvested++;
       state.farm.plots[plotIdx] = null;
+      const gotBrew = grantBrew(crop.brew, 1);
+      recordCropForOrders(crop.id, 1);
+
       AudioEngine.harvest();
       saveState();
       renderHUD();
+      renderBrews();
       renderFarm();
       triggerFarmerCheer(`+${earned}g!`);
-      if (tileEl) spawnFloat(document.getElementById("farmStage"), `+${earned}g ${crop.name}!`);
+      const brewNote = gotBrew ? ` +1 ${BREW_META[crop.brew].name}` : "";
+      if (tileEl) spawnFloat(document.getElementById("farmStage"), `+${earned}g ${crop.name}!${brewNote}`);
     }
 
     function harvestAllMature() {
       let total = 0, count = 0;
+      const brewed = [];
       state.farm.plots.forEach((plot, idx) => {
         if (!plot) return;
         const crop = CROPS[plot.cropId];
@@ -3974,6 +5170,8 @@
           count++;
           state.farm.harvested++;
           state.farm.plots[idx] = null;
+          if (grantBrew(crop.brew, 1)) brewed.push(BREW_META[crop.brew].name);
+          recordCropForOrders(crop.id, 1);
         }
       });
       if (count > 0) {
@@ -3981,9 +5179,11 @@
         AudioEngine.harvest();
         saveState();
         renderHUD();
+        renderBrews();
         renderFarm();
         triggerFarmerCheer(`+${total}g!`);
-        showToast(`Harvested ${count} crop${count > 1 ? "s" : ""} for +${total}g!`);
+        const brewSummary = brewed.length ? ` & brewed ${brewed.length} perk${brewed.length > 1 ? "s" : ""}` : "";
+        showToast(`Harvested ${count} crop${count > 1 ? "s" : ""} for +${total}g${brewSummary}!`);
       }
     }
 
@@ -4150,9 +5350,42 @@
       function tick(now) {
         ctx.clearRect(0, 0, w, h);
         const season = getDisplayedSeason();
+        const weather = state.farm.weather || "sunny";
         const t = now * 0.001;
 
         for (const p of particles) {
+          if (weather === "rainy") {
+            // Crisp slanted pixel rain streaks
+            p.y += (0.009 + p.vy * 4.5);
+            p.x -= 0.0022;
+            if (p.y > 1.06) { p.y = -0.06; p.x = Math.random() * 1.15; }
+            if (p.x < -0.06) { p.x = 1.06; }
+            const rx = Math.floor(p.x * w);
+            const ry = Math.floor(p.y * h);
+            ctx.fillStyle = "rgba(186, 224, 255, 0.72)";
+            ctx.fillRect(rx, ry, 2, 10 + (p.size % 4));
+            ctx.fillStyle = "rgba(232, 246, 255, 0.55)";
+            ctx.fillRect(rx - 1, ry + 4, 2, 6);
+            continue;
+          }
+
+          if (weather === "lucky") {
+            // Twinkling golden lucky sparkles
+            p.x += Math.sin(t * 1.1 + p.phase) * 0.00045;
+            p.y -= 0.00035 + p.vy * 0.35;
+            if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); }
+            if (p.x < -0.04) p.x = 1.04; if (p.x > 1.04) p.x = -0.04;
+            const alpha = 0.3 + 0.65 * (0.5 + 0.5 * Math.sin(t * 3.8 + p.phase));
+            const sx = Math.floor(p.x * w);
+            const sy = Math.floor(p.y * h);
+            ctx.fillStyle = `rgba(255, 224, 84, ${alpha.toFixed(2)})`;
+            ctx.fillRect(sx, sy - 3, 2, 8);
+            ctx.fillRect(sx - 3, sy, 8, 2);
+            ctx.fillStyle = `rgba(255, 252, 214, ${alpha.toFixed(2)})`;
+            ctx.fillRect(sx, sy, 2, 2);
+            continue;
+          }
+
           if (season === "summer") {
             // Drifting glowing fireflies
             p.x += Math.sin(t + p.phase) * 0.00035;
@@ -4199,6 +5432,11 @@
       document.getElementById("eraseBtn").addEventListener("click", handleErase);
       document.getElementById("hintBtn").addEventListener("click", handleHint);
 
+      // Harvest Pantry Brews (crop-powered puzzle toolkit)
+      document.getElementById("brewCoffeeBtn").addEventListener("click", useCoffee);
+      document.getElementById("brewTeaBtn").addEventListener("click", useTeaShield);
+      document.getElementById("brewClarityBtn").addEventListener("click", useClarity);
+
       document.getElementById("notesBtn").addEventListener("click", () => {
         state.prefs.notesMode = !state.prefs.notesMode;
         AudioEngine.tap();
@@ -4212,30 +5450,6 @@
         saveState();
         renderBoard();
         renderKeypad();
-      });
-
-      // Top HUD toggles
-      document.getElementById("sfxToggleBtn").addEventListener("click", () => {
-        state.prefs.sfx = !state.prefs.sfx;
-        if (state.prefs.sfx) AudioEngine.tap();
-        saveState();
-        renderHUD();
-      });
-
-      document.getElementById("musicToggleBtn").addEventListener("click", () => {
-        state.prefs.music = !state.prefs.music;
-        AudioEngine.syncMusic();
-        saveState();
-        renderHUD();
-      });
-
-      document.getElementById("themeCycleBtn").addEventListener("click", () => {
-        const order = ["auto", "spring", "summer", "fall", "winter"];
-        const idx = order.indexOf(state.prefs.themeOverride);
-        state.prefs.themeOverride = order[(idx + 1) % order.length];
-        AudioEngine.tap();
-        saveState();
-        renderTheme();
       });
 
       // Farmer & Pet interactions on mini-farm
@@ -4258,6 +5472,19 @@
       });
       document.getElementById("closeShopBtn").addEventListener("click", () => {
         document.getElementById("shopModal").classList.add("hidden");
+      });
+
+      // Town Square (Village Orders & Townsfolk Relationships)
+      function openTownModal() {
+        AudioEngine.tap();
+        renderTownModal();
+        document.getElementById("townModal").classList.remove("hidden");
+      }
+      document.getElementById("townBtn").addEventListener("click", openTownModal);
+      document.getElementById("farmNoticeStrip").addEventListener("click", openTownModal);
+      document.getElementById("tabTownBtn").addEventListener("click", openTownModal);
+      document.getElementById("closeTownBtn").addEventListener("click", () => {
+        document.getElementById("townModal").classList.add("hidden");
       });
 
       // Character Designer
@@ -4323,7 +5550,7 @@
         if (isPhoneLayout()) setPhoneTab("puzzle");
       });
 
-      // Farmer's Handbook modal (linked from top bar)
+      // Farmer's Handbook modal (linked from top bar & Settings)
       document.getElementById("handbookBtn").addEventListener("click", () => {
         AudioEngine.tap();
         document.getElementById("handbookModal").classList.remove("hidden");
@@ -4345,41 +5572,49 @@
         }
         document.getElementById("helpModal").classList.remove("hidden");
       }
-      document.getElementById("helpBtn").addEventListener("click", openHelpModal);
       document.getElementById("closeHelpBtn").addEventListener("click", () => {
         document.getElementById("helpModal").classList.add("hidden");
       });
 
-      // iPhone Mode preview toggle, bottom tabs & mobile Menu sheet
-      document.getElementById("phoneModeBtn").addEventListener("click", () => {
-        state.prefs.phonePreview = true;
+      // Unified Settings & Menu sheet (desktop + iPhone) & mobile bottom tabs
+      function openSettingsModal() {
         AudioEngine.tap();
-        saveState();
+        renderTheme();
         syncPhoneMode();
+        document.getElementById("phoneMenuModal").classList.remove("hidden");
+      }
+      document.getElementById("settingsBtn").addEventListener("click", openSettingsModal);
+      document.getElementById("phoneMenuBtn").addEventListener("click", openSettingsModal);
+      document.getElementById("closePhoneMenuBtn").addEventListener("click", () => {
+        document.getElementById("phoneMenuModal").classList.add("hidden");
       });
+
       document.querySelectorAll("[data-phone-tab]").forEach(btn => {
         btn.addEventListener("click", () => {
           AudioEngine.tap();
           setPhoneTab(btn.dataset.phoneTab);
         });
       });
-      document.getElementById("phoneMenuBtn").addEventListener("click", () => {
-        AudioEngine.tap();
-        renderTheme();
-        renderHUD();
-        document.getElementById("phoneMenuModal").classList.remove("hidden");
-      });
-      document.getElementById("closePhoneMenuBtn").addEventListener("click", () => {
-        document.getElementById("phoneMenuModal").classList.add("hidden");
-      });
+
       document.getElementById("mSfxToggleBtn").addEventListener("click", () => {
-        document.getElementById("sfxToggleBtn").click();
+        state.prefs.sfx = !state.prefs.sfx;
+        if (state.prefs.sfx) AudioEngine.tap();
+        saveState();
+        renderHUD();
       });
       document.getElementById("mMusicToggleBtn").addEventListener("click", () => {
-        document.getElementById("musicToggleBtn").click();
+        state.prefs.music = !state.prefs.music;
+        AudioEngine.syncMusic();
+        saveState();
+        renderHUD();
       });
       document.getElementById("mThemeCycleBtn").addEventListener("click", () => {
-        document.getElementById("themeCycleBtn").click();
+        const order = ["auto", "spring", "summer", "fall", "winter"];
+        const idx = order.indexOf(state.prefs.themeOverride);
+        state.prefs.themeOverride = order[(idx + 1) % order.length];
+        AudioEngine.tap();
+        saveState();
+        renderTheme();
       });
       document.getElementById("mHandbookBtn").addEventListener("click", () => {
         document.getElementById("phoneMenuModal").classList.add("hidden");
@@ -4390,8 +5625,8 @@
         document.getElementById("phoneMenuModal").classList.add("hidden");
         openHelpModal();
       });
-      document.getElementById("mExitPhoneBtn").addEventListener("click", () => {
-        state.prefs.phonePreview = false;
+      document.getElementById("mLayoutToggleBtn").addEventListener("click", () => {
+        state.prefs.phonePreview = !state.prefs.phonePreview;
         document.getElementById("phoneMenuModal").classList.add("hidden");
         AudioEngine.tap();
         saveState();
@@ -4400,7 +5635,7 @@
       window.addEventListener("resize", syncPhoneMode);
 
       // Close non-blocking modals on backdrop click
-      ["shopModal", "victoryModal", "helpModal", "handbookModal", "phoneMenuModal"].forEach(id => {
+      ["shopModal", "townModal", "victoryModal", "helpModal", "handbookModal", "phoneMenuModal"].forEach(id => {
         document.getElementById(id).addEventListener("click", (e) => {
           if (e.target.id === id) e.target.classList.add("hidden");
         });
@@ -4409,12 +5644,12 @@
       // Keyboard controls
       document.addEventListener("keydown", (e) => {
         // Ignore shortcuts while typing in creator inputs or when any modal is open
-        const anyModalOpen = ["creatorModal", "shopModal", "victoryModal", "helpModal", "handbookModal", "phoneMenuModal"]
+        const anyModalOpen = ["creatorModal", "shopModal", "townModal", "victoryModal", "helpModal", "handbookModal", "phoneMenuModal"]
           .some(id => !document.getElementById(id).classList.contains("hidden"));
         if (anyModalOpen) {
           if (e.key === "Escape" && state.created) {
             closeCreatorModal();
-            ["shopModal", "victoryModal", "helpModal", "handbookModal", "phoneMenuModal"].forEach(id =>
+            ["shopModal", "townModal", "victoryModal", "helpModal", "handbookModal", "phoneMenuModal"].forEach(id =>
               document.getElementById(id).classList.add("hidden")
             );
           }
