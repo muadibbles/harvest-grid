@@ -144,47 +144,45 @@
        ========================================================================= */
     .wood-panel {
       background: var(--parchment);
-      border: 3px solid var(--wood-dark);
-      border-radius: 6px;
+      border: 2.5px solid var(--wood-dark);
+      border-radius: 8px;
       box-shadow:
-        inset 0 0 0 3px var(--wood-light),
-        inset 0 0 0 6px var(--wood-mid),
-        inset 0 0 0 8px var(--wood-dark),
-        0 5px 0 rgba(36, 17, 6, 0.35);
-      padding: 13px 14px;
+        inset 0 0 0 2px var(--wood-light),
+        0 4px 0 rgba(36, 17, 6, 0.24);
+      padding: 14px 16px;
       position: relative;
     }
 
     .wood-strip {
       background: linear-gradient(180deg, #b86c32 0%, #8e4e22 100%);
-      border: 3px solid var(--wood-dark);
-      border-radius: 6px;
+      border: 2.5px solid var(--wood-dark);
+      border-radius: 8px;
       box-shadow:
         inset 0 2px 0 #e6a35c,
-        inset 0 -3px 0 #633214,
-        0 5px 0 rgba(36, 17, 6, 0.35);
+        inset 0 -2px 0 #633214,
+        0 4px 0 rgba(36, 17, 6, 0.26);
       color: #fff6e0;
     }
 
     .parchment-box {
       background: var(--parchment-light);
       color: var(--ink);
-      border: 2px solid var(--parchment-line);
-      border-radius: 4px;
-      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.65);
+      border: 1.5px solid var(--parchment-line);
+      border-radius: 6px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
     }
 
     .pixel-btn {
       font-family: inherit;
       font-weight: 800;
-      font-size: 12px;
-      letter-spacing: 0.02em;
+      font-size: 13px;
+      letter-spacing: 0.01em;
       cursor: pointer;
       border: 2px solid var(--wood-dark);
-      border-radius: 4px;
+      border-radius: 5px;
       background: linear-gradient(180deg, #fae8be 0%, #e4c187 100%);
       color: var(--ink);
-      padding: 7px 11px;
+      padding: 7px 12px;
       box-shadow: inset 0 2px 0 #fff7e2, inset 0 -2px 0 #ba8c4f, 0 2px 0 var(--wood-dark);
       transition: transform 0.07s ease, filter 0.12s ease, background 0.15s ease;
       display: inline-flex;
@@ -228,8 +226,8 @@
       box-shadow: inset 0 2px 0 #d68b4d, inset 0 -2px 0 #53280d, 0 2px 0 var(--wood-dark);
     }
     .pixel-btn.sm {
-      padding: 5px 8px;
-      font-size: 11.5px;
+      padding: 6px 9px;
+      font-size: 12.5px;
     }
 
     /* =========================================================================
@@ -357,7 +355,7 @@
     .sudoku-panel {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 9px;
       justify-content: space-between;
     }
 
@@ -366,20 +364,34 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       max-width: 472px;
       width: 100%;
       margin: 0 auto;
     }
-    .diff-group {
+    .diff-status-pill {
       display: inline-flex;
-      flex-wrap: wrap;
-      gap: 4px;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--parchment-light);
+      border: 1.5px solid var(--parchment-line);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+      user-select: none;
+    }
+    .diff-status-pill .diff-clues {
+      color: var(--ink-muted);
+      font-weight: 700;
+      font-size: 12px;
     }
     .puzzle-util-group {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
     .puzzle-subbar {
       display: flex;
@@ -389,13 +401,13 @@
       max-width: 472px;
       width: 100%;
       margin: 0 auto;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--ink-muted);
       background: var(--parchment-light);
-      border: 2px solid var(--parchment-line);
-      border-radius: 4px;
-      padding: 4px 10px;
+      border: 1.5px solid var(--parchment-line);
+      border-radius: 6px;
+      padding: 5px 10px;
     }
     .puzzle-subbar strong {
       color: var(--ink);
@@ -405,13 +417,36 @@
       align-items: center;
       gap: 10px;
     }
+    .timer-toggle-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 1px 4px;
+      margin: -1px -4px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 800;
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .timer-toggle-btn:hover {
+      background: rgba(91, 50, 24, 0.08);
+    }
+    .timer-pause-glyph {
+      font-size: 11px;
+      opacity: 0.78;
+    }
     .shield-pill {
       background: #77cc5a;
       color: #15360f;
       border: 1.5px solid #2d6622;
-      border-radius: 3px;
-      padding: 0 5px;
-      font-size: 10px;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 11px;
       font-weight: 900;
     }
     .shield-pill.hidden {
@@ -420,13 +455,42 @@
 
     /* Sudoku 9x9 Grid */
     .board-wrap {
+      position: relative;
       width: 100%;
       max-width: 472px;
       margin: 0 auto;
       background: var(--wood-dark);
       padding: 5px;
-      border-radius: 6px;
-      box-shadow: 0 4px 0 rgba(59, 35, 20, 0.25), inset 0 0 0 2px var(--wood-mid);
+      border-radius: 7px;
+      box-shadow: 0 3px 0 rgba(59, 35, 20, 0.22), inset 0 0 0 2px var(--wood-mid);
+    }
+    .board-pause-overlay {
+      position: absolute;
+      inset: 5px;
+      z-index: 12;
+      background: rgba(250, 238, 211, 0.96);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--ink);
+      border-radius: 3px;
+    }
+    .board-pause-overlay.hidden {
+      display: none;
+    }
+    .board-pause-title {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+    .board-pause-sub {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
     }
 
     .sudoku-grid {
@@ -445,7 +509,7 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       grid-template-rows: repeat(3, minmax(0, 1fr));
       gap: 1px;
-      background: var(--wood-dark);
+      background: #c9ae82;
       min-width: 0;
       min-height: 0;
     }
@@ -462,20 +526,22 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-weight: 900;
-      font-size: clamp(16px, 2.6vw, 24px);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      font-size: clamp(18px, 2.8vw, 26px);
       line-height: 1;
       color: #1f5c8a;
       transition: background 0.08s ease;
       padding: 0;
       border: none;
       outline: none;
-      font-family: inherit;
     }
 
     .cell.given {
       background: var(--given-bg);
       color: var(--ink);
+      font-weight: 700;
     }
     .cell.peer {
       background: var(--peer-bg);
@@ -530,9 +596,9 @@
       position: absolute;
       bottom: -2px;
       right: -2px;
-      font-size: 9.5px;
+      font-size: 10.5px;
       line-height: 1;
-      font-weight: 900;
+      font-weight: 700;
       background: rgba(253, 244, 220, 0.92);
       color: var(--ink);
       padding: 1px 2px;
@@ -545,16 +611,18 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
-      width: 92%;
-      height: 92%;
+      width: 94%;
+      height: 94%;
       pointer-events: none;
     }
     .note-slot {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: clamp(8px, 1.2vw, 10.5px);
-      font-weight: 800;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(10px, 1.45vw, 12.5px);
+      font-weight: 500;
       color: var(--ink-muted);
       line-height: 1;
       border-radius: 2px;
@@ -563,12 +631,12 @@
     .note-slot.note-match-num {
       background: #f5b638;
       color: #2c1404;
-      font-weight: 900;
+      font-weight: 700;
       box-shadow: inset 0 0 0 1px #8c4b0e;
     }
     .note-dot {
-      width: 8.5px;
-      height: 8.5px;
+      width: 9px;
+      height: 9px;
       border-radius: 2px;
       border: 1.5px solid #3b2314;
       box-shadow: 0 1px 0 rgba(59, 35, 20, 0.28);
@@ -590,7 +658,7 @@
     }
     .controls-row .pixel-btn {
       width: 100%;
-      padding: 6px 6px;
+      padding: 7px 6px;
     }
 
     .keypad {
@@ -608,14 +676,35 @@
     }
     .key-btn {
       position: relative;
-      height: 44px;
+      height: 46px;
       padding: 3px 2px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 1px;
-      font-size: 17px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .key-btn.active-digit {
+      box-shadow: inset 0 0 0 2px #c26a19, 0 2px 0 var(--wood-dark);
+    }
+    .key-btn.locked {
+      background: linear-gradient(180deg, #ffe27a 0%, #e5a324 100%) !important;
+      color: #361904 !important;
+      border-color: #8c4b0e !important;
+      box-shadow: inset 0 0 0 2px #fff5c4, 0 2px 0 var(--wood-dark) !important;
+    }
+    .key-btn.locked::after {
+      content: "";
+      position: absolute;
+      bottom: 3px;
+      width: 14px;
+      height: 3px;
+      border-radius: 99px;
+      background: #5b2e07;
     }
     .key-btn .key-icon {
       width: 26px;
@@ -632,21 +721,23 @@
       position: absolute;
       top: 2px;
       right: 4px;
-      font-size: 9px;
-      font-weight: 800;
+      font-size: 10.5px;
+      font-weight: 700;
       color: var(--ink-muted);
+      line-height: 1;
     }
     .key-btn.completed {
-      opacity: 0.45;
+      opacity: 0.42;
       filter: grayscale(0.3);
     }
     .key-hint-num {
       position: absolute;
       bottom: 2px;
       left: 4px;
-      font-size: 9px;
-      font-weight: 900;
+      font-size: 10.5px;
+      font-weight: 800;
       color: var(--ink-muted);
+      line-height: 1;
     }
 
     /* =========================================================================
@@ -655,8 +746,72 @@
     .farm-panel {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 9px;
+      justify-content: flex-start;
+    }
+
+    .panel-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .panel-tab-btn {
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 12.5px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      padding: 7px 10px;
+      border: 2px solid var(--wood-dark);
+      border-radius: 6px;
+      background: var(--parchment-deep);
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.1s ease, color 0.1s ease, transform 0.06s ease;
+    }
+    .panel-tab-btn:hover {
+      filter: brightness(1.03);
+    }
+    .panel-tab-btn.active {
+      background: linear-gradient(180deg, #ffe27a 0%, #e5a324 100%);
+      color: #361904;
+      box-shadow: inset 0 2px 0 #fff5c4, inset 0 -2px 0 #a86b0d, 0 2px 0 var(--wood-dark);
+    }
+    .panel-view-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      min-height: 0;
+    }
+    .farm-panel[data-view="garden"] #townViewPane {
+      display: none;
+    }
+    .farm-panel[data-view="town"] #gardenViewPane {
+      display: none;
+    }
+    #townViewPane {
+      overflow-y: auto;
+      max-height: 622px;
+      padding-right: 2px;
+    }
+    #townViewPane .orders-grid,
+    #townViewPane .villager-grid {
+      grid-template-columns: 1fr;
+    }
+    .town-tab-header {
+      display: flex;
+      align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 4px;
+      border-bottom: 2px solid var(--parchment-line);
+      margin-bottom: 4px;
     }
 
     .farm-header {
@@ -668,9 +823,9 @@
     }
     .section-title {
       margin: 0;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 900;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       color: var(--ink);
       display: flex;
@@ -681,13 +836,14 @@
     /* Interactive Mini-Farm Scene */
     .farm-stage {
       position: relative;
-      border: 3px solid var(--wood-dark);
-      border-radius: 6px;
+      border: 2.5px solid var(--wood-dark);
+      border-radius: 8px;
       overflow: hidden;
       background:
-        repeating-conic-gradient(var(--grass-tile) 0% 25%, var(--grass-alt) 0% 50%) 50% / 24px 24px;
+        radial-gradient(circle at 22% 18%, rgba(255, 255, 224, 0.28), transparent 55%),
+        linear-gradient(180deg, var(--grass-tile) 0%, var(--grass-alt) 100%);
       padding: 6px 10px 30px;
-      box-shadow: inset 0 4px 0 rgba(255,255,255,0.18), inset 0 -4px 0 rgba(0,0,0,0.16);
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.22), inset 0 -3px 0 rgba(0,0,0,0.12);
       display: flex;
       flex-direction: column;
       gap: 5px;
@@ -766,27 +922,49 @@
       50% { transform: translateY(-4px); }
     }
 
-    .decor-shelf {
-      display: flex;
-      align-items: flex-end;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
+    .decor-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 7;
     }
     .decor-item {
-      width: 28px;
-      height: 32px;
+      position: absolute;
+      width: 36px;
+      height: 36px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
       filter: drop-shadow(0 2px 0 rgba(0,0,0,0.28));
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      pointer-events: auto;
+      transition: transform 0.12s ease;
+    }
+    .decor-item:hover {
+      transform: scale(1.08);
+    }
+    .decor-item.dragging {
+      cursor: grabbing;
+      transform: scale(1.16);
+      z-index: 15;
+      filter: drop-shadow(0 5px 4px rgba(0,0,0,0.38));
+    }
+    .decor-item svg {
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
       position: relative;
+      z-index: 1;
+      pointer-events: none;
     }
     .decor-item.glow::after {
       content: "";
       position: absolute;
-      inset: -6px;
-      background: radial-gradient(circle, rgba(255, 224, 117, 0.55) 0%, rgba(255, 224, 117, 0) 70%);
+      inset: -4px;
+      z-index: 0;
+      background: radial-gradient(circle, rgba(255, 224, 117, 0.44) 0%, rgba(255, 224, 117, 0) 68%);
       pointer-events: none;
     }
 
@@ -861,38 +1039,38 @@
       left: 3px;
       right: 3px;
       text-align: center;
-      font-size: 9px;
-      font-weight: 900;
+      font-size: 10.5px;
+      font-weight: 800;
       color: #fff6dc;
-      background: rgba(54, 27, 11, 0.78);
+      background: rgba(54, 27, 11, 0.82);
       border-radius: 3px;
       padding: 1px 2px;
-      line-height: 1.15;
+      line-height: 1.2;
     }
     .plot-tile.mature .plot-badge {
       background: #e5a317;
       color: #2f1703;
     }
     .plot-empty-hint {
-      font-size: 10px;
+      font-size: 11.5px;
       font-weight: 800;
-      color: rgba(255, 240, 212, 0.55);
+      color: rgba(255, 240, 212, 0.72);
       text-align: center;
     }
 
     /* Seed Pouch Bar */
     .seed-pouch {
-      padding: 8px 9px;
+      padding: 9px 10px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
     .seed-pouch-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--ink-muted);
       white-space: nowrap;
@@ -903,20 +1081,20 @@
     .seed-cards {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      gap: 7px;
     }
     .seed-card {
       position: relative;
       font-family: inherit;
       cursor: pointer;
       background: var(--parchment);
-      border: 2px solid var(--parchment-line);
-      border-radius: 4px;
-      padding: 6px 4px 5px;
+      border: 1.5px solid var(--parchment-line);
+      border-radius: 6px;
+      padding: 7px 4px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       color: var(--ink);
       transition: transform 0.1s ease, border-color 0.12s ease;
     }
@@ -927,35 +1105,34 @@
     .seed-card.selected {
       background: #fff3c7;
       border-color: var(--wood-dark);
-      box-shadow: inset 0 0 0 2px #e8a431;
+      box-shadow: inset 0 0 0 1.5px #e8a431;
     }
     .seed-order-tag {
       position: absolute;
-      top: -6px;
+      top: -7px;
       right: 3px;
       background: #f5b935;
       color: #3a1c03;
       border: 1.5px solid var(--wood-dark);
-      border-radius: 3px;
-      padding: 0 4px;
-      font-size: 8.5px;
+      border-radius: 4px;
+      padding: 0 5px;
+      font-size: 10px;
       font-weight: 900;
       line-height: 1.35;
-      letter-spacing: 0.01em;
     }
     .seed-card > svg {
       width: 24px;
       height: 24px;
     }
     .seed-name {
-      font-size: 11px;
-      font-weight: 900;
+      font-size: 12px;
+      font-weight: 800;
       text-align: center;
-      line-height: 1.1;
+      line-height: 1.15;
     }
     .seed-meta {
-      font-size: 9.5px;
-      font-weight: 800;
+      font-size: 11px;
+      font-weight: 700;
       color: var(--ink-muted);
       text-align: center;
     }
@@ -964,17 +1141,17 @@
       align-items: center;
       gap: 3px;
       margin-top: 1px;
-      padding: 1px 5px;
-      border-radius: 3px;
+      padding: 1px 6px;
+      border-radius: 4px;
       background: rgba(91, 50, 24, 0.08);
       border: 1px solid rgba(91, 50, 24, 0.2);
-      font-size: 9px;
+      font-size: 10.5px;
       font-weight: 800;
       color: var(--ink);
     }
     .seed-brew-chip svg {
-      width: 11px;
-      height: 11px;
+      width: 12px;
+      height: 12px;
     }
 
     /* Compact Farm Stats Footer */
@@ -983,8 +1160,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 6px 10px;
-      font-size: 11px;
+      padding: 7px 10px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--ink-muted);
     }
@@ -1458,9 +1635,15 @@
     .game-root.phone-mode .portrait-frame {
       width: 34px;
       height: 34px;
+      flex-shrink: 0;
+    }
+    .game-root.phone-mode .farmer-meta {
+      min-width: 0;
+      overflow: hidden;
+      flex: 1;
     }
     .game-root.phone-mode .farm-title {
-      font-size: 13px;
+      font-size: 12.5px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1507,8 +1690,17 @@
     .game-root.phone-mode[data-tab="puzzle"] .farm-panel {
       display: none;
     }
-    .game-root.phone-mode[data-tab="garden"] .sudoku-panel {
+    .game-root.phone-mode[data-tab="garden"] .sudoku-panel,
+    .game-root.phone-mode[data-tab="town"] .sudoku-panel {
       display: none;
+    }
+    .game-root.phone-mode .panel-tabs {
+      display: none;
+    }
+    .game-root.phone-mode #townViewPane {
+      max-height: none;
+      overflow-y: visible;
+      padding-right: 0;
     }
     .game-root.phone-mode .farm-panel {
       padding-bottom: 16px;
@@ -1517,26 +1709,18 @@
     /* Mobile Sudoku Ergonomics */
     .game-root.phone-mode .puzzle-topbar {
       max-width: 100%;
-      gap: 5px;
+      gap: 6px;
+      flex-wrap: nowrap;
     }
-    .game-root.phone-mode .diff-group {
-      flex: 1 1 100%;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+    .game-root.phone-mode .diff-status-pill {
+      padding: 4px 8px;
+      font-size: 11px;
+      white-space: nowrap;
     }
     .game-root.phone-mode .puzzle-util-group {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      display: inline-flex;
       gap: 5px;
-    }
-    .game-root.phone-mode .puzzle-util-group .pixel-btn {
-      width: 100%;
-    }
-    .game-root.phone-mode .diff-btn {
-      padding: 6px 4px;
-      font-size: 11px;
+      flex-shrink: 0;
     }
     .game-root.phone-mode .puzzle-subbar {
       max-width: 100%;
@@ -1548,10 +1732,10 @@
       padding: 4px;
     }
     .game-root.phone-mode .cell {
-      font-size: 19px;
+      font-size: 20px;
     }
     .game-root.phone-mode .cell-corner-num {
-      font-size: 8.5px;
+      font-size: 10px;
     }
     .game-root.phone-mode .controls-row {
       max-width: 100%;
@@ -1559,8 +1743,8 @@
     }
     .game-root.phone-mode .controls-row .pixel-btn {
       padding: 8px 3px;
-      font-size: 10.5px;
-      min-height: 36px;
+      font-size: 11.5px;
+      min-height: 38px;
     }
     .game-root.phone-mode .keypad {
       max-width: 100%;
@@ -1636,8 +1820,8 @@
       color: #fffef5;
       border: 1.5px solid var(--wood-dark);
       border-radius: 999px;
-      padding: 1px 5px;
-      font-size: 9.5px;
+      padding: 1px 6px;
+      font-size: 10.5px;
       font-weight: 900;
       line-height: 1.25;
     }
@@ -1657,33 +1841,30 @@
       margin: 0 auto;
     }
     .brew-btn {
-      padding: 5px 7px;
-      font-size: 11px;
+      padding: 6px 8px;
+      font-size: 12px;
       justify-content: space-between;
-      gap: 4px;
+      gap: 5px;
       text-align: left;
     }
     .brew-btn .brew-left {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       min-width: 0;
     }
     .brew-btn .brew-copy {
       display: flex;
       flex-direction: column;
-      line-height: 1.1;
+      line-height: 1.15;
       min-width: 0;
     }
     .brew-btn .brew-name {
-      font-size: 11px;
-      font-weight: 900;
+      font-size: 12.5px;
+      font-weight: 800;
     }
     .brew-btn .brew-sub {
-      font-size: 9px;
-      font-weight: 800;
-      color: var(--ink-muted);
-      letter-spacing: 0.01em;
+      display: none;
     }
     .brew-btn.shield-on .brew-sub {
       color: #15360f;
@@ -1699,11 +1880,11 @@
       height: 100%;
     }
     .brew-count {
-      background: rgba(59, 35, 20, 0.14);
-      border: 1px solid rgba(59, 35, 20, 0.35);
-      border-radius: 3px;
-      padding: 1px 5px;
-      font-size: 10.5px;
+      background: rgba(59, 35, 20, 0.12);
+      border: 1px solid rgba(59, 35, 20, 0.28);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 11.5px;
       font-weight: 900;
       flex-shrink: 0;
     }
@@ -1714,16 +1895,13 @@
     }
     .game-root.phone-mode .brew-bar {
       max-width: 100%;
-      gap: 4px;
+      gap: 5px;
     }
     .game-root.phone-mode .brew-btn {
-      padding: 5px 5px;
+      padding: 6px 6px;
     }
     .game-root.phone-mode .brew-btn .brew-name {
-      font-size: 10.5px;
-    }
-    .game-root.phone-mode .brew-btn .brew-sub {
-      font-size: 8.5px;
+      font-size: 11.5px;
     }
 
     .weather-banner {
@@ -1731,8 +1909,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 5px 9px;
-      font-size: 11.5px;
+      padding: 6px 10px;
+      font-size: 12.5px;
       font-weight: 800;
     }
     .weather-left {
@@ -1742,14 +1920,14 @@
       color: var(--ink);
     }
     .weather-icon {
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       display: inline-flex;
       flex-shrink: 0;
     }
     .weather-bonus {
       color: var(--ink-muted);
-      font-size: 11px;
+      font-size: 12px;
       text-align: right;
     }
 
@@ -1759,9 +1937,9 @@
       align-items: stretch;
       gap: 3px;
       width: 100%;
-      padding: 7px 10px;
+      padding: 8px 10px;
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--ink);
       text-align: left;
@@ -1775,7 +1953,7 @@
       gap: 8px;
     }
     .notice-strip-orders {
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--ink-muted);
       white-space: nowrap;
@@ -1867,17 +2045,17 @@
       height: 100%;
     }
     .order-quote {
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--ink-muted);
-      line-height: 1.35;
+      line-height: 1.4;
       font-style: italic;
     }
     .order-req-list {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      font-size: 11.5px;
+      gap: 5px;
+      font-size: 12.5px;
       font-weight: 800;
     }
     .order-req {
@@ -1886,8 +2064,8 @@
       justify-content: space-between;
       background: var(--parchment);
       border: 1.5px solid var(--parchment-line);
-      border-radius: 4px;
-      padding: 4px 7px;
+      border-radius: 5px;
+      padding: 5px 8px;
     }
     .order-req.done {
       background: #e1f5d6;
@@ -1901,7 +2079,7 @@
       gap: 6px;
       margin-top: auto;
       padding-top: 4px;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 900;
       color: #7d4806;
     }
@@ -1918,7 +2096,7 @@
       grid-template-columns: 1fr;
     }
     .villager-card {
-      padding: 10px;
+      padding: 11px;
       display: flex;
       flex-direction: column;
       gap: 7px;
@@ -1929,12 +2107,12 @@
       gap: 9px;
     }
     .villager-title {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 900;
       color: var(--ink);
     }
     .villager-role {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--ink-muted);
     }
@@ -2180,9 +2358,11 @@
       background: #6b562e;
       box-shadow: 0 4px 0 rgba(5,8,20,0.5), inset 0 0 0 2px #cfa559;
     }
-    .game-root[data-world="wizard"] .sudoku-grid,
+    .game-root[data-world="wizard"] .sudoku-grid {
+      background: #9c7e44;
+    }
     .game-root[data-world="wizard"] .box-3x3 {
-      background: #5c4c30;
+      background: #314270;
     }
     .game-root[data-world="wizard"] .cell {
       background: #151e3a;
@@ -2240,9 +2420,16 @@
     .game-root[data-world="wizard"] .farm-stage {
       border-color: #68b8b0;
       background:
-        radial-gradient(circle at 80% 16%, rgba(116, 240, 220, 0.2), transparent 52%),
+        radial-gradient(circle at 80% 16%, rgba(116, 240, 220, 0.22), transparent 52%),
         radial-gradient(circle at 18% 22%, rgba(242, 201, 107, 0.16), transparent 45%),
-        repeating-conic-gradient(var(--grass-tile) 0% 25%, var(--grass-alt) 0% 50%) 50% / 24px 24px;
+        linear-gradient(180deg, var(--grass-tile) 0%, var(--grass-alt) 100%);
+    }
+    .game-root[data-world="wizard"] .board-pause-overlay {
+      background: rgba(18, 25, 51, 0.96);
+      color: #f8eed6;
+    }
+    .game-root[data-world="wizard"] .key-btn.active-digit {
+      box-shadow: inset 0 0 0 2px #74f0dc, 0 2px 0 #090d1c;
     }
     .game-root[data-world="wizard"] .garden-fence {
       background: #4f3d24;
@@ -2287,7 +2474,28 @@
       border-color: #f0c259;
     }
     .game-root[data-world="wizard"] .order-req.done {
-      color: #74f0dc;
+      background: #143a3d;
+      border-color: #4ec4b5;
+      color: #c7fff7;
+    }
+    .game-root[data-world="wizard"] .order-footer {
+      color: #ffe599;
+    }
+    .game-root[data-world="wizard"] .panel-tab-btn {
+      background: #1b2447;
+      color: #b7c6eb;
+      border-color: #5b70a8;
+    }
+    .game-root[data-world="wizard"] .panel-tab-btn.active {
+      background: linear-gradient(180deg, #f0c45c 0%, #c48e29 100%);
+      color: #1f1404;
+      border-color: #ffe8a3;
+      box-shadow: inset 0 2px 0 #fff1bf, inset 0 -2px 0 #8a5e14, 0 2px 0 #090d1c;
+    }
+    .game-root[data-world="wizard"] .diff-status-pill {
+      background: #1b2447;
+      border-color: #5b70a8;
+      color: #f6eed9;
     }
     .game-root[data-world="wizard"] .villager-chat-box {
       background: #10172e;
@@ -2499,17 +2707,33 @@
       text-shadow: 0 1px 0 #345e25;
       box-shadow: inset 0 2px 0 #c5f0b1, inset 0 -2px 0 #468032, 0 2px 0 rgba(63, 112, 45, 0.4);
     }
-    .game-root[data-world="mochi"] .diff-btn {
-      border-radius: 999px;
+    .game-root[data-world="mochi"] .diff-status-pill {
+      background: #fff5fa;
+      border-color: #d9a3b6;
+      color: #4a2635;
+    }
+    .game-root[data-world="mochi"] .panel-tab-btn {
+      background: #fff3f8;
+      border-color: #c46888;
+      color: #7a4b5d;
+      border-radius: 9px;
+    }
+    .game-root[data-world="mochi"] .panel-tab-btn.active {
+      background: linear-gradient(180deg, #ffe787 0%, #f5be41 100%);
+      color: #4a2a06;
+      border-color: #8a5614;
+      box-shadow: inset 0 2px 0 #fff8cc, inset 0 -2px 0 #cc8e1d, 0 2px 0 rgba(122, 59, 82, 0.3);
     }
     .game-root[data-world="mochi"] .board-wrap {
       background: #b8738b;
       border-radius: 11px;
       box-shadow: 0 4px 0 rgba(122, 59, 82, 0.26), inset 0 0 0 2px #8a4d62;
     }
-    .game-root[data-world="mochi"] .sudoku-grid,
+    .game-root[data-world="mochi"] .sudoku-grid {
+      background: #a85e78;
+    }
     .game-root[data-world="mochi"] .box-3x3 {
-      background: #c78ba0;
+      background: #e8bfd0;
     }
     .game-root[data-world="mochi"] .cell {
       background: #ffffff;
@@ -2575,7 +2799,14 @@
       border-radius: 12px;
       background:
         radial-gradient(circle at 20% 20%, rgba(255, 255, 230, 0.55), transparent 52%),
-        repeating-conic-gradient(var(--grass-tile) 0% 25%, var(--grass-alt) 0% 50%) 50% / 24px 24px;
+        linear-gradient(180deg, var(--grass-tile) 0%, var(--grass-alt) 100%);
+    }
+    .game-root[data-world="mochi"] .board-pause-overlay {
+      background: rgba(255, 249, 242, 0.96);
+      color: #4a2635;
+    }
+    .game-root[data-world="mochi"] .key-btn.active-digit {
+      box-shadow: inset 0 0 0 2px #e85a8a, 0 2px 0 rgba(122, 59, 82, 0.3);
     }
     .game-root[data-world="mochi"] .garden-fence {
       background: #e8c7a3;
@@ -2707,6 +2938,886 @@
     .game-root[data-world="mochi"] .handbook-table th {
       border-color: #e0b0c2;
     }
+
+    /* =========================================================================
+       DAILY BOARD, SHARE CARD & COLLECTION / STICKER BOOK
+       ========================================================================= */
+    .daily-pill-btn {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 2px solid var(--wood-dark);
+      background: linear-gradient(180deg, #ffe27a 0%, #e5a317 100%);
+      color: #3b2005;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      line-height: 1.25;
+      box-shadow: inset 0 1px 0 #fff5c2, 0 1px 0 rgba(59, 35, 20, 0.25);
+      transition: transform 0.08s ease;
+    }
+    .daily-pill-btn:hover { transform: translateY(-1px); }
+    .daily-pill-btn:active { transform: translateY(1px); }
+    .daily-pill-btn.playing {
+      background: linear-gradient(180deg, #6dc45a 0%, #448f36 100%);
+      color: #ffffff;
+      border-color: #25571c;
+      box-shadow: inset 0 1px 0 #b8f2a6, 0 1px 0 rgba(37, 87, 28, 0.35);
+    }
+    .daily-pill-btn.done {
+      background: linear-gradient(180deg, #f3e0b8 0%, #dec28c 100%);
+      color: #3b2314;
+      border-color: #8f6231;
+    }
+
+    .stats-book-btn {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--wood-mid);
+      background: var(--parchment);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.08s ease;
+    }
+    .stats-book-btn:hover { transform: translateY(-1px); }
+
+    .share-card-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .share-card-pre {
+      margin: 6px auto 10px;
+      padding: 9px 12px;
+      border-radius: 7px;
+      background: rgba(59, 35, 20, 0.07);
+      border: 1.5px dashed var(--parchment-line);
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.45;
+      font-weight: 700;
+      white-space: pre-wrap;
+      text-align: center;
+      user-select: all;
+      color: var(--ink);
+    }
+    .daily-streak-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .daily-streak-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1.5px solid var(--parchment-line);
+      background: var(--parchment-deep);
+      color: var(--ink);
+    }
+
+    .collection-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .collection-season-head {
+      margin: 10px 0 6px;
+      font-size: 11.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .collection-season-head:first-of-type { margin-top: 2px; }
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .sticker-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    }
+    .sticker-card {
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      position: relative;
+      transition: transform 0.1s ease;
+    }
+    .sticker-card.unlocked {
+      border-color: var(--gold-dark);
+      box-shadow: inset 0 0 0 1px rgba(240, 194, 89, 0.4);
+    }
+    .sticker-card.locked {
+      opacity: 0.68;
+      background: var(--parchment-deep);
+    }
+    .sticker-sprite {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sticker-sprite svg {
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+    }
+    .sticker-card.locked .sticker-sprite {
+      filter: brightness(0) opacity(0.28);
+    }
+    .sticker-name {
+      font-size: 11.5px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+    .sticker-meta {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--ink-muted);
+    }
+    .sticker-count {
+      position: absolute;
+      top: 4px;
+      right: 5px;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #3b2005;
+    }
+
+    .trophy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+    @media (max-width: 560px) {
+      .trophy-grid { grid-template-columns: 1fr; }
+    }
+    .trophy-card {
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .trophy-card.unlocked {
+      border-color: var(--gold-dark);
+      background: linear-gradient(180deg, rgba(255, 232, 148, 0.28), rgba(255, 224, 120, 0.1));
+    }
+    .trophy-card.locked {
+      opacity: 0.65;
+    }
+    .trophy-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 2px solid var(--parchment-line);
+      background: var(--parchment-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .trophy-card.unlocked .trophy-badge {
+      background: linear-gradient(180deg, #ffe787 0%, #e5a317 100%);
+      border-color: #8c5c10;
+      color: #3b2005;
+    }
+    .trophy-title {
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .trophy-desc {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    /* World overrides for Daily & Collection UI */
+    .game-root[data-world="wizard"] .daily-pill-btn {
+      background: linear-gradient(180deg, #f0c45c 0%, #c48e29 100%);
+      color: #1f1404;
+      border-color: #ffe8a3;
+    }
+    .game-root[data-world="wizard"] .daily-pill-btn.playing {
+      background: linear-gradient(180deg, #43ad82 0%, #277a59 100%);
+      color: #f2fff9;
+      border-color: #8ff5cc;
+    }
+    .game-root[data-world="wizard"] .daily-pill-btn.done {
+      background: linear-gradient(180deg, #273461 0%, #1b2547 100%);
+      color: #74f0dc;
+      border-color: #68b8b0;
+    }
+    .game-root[data-world="wizard"] .stats-book-btn {
+      background: #222e56;
+      border-color: #cfa559;
+      color: #ffe8a3;
+    }
+    .game-root[data-world="wizard"] .share-card-pre {
+      background: #10172e;
+      border-color: #5b70a8;
+      color: #f4edd9;
+    }
+    .game-root[data-world="wizard"] .sticker-card.locked .sticker-sprite {
+      filter: brightness(0) invert(1) opacity(0.2);
+    }
+    .game-root[data-world="wizard"] .sticker-card.unlocked,
+    .game-root[data-world="wizard"] .trophy-card.unlocked {
+      border-color: #cfa559;
+      background: #2a281c;
+    }
+    .game-root[data-world="mochi"] .daily-pill-btn {
+      background: linear-gradient(180deg, #ffe787 0%, #f5be41 100%);
+      color: #4a2a06;
+      border-color: #8a5614;
+    }
+    .game-root[data-world="mochi"] .daily-pill-btn.playing {
+      background: linear-gradient(180deg, #8fd175 0%, #65ab4c 100%);
+      color: #ffffff;
+      border-color: #3f702d;
+    }
+    .game-root[data-world="mochi"] .daily-pill-btn.done {
+      background: linear-gradient(180deg, #fff5fa 0%, #ffe3ee 100%);
+      color: #7a3b52;
+      border-color: #c46888;
+    }
+    .game-root[data-world="mochi"] .stats-book-btn {
+      background: #ffeef4;
+      border-color: #c46888;
+      color: #5c273b;
+      border-radius: 999px;
+    }
+    .game-root[data-world="mochi"] .share-card-pre {
+      background: #fff5fa;
+      border-color: #d9a3b6;
+      color: #4a2635;
+    }
+    .game-root[data-world="mochi"] .sticker-card.unlocked,
+    .game-root[data-world="mochi"] .trophy-card.unlocked {
+      border-color: #e85a8a;
+      background: #fff5fa;
+    }
+
+    /* New Puzzle Difficulty Picker Modal */
+    .new-puzzle-warn {
+      margin: 0 0 10px;
+      padding: 8px 10px;
+      border-radius: 5px;
+      background: #fff2cc;
+      border: 1.5px solid #c9861e;
+      color: #5c3405;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .new-puzzle-warn.hidden {
+      display: none;
+    }
+    .new-diff-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .new-diff-card {
+      padding: 11px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: transform 0.08s ease, border-color 0.1s ease, background 0.1s ease;
+    }
+    .new-diff-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold-dark);
+    }
+    .new-diff-card.current {
+      border-color: #c78118;
+      box-shadow: inset 0 0 0 2px #f5c956;
+    }
+    .new-diff-name {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .new-diff-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .new-diff-tag {
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #3b2005;
+      text-transform: uppercase;
+    }
+    .game-root[data-world="wizard"] .new-puzzle-warn {
+      background: #2f2814;
+      border-color: #d9a745;
+      color: #ffe8a3;
+    }
+    .game-root[data-world="wizard"] .new-diff-card.current {
+      background: #26335e;
+      border-color: #f2c96b;
+      box-shadow: inset 0 0 0 1px #f2c96b;
+    }
+    .game-root[data-world="mochi"] .new-puzzle-warn {
+      background: #fff3d6;
+      border-color: #e09c2b;
+      color: #5c3605;
+    }
+    .game-root[data-world="mochi"] .new-diff-card.current {
+      background: #fff3f8;
+      border-color: #e85a8a;
+      box-shadow: inset 0 0 0 1px #e85a8a;
+    }
+
+    /* =========================================================================
+       DAY 1 INTERACTIVE COACHMARK BANNER & GENTLE PROGRESSIVE REVEAL
+       ========================================================================= */
+    .coach-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--parchment-light);
+      border: 2px solid var(--gold-dark);
+      box-shadow: 0 3px 0 rgba(59, 35, 20, 0.16);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .coach-banner.hidden {
+      display: none;
+    }
+    .coach-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 220px;
+    }
+    .coach-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .coach-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--parchment-line);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .coach-dot.active {
+      background: var(--gold-dark);
+      transform: scale(1.2);
+    }
+    .coach-dot.done {
+      background: #4ca336;
+    }
+    .coach-text strong {
+      font-weight: 900;
+    }
+    .coach-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .game-root[data-world="wizard"] .coach-banner {
+      background: #1a2342;
+      border-color: #cfa559;
+      color: #f4edd9;
+      box-shadow: 0 3px 0 rgba(5, 8, 20, 0.4);
+    }
+    .game-root[data-world="wizard"] .coach-dot.active { background: #f2c96b; }
+    .game-root[data-world="wizard"] .coach-dot.done { background: #74f0dc; }
+    .game-root[data-world="mochi"] .coach-banner {
+      background: #fff5fa;
+      border-color: #e85a8a;
+      color: #4a2635;
+    }
+    .game-root[data-world="mochi"] .coach-dot.active { background: #e85a8a; }
+    .game-root[data-world="mochi"] .coach-dot.done { background: #65ab4c; }
+
+    /* Gentle Day 1 Progressive Disclosure: keep secondary strips quiet until Day 2 or Skip */
+    .game-root.day1-quiet #weatherBanner,
+    .game-root.day1-quiet #farmNoticeStrip {
+      display: none;
+    }
+
+    /* =========================================================================
+       4TH WORLD MODE: MINIMAL WIZARD — "OBSIDIAN & WAX" (GRIMOIRE NOIR)
+       ========================================================================= */
+    .game-root[data-minimal="true"] {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0e0c0a;
+      color: #efe6d5;
+      --ink: #efe6d5;
+      --ink-muted: #a39482;
+      --parchment: #161310;
+      --parchment-light: #1e1915;
+      --parchment-deep: #120f0c;
+      --parchment-line: #302821;
+      --wood-dark: #302821;
+      --wood-mid: #241e18;
+      --wood-light: #3d332a;
+      --gold: #ebb949;
+      --gold-dark: #b8872c;
+      --soil-dark: #342b22;
+      --soil-mid: #171310;
+      --soil-wet: #1f1a15;
+      --error-bg: #3d1818;
+      --error-ink: #ff9c94;
+    }
+    .game-root[data-minimal="true"] #ambientCanvas {
+      opacity: 0.22;
+    }
+    .game-root[data-minimal="true"] .app-shell {
+      gap: 14px;
+    }
+    .game-root[data-minimal="true"] .wood-strip {
+      background: #161310;
+      border: 1px solid #302821;
+      border-radius: 12px;
+      box-shadow: none;
+      color: #efe6d5;
+    }
+    .game-root[data-minimal="true"] .wood-panel {
+      background: #161310;
+      border: 1px solid #302821;
+      border-radius: 12px;
+      box-shadow: none;
+      padding: 16px 18px;
+      color: #efe6d5;
+    }
+    .game-root[data-minimal="true"] .parchment-box {
+      background: #1e1915;
+      border: 1px solid #302821;
+      border-radius: 8px;
+      box-shadow: none;
+      color: #efe6d5;
+    }
+    .game-root[data-minimal="true"] .farmer-badge {
+      background: #1e1915;
+      border: 1px solid #332a22;
+      border-radius: 8px;
+    }
+    .game-root[data-minimal="true"] .farmer-badge:hover {
+      background: #26201a;
+    }
+    .game-root[data-minimal="true"] .farm-title {
+      font-weight: 700;
+      text-shadow: none;
+      letter-spacing: -0.01em;
+      color: #f5ede0;
+    }
+    .game-root[data-minimal="true"] .farmer-subtitle {
+      color: #a39482;
+      font-weight: 500;
+    }
+    .game-root[data-minimal="true"] .portrait-frame {
+      background: #120f0c;
+      border: 1px solid #3d3228;
+      box-shadow: none;
+      border-radius: 7px;
+    }
+    .game-root[data-minimal="true"] .calendar-pill,
+    .game-root[data-minimal="true"] .gold-pill {
+      background: #1e1915;
+      border: 1px solid #332a22;
+      border-radius: 999px;
+      box-shadow: none;
+      color: #efe6d5;
+      font-weight: 600;
+    }
+    .game-root[data-minimal="true"] .gold-pill {
+      color: #f0c769;
+      border-color: #4a3b22;
+      background: #221c12;
+    }
+    .game-root[data-minimal="true"] .season-pip {
+      background: #2e261f;
+      border: none;
+      border-radius: 99px;
+    }
+    .game-root[data-minimal="true"] .season-pip.filled {
+      background: #ebb949;
+    }
+    .game-root[data-minimal="true"] .pixel-btn {
+      background: #1f1a15;
+      color: #efe6d5;
+      border: 1px solid #382e26;
+      border-radius: 7px;
+      box-shadow: none;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-shadow: none;
+    }
+    .game-root[data-minimal="true"] .pixel-btn:hover:not(:disabled) {
+      background: #29221c;
+      border-color: #4f4134;
+      filter: none;
+      transform: none;
+    }
+    .game-root[data-minimal="true"] .pixel-btn:active:not(:disabled) {
+      transform: scale(0.98);
+      box-shadow: none;
+    }
+    .game-root[data-minimal="true"] .pixel-btn.wood-dark-btn {
+      background: #1b1713;
+      color: #d6cab8;
+      border-color: #332a22;
+      box-shadow: none;
+    }
+    .game-root[data-minimal="true"] .pixel-btn.primary,
+    .game-root[data-minimal="true"] .pixel-btn.synced {
+      background: #a83328;
+      color: #fff5f0;
+      border-color: #d45344;
+      box-shadow: none;
+      text-shadow: none;
+    }
+    .game-root[data-minimal="true"] .pixel-btn.primary:hover:not(:disabled) {
+      background: #bd3c30;
+    }
+    .game-root[data-minimal="true"] .pixel-btn.gold,
+    .game-root[data-minimal="true"] .pixel-btn.active {
+      background: #c99738;
+      color: #161006;
+      border-color: #e3b659;
+      box-shadow: none;
+    }
+    .game-root[data-minimal="true"] .pixel-btn.gold:hover:not(:disabled),
+    .game-root[data-minimal="true"] .pixel-btn.active:hover:not(:disabled) {
+      background: #d9a745;
+    }
+    .game-root[data-minimal="true"] .brew-count {
+      background: rgba(235, 185, 73, 0.14);
+      border-color: rgba(235, 185, 73, 0.36);
+      color: #f0c769;
+    }
+    .game-root[data-minimal="true"] .brew-btn.shield-on {
+      background: #3d2c14;
+      color: #ffe299;
+      border-color: #d9a745;
+    }
+    .game-root[data-minimal="true"] .brew-btn.shield-on .brew-count {
+      color: #ffe299;
+      border-color: rgba(255, 226, 153, 0.4);
+    }
+    .game-root[data-minimal="true"] .daily-pill-btn {
+      background: #261e12;
+      color: #f0c769;
+      border: 1px solid #594420;
+      box-shadow: none;
+      font-weight: 600;
+    }
+    .game-root[data-minimal="true"] .daily-pill-btn.playing {
+      background: #3b1916;
+      color: #ffb8ad;
+      border-color: #b84235;
+    }
+    .game-root[data-minimal="true"] .daily-pill-btn.done {
+      background: #1e1915;
+      color: #ebb949;
+      border-color: #4a3b22;
+    }
+    .game-root[data-minimal="true"] .diff-status-pill {
+      background: #1e1915;
+      border: 1px solid #332a22;
+      color: #efe6d5;
+      font-weight: 600;
+    }
+    .game-root[data-minimal="true"] .puzzle-subbar {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #2b241d;
+      border-radius: 0;
+      padding: 4px 2px 7px;
+    }
+    .game-root[data-minimal="true"] .board-wrap {
+      background: #594836;
+      padding: 2px;
+      border-radius: 8px;
+      box-shadow: none;
+    }
+    .game-root[data-minimal="true"] .board-pause-overlay {
+      inset: 2px;
+      background: rgba(18, 15, 12, 0.97);
+      border-radius: 6px;
+      color: #efe6d5;
+    }
+    .game-root[data-minimal="true"] .sudoku-grid {
+      background: #594836;
+      gap: 2px;
+    }
+    .game-root[data-minimal="true"] .box-3x3 {
+      background: #29221c;
+      gap: 1px;
+    }
+    .game-root[data-minimal="true"] .cell {
+      background: #13100d;
+      color: #ebb949;
+    }
+    .game-root[data-minimal="true"] .cell.given {
+      background: #1d1814;
+      color: #efe6d5;
+    }
+    .game-root[data-minimal="true"] .cell.peer {
+      background: #1a1511;
+    }
+    .game-root[data-minimal="true"] .cell.given.peer {
+      background: #241e18;
+    }
+    .game-root[data-minimal="true"] .cell.same-val {
+      background: #2e2517 !important;
+    }
+    .game-root[data-minimal="true"] .cell.selected {
+      background: #2c1c19 !important;
+      box-shadow: inset 0 0 0 2px #d14d3b;
+      color: #fff6e6;
+    }
+    .game-root[data-minimal="true"] .note-slot {
+      color: #9e8f7d;
+    }
+    .game-root[data-minimal="true"] .note-slot.note-match-num {
+      background: #ebb949;
+      color: #161006;
+      box-shadow: none;
+    }
+    .game-root[data-minimal="true"] .cell-corner-num {
+      background: rgba(22, 19, 16, 0.94);
+      color: #efe6d5;
+      border-color: #4a3d31;
+    }
+    .game-root[data-minimal="true"] .key-btn {
+      background: #1e1915;
+      border: 1px solid #362c24;
+      border-radius: 7px;
+      box-shadow: none;
+      color: #efe6d5;
+    }
+    .game-root[data-minimal="true"] .key-btn.active-digit {
+      border-color: #ebb949;
+      box-shadow: inset 0 0 0 1px #ebb949;
+    }
+    .game-root[data-minimal="true"] .key-btn.locked {
+      background: #c99738 !important;
+      color: #161006 !important;
+      border-color: #e3b659 !important;
+      box-shadow: none !important;
+    }
+    .game-root[data-minimal="true"] .panel-tab-btn {
+      background: #1a1612;
+      border: 1px solid #302821;
+      border-radius: 7px;
+      box-shadow: none;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: 0;
+      color: #a39482;
+    }
+    .game-root[data-minimal="true"] .panel-tab-btn.active {
+      background: #2b211a;
+      color: #f5ede0;
+      border-color: #6b5239;
+      box-shadow: none;
+    }
+    .game-root[data-minimal="true"] .section-title {
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: -0.01em;
+    }
+    .game-root[data-minimal="true"] .farm-stage {
+      background: #120f0c;
+      border: 1px solid #302821;
+      border-radius: 10px;
+      box-shadow: none;
+    }
+    .game-root[data-minimal="true"] .garden-fence {
+      background: #191511;
+      border: 1px solid #3b3026;
+      border-radius: 8px;
+      box-shadow: none;
+      padding: 6px;
+    }
+    .game-root[data-minimal="true"] .plot-tile {
+      background: #211b16;
+      border: 1px solid #362d24;
+      border-radius: 6px;
+      box-shadow: none;
+    }
+    .game-root[data-minimal="true"] .plot-tile.mature {
+      border-color: #ebb949;
+      box-shadow: 0 0 0 1px rgba(235, 185, 73, 0.4);
+    }
+    .game-root[data-minimal="true"] .plot-badge {
+      background: rgba(18, 15, 12, 0.88);
+      color: #efe6d5;
+    }
+    .game-root[data-minimal="true"] .plot-tile.mature .plot-badge {
+      background: #c99738;
+      color: #161006;
+    }
+    .game-root[data-minimal="true"] .seed-card {
+      background: #1a1511;
+      border: 1px solid #302821;
+      border-radius: 7px;
+      box-shadow: none;
+      color: #efe6d5;
+    }
+    .game-root[data-minimal="true"] .seed-card.selected {
+      background: #292017;
+      border-color: #d14d3b;
+      box-shadow: none;
+    }
+    .game-root[data-minimal="true"] .seed-brew-chip {
+      background: rgba(235, 185, 73, 0.12);
+      border-color: rgba(235, 185, 73, 0.32);
+      color: #f0c769;
+    }
+    .game-root[data-minimal="true"] .stats-book-btn {
+      background: #241d16;
+      border-color: #594420;
+      color: #f0c769;
+    }
+    .game-root[data-minimal="true"] .order-card.ready {
+      background: #261e14;
+      border-color: #c99738;
+    }
+    .game-root[data-minimal="true"] .order-req.done {
+      background: #2a2113;
+      border-color: #b8872c;
+      color: #f7d88b;
+    }
+    .game-root[data-minimal="true"] .order-footer {
+      color: #f0c769;
+    }
+    .game-root[data-minimal="true"] .villager-chat-box {
+      background: #14110e;
+      border-color: #362c24;
+      color: #efe6d5;
+    }
+    .game-root[data-minimal="true"] .perk-row {
+      background: #191511;
+      border-color: #302821;
+      color: #a39482;
+    }
+    .game-root[data-minimal="true"] .perk-row.unlocked {
+      background: #292014;
+      border-color: #b8872c;
+      color: #f5d382;
+    }
+    .game-root[data-minimal="true"] .phone-tab-btn {
+      background: #1e1915;
+      border: 1px solid #332a22;
+      border-radius: 8px;
+      box-shadow: none;
+      font-weight: 700;
+      color: #a39482;
+    }
+    .game-root[data-minimal="true"] .phone-tab-btn.active {
+      background: #2b211a;
+      border-color: #d14d3b;
+      color: #f5ede0;
+      box-shadow: none;
+    }
+    .game-root[data-minimal="true"] .coach-banner {
+      background: #1e1915;
+      border: 1px solid #6b5239;
+      box-shadow: none;
+      color: #efe6d5;
+    }
+    .game-root[data-minimal="true"] .coach-dot.active { background: #d14d3b; }
+    .game-root[data-minimal="true"] .coach-dot.done { background: #ebb949; }
+    .game-root[data-minimal="true"] .toast {
+      background: #1e1915;
+      border: 1px solid #594420;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      border-radius: 8px;
+      color: #f5ede0;
+    }
+    .game-root[data-minimal="true"] .creator-stage {
+      background: #120f0c;
+      border: 1px solid #382e26;
+      border-radius: 10px;
+      box-shadow: none;
+    }
+    .game-root[data-minimal="true"] .npc-portrait {
+      background: #171310;
+      border: 1px solid #3b3026;
+      box-shadow: none;
+      border-radius: 7px;
+    }
+    .game-root[data-minimal="true"] .pixel-input {
+      background: #120f0c;
+      border-color: #3b3026;
+      color: #efe6d5;
+    }
+    .game-root[data-minimal="true"] .modal-title {
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: -0.01em;
+    }
+    .game-root[data-minimal="true"] .new-diff-card.current {
+      background: #261e16;
+      border-color: #d14d3b;
+      box-shadow: none;
+    }
+    .game-root[data-minimal="true"] .share-card-pre {
+      background: #120f0c;
+      border-color: #3b3026;
+      color: #efe6d5;
+    }
   </style>
 </head>
 <body>
@@ -2746,27 +3857,42 @@
         <button id="phoneMenuBtn" class="pixel-btn wood-dark-btn sm phone-menu-btn" type="button" aria-label="Open menu">Menu</button>
       </header>
 
+      <!-- DAY 1 INTERACTIVE COACHMARK BAR (AUTO-HIDES ONCE COMPLETED OR SKIPPED) -->
+      <div id="coachBanner" class="coach-banner hidden" role="region" aria-label="Getting started guide">
+        <div class="coach-left">
+          <span class="coach-dots" aria-hidden="true">
+            <span id="coachDot0" class="coach-dot active"></span>
+            <span id="coachDot1" class="coach-dot"></span>
+            <span id="coachDot2" class="coach-dot"></span>
+          </span>
+          <span id="coachText" class="coach-text"></span>
+        </div>
+        <div class="coach-actions">
+          <button id="coachDoneBtn" class="pixel-btn sm primary hidden" type="button">Got it!</button>
+          <button id="coachSkipBtn" class="pixel-btn sm" type="button">Skip Tour</button>
+        </div>
+      </div>
+
       <!-- MAIN 2-COLUMN WORKSPACE -->
       <main class="workspace">
         <!-- LEFT COLUMN: SUDOKU BOARD -->
         <section class="wood-panel sudoku-panel" aria-label="Sudoku Puzzle">
           <div class="puzzle-topbar">
-            <div class="diff-group" role="group" aria-label="Difficulty">
-              <button class="pixel-btn sm diff-btn" data-diff="sprout" type="button">Sprout</button>
-              <button class="pixel-btn sm diff-btn" data-diff="farmer" type="button">Farmer</button>
-              <button class="pixel-btn sm diff-btn" data-diff="artisan" type="button">Artisan</button>
-              <button class="pixel-btn sm diff-btn" data-diff="master" type="button">Master</button>
-            </div>
+            <span id="puzzleDiffPill" class="diff-status-pill" aria-label="Current difficulty">Farmer <span class="diff-clues">· 36 clues</span></span>
             <div class="puzzle-util-group">
               <button id="tileModeBtn" class="pixel-btn sm" type="button" title="Switch between 1-9 and Farm Icons (V)">Tiles: 1-9</button>
-              <button id="newPuzzleBtn" class="pixel-btn sm" type="button" title="Start a fresh puzzle">New</button>
+              <button id="newPuzzleBtn" class="pixel-btn sm" type="button" title="Choose difficulty &amp; start a new puzzle">New</button>
             </div>
           </div>
 
           <div class="puzzle-subbar">
             <div class="puzzle-subbar-left">
-              <span>Time <strong id="timerText">00:00</strong></span>
+              <button id="timerToggleBtn" class="timer-toggle-btn" type="button" title="Pause / Resume puzzle (P)">
+                <span>Time <strong id="timerText">00:00</strong></span>
+                <span id="timerPauseGlyph" class="timer-pause-glyph" aria-hidden="true">⏸</span>
+              </button>
             </div>
+            <button id="dailyBtn" class="daily-pill-btn" type="button" title="Play today's seeded Daily Board for bonus Gold & streak!">★ Daily</button>
             <div class="puzzle-subbar-right">
               <span id="shieldStatusPill" class="shield-pill hidden">Shield Active</span>
               <span>Mistakes <strong id="mistakesText">0</strong></span>
@@ -2775,6 +3901,11 @@
 
           <div class="board-wrap">
             <div id="sudokuGrid" class="sudoku-grid" role="grid" aria-label="9 by 9 Sudoku board"></div>
+            <div id="boardPauseOverlay" class="board-pause-overlay hidden" role="button" tabindex="0" aria-label="Puzzle paused. Click to resume">
+              <div class="board-pause-title">Puzzle Paused</div>
+              <div class="board-pause-sub">Take a breather — your timer is stopped</div>
+              <button id="resumeBoardBtn" class="pixel-btn primary" type="button">Resume Puzzle</button>
+            </div>
           </div>
 
           <div class="controls-row">
@@ -2812,64 +3943,96 @@
           </div>
         </section>
 
-        <!-- RIGHT COLUMN: MINI-FARM & PROGRESSION -->
-        <aside class="wood-panel farm-panel" aria-label="Mini Farm">
-          <div class="farm-header">
-            <h2 class="section-title">
-              <span id="farmTitleIcon"></span>
-              <span id="farmSectionTitle">Garden Plot</span>
-            </h2>
-            <div style="display:flex; gap:6px;">
-              <button id="harvestAllBtn" class="pixel-btn sm gold" type="button" style="display:none;">Harvest All</button>
-              <button id="shopBtn" class="pixel-btn sm primary" type="button">Farm Shop</button>
-            </div>
+        <!-- RIGHT COLUMN: MINI-FARM / APOTHECARY / TEA HOUSE & TOWN / GUILD / STREET TABS -->
+        <aside id="farmPanel" class="wood-panel farm-panel" data-view="garden" aria-label="Garden and Community">
+          <div class="panel-tabs" role="tablist" aria-label="Right panel views">
+            <button id="panelTabGardenBtn" class="panel-tab-btn active" type="button" role="tab" aria-selected="true" data-right-view="garden">
+              <span id="panelTabGardenLabel">Garden Plot</span>
+            </button>
+            <button id="panelTabTownBtn" class="panel-tab-btn" type="button" role="tab" aria-selected="false" data-right-view="town">
+              <span id="panelTabTownLabel">Town Square</span>
+              <span id="panelTownBadge" class="hud-badge hidden">0</span>
+            </button>
           </div>
 
-          <div id="weatherBanner" class="parchment-box weather-banner" title="Today's Morning Weather Forecast">
-            <span class="weather-left">
-              <span id="weatherIcon" class="weather-icon"></span>
-              <strong id="weatherName">Sunny Day</strong>
-            </span>
-            <span id="weatherBonusText" class="weather-bonus">+10g on first 3x3 box</span>
-          </div>
-
-          <div id="farmStage" class="farm-stage">
-            <div class="farm-actors-row">
-              <div class="actor-group">
-                <div id="farmFarmer" class="farm-character" title="Click to cheer!"></div>
+          <div id="gardenViewPane" class="panel-view-pane">
+            <div class="farm-header">
+              <h2 class="section-title">
+                <span id="farmTitleIcon"></span>
+                <span id="farmSectionTitle">Garden Plot</span>
+              </h2>
+              <div style="display:flex; gap:6px;">
+                <button id="harvestAllBtn" class="pixel-btn sm gold" type="button" style="display:none;">Harvest All</button>
+                <button id="shopBtn" class="pixel-btn sm primary" type="button">Farm Shop</button>
               </div>
-              <div id="decorShelf" class="decor-shelf"></div>
             </div>
 
-            <div class="garden-fence">
-              <div id="gardenGrid" class="garden-grid"></div>
+            <div id="weatherBanner" class="parchment-box weather-banner" title="Today's Morning Weather Forecast">
+              <span class="weather-left">
+                <span id="weatherIcon" class="weather-icon"></span>
+                <strong id="weatherName">Sunny Day</strong>
+              </span>
+              <span id="weatherBonusText" class="weather-bonus">+10g on first 3x3 box</span>
             </div>
 
-            <div id="farmPet" class="farm-pet" title="Click to pet your companion!">
-              <div id="farmPetInner" class="farm-pet-inner"></div>
+            <div id="farmStage" class="farm-stage">
+              <div class="farm-actors-row">
+                <div class="actor-group">
+                  <div id="farmFarmer" class="farm-character" title="Click to cheer!"></div>
+                </div>
+              </div>
+
+              <div class="garden-fence">
+                <div id="gardenGrid" class="garden-grid"></div>
+              </div>
+
+              <div id="farmPet" class="farm-pet" title="Click to pet your companion!">
+                <div id="farmPetInner" class="farm-pet-inner"></div>
+              </div>
+
+              <div id="decorLayer" class="decor-layer" aria-label="Owned props"></div>
+            </div>
+
+            <div class="parchment-box seed-pouch">
+              <div class="seed-pouch-head">
+                <strong id="seedPouchTitle">Spring Seeds</strong>
+                <span id="seedPlantHint">Click empty soil to plant</span>
+              </div>
+              <div id="seedCards" class="seed-cards"></div>
+            </div>
+
+            <button id="farmNoticeStrip" class="parchment-box notice-strip" type="button" title="Open Town Square orders & friendships">
+              <span class="notice-strip-top">
+                <span id="farmNoticeText">Town Square · Active Orders</span>
+                <span style="color:#7c3f08;">Visit &gt;</span>
+              </span>
+              <span id="farmNoticeOrders" class="notice-strip-orders">Loading village requests...</span>
+            </button>
+
+            <div class="parchment-box farm-stats-bar">
+              <span>Wins: <strong id="statSolved">0</strong></span>
+              <span><span id="statHarvestedLabel">Harvested:</span> <strong id="statHarvested">0</strong></span>
+              <span>Streak: <strong id="statStreak">0</strong></span>
+              <button id="collectionBtn" class="stats-book-btn" type="button" title="Open Sticker Book & Trophies">★ <span id="collectionBtnLabel">Album</span> <strong id="statCollected">0/12</strong></button>
             </div>
           </div>
 
-          <div class="parchment-box seed-pouch">
-            <div class="seed-pouch-head">
-              <strong id="seedPouchTitle">Spring Seeds</strong>
-              <span id="seedPlantHint">Click empty soil to plant</span>
+          <div id="townViewPane" class="panel-view-pane">
+            <div class="town-tab-header">
+              <h2 id="townModalTitle" class="section-title">Town Square — Orders &amp; Neighbors</h2>
             </div>
-            <div id="seedCards" class="seed-cards"></div>
-          </div>
 
-          <button id="farmNoticeStrip" class="parchment-box notice-strip" type="button" title="Open Town Square orders & friendships">
-            <span class="notice-strip-top">
-              <span id="farmNoticeText">Town Square · Active Orders</span>
-              <span style="color:#7c3f08;">Visit &gt;</span>
-            </span>
-            <span id="farmNoticeOrders" class="notice-strip-orders">Loading village requests...</span>
-          </button>
+            <h3 class="town-section-head">
+              <span id="townOrdersHead">Active Harvest Orders</span>
+              <span id="townOrdersSubtitle" style="font-size:10.5px; color:var(--ink-muted); font-weight:800;">Gold &amp; Hearts</span>
+            </h3>
+            <div id="ordersGrid" class="orders-grid"></div>
 
-          <div class="parchment-box farm-stats-bar">
-            <span>Wins: <strong id="statSolved">0</strong></span>
-            <span><span id="statHarvestedLabel">Harvested:</span> <strong id="statHarvested">0</strong></span>
-            <span>Streak: <strong id="statStreak">0</strong></span>
+            <h3 class="town-section-head">
+              <span id="townNeighborsHead">Townsfolk &amp; Friendships</span>
+              <span style="font-size:10.5px; color:var(--ink-muted); font-weight:800;">Chat (+½ ♥) · Orders (+1 ♥)</span>
+            </h3>
+            <div id="villagerGrid" class="villager-grid"></div>
           </div>
         </aside>
       </main>
@@ -2883,7 +4046,7 @@
           <span id="tabGardenLabel">Garden</span>
           <span id="phoneRipeBadge" class="phone-tab-badge hidden">0</span>
         </button>
-        <button id="tabTownBtn" class="phone-tab-btn" type="button">
+        <button id="tabTownBtn" class="phone-tab-btn" type="button" data-phone-tab="town">
           <span id="tabTownLabel">Town</span>
           <span id="phoneTownBadge" class="phone-tab-badge hidden">0</span>
         </button>
@@ -2985,10 +4148,11 @@
 
             <div class="customizer-row">
               <span class="customizer-label">World Theme</span>
-              <div style="display:flex; gap:5px; flex:1;">
-                <button id="creatorWorldFarmBtn" class="pixel-btn sm active" type="button" style="flex:1; padding:5px 4px;">Cozy Farm</button>
-                <button id="creatorWorldWizardBtn" class="pixel-btn sm" type="button" style="flex:1; padding:5px 4px;">Wizard</button>
-                <button id="creatorWorldMochiBtn" class="pixel-btn sm" type="button" style="flex:1; padding:5px 4px;">Mochi</button>
+              <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:5px; flex:1;">
+                <button id="creatorWorldFarmBtn" class="pixel-btn sm active" type="button" style="padding:5px 4px;">Cozy Farm</button>
+                <button id="creatorWorldWizardBtn" class="pixel-btn sm" type="button" style="padding:5px 4px;">Wizard</button>
+                <button id="creatorWorldMinimalBtn" class="pixel-btn sm" type="button" style="padding:5px 4px;">Minimal Wizard</button>
+                <button id="creatorWorldMochiBtn" class="pixel-btn sm" type="button" style="padding:5px 4px;">Mochi</button>
               </div>
             </div>
 
@@ -3029,6 +4193,11 @@
         <div id="victorySummaryText" style="font-size:13px; font-weight:800; text-align:center;"></div>
         <div id="victoryFavorite" class="favorite-quote" style="display:none;"></div>
         <div id="shippingLedger" class="parchment-box shipping-ledger"></div>
+        <div id="victoryDailyBox" class="parchment-box share-card-box hidden">
+          <div style="font-size:12px; font-weight:900;">★ <span id="victoryDailyHeading">Daily Board Complete!</span></div>
+          <pre id="victorySharePre" class="share-card-pre"></pre>
+          <button id="victoryCopyShareBtn" class="pixel-btn sm gold" type="button">Copy Share Card</button>
+        </div>
         <div id="victoryCloudRow" style="display:flex; justify-content:center; margin-top:10px;">
           <button id="victorySignInBtn" class="pixel-btn sm" type="button">Sign in with Google to Save Progress</button>
         </div>
@@ -3157,6 +4326,8 @@
         </div>
         <div class="phone-menu-list">
           <button id="mWorldThemeBtn" class="pixel-btn gold" type="button"><span>World Theme</span><strong id="mWorldThemeVal">Cozy Farm</strong></button>
+          <button id="mCollectionBtn" class="pixel-btn" type="button"><span id="mCollectionLabel">Album &amp; Trophies</span><strong id="mCollectionVal">0/12</strong></button>
+          <button id="mAutoCheckBtn" class="pixel-btn" type="button" title="When Off, only duplicate peer conflicts are highlighted (no instant spoilers)"><span>Auto-Check Mistakes</span><strong id="mAutoCheckVal">On</strong></button>
           <button id="mSfxToggleBtn" class="pixel-btn" type="button"><span>Sound Effects</span><strong id="mSfxVal">On</strong></button>
           <button id="mMusicToggleBtn" class="pixel-btn" type="button"><span>Seasonal Music</span><strong id="mMusicVal">Off</strong></button>
           <button id="mThemeCycleBtn" class="pixel-btn" type="button"><span>Season Theme</span><strong id="mThemeVal">Auto</strong></button>
@@ -3168,26 +4339,58 @@
     </div>
 
     <!-- =======================================================================
-         TOWN SQUARE MODAL (VILLAGE HARVEST ORDERS & TOWNSFOLK RELATIONSHIPS)
+         NEW PUZZLE DIFFICULTY PICKER MODAL
          ======================================================================= -->
-    <div id="townModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="townModalTitle">
+    <div id="newPuzzleModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="newPuzzleTitle">
+      <div class="wood-panel modal-card compact">
+        <div class="modal-header">
+          <h2 id="newPuzzleTitle" class="modal-title">Start a New Puzzle</h2>
+          <button id="closeNewPuzzleBtn" class="pixel-btn sm" type="button">Cancel</button>
+        </div>
+        <div id="newPuzzleWarn" class="new-puzzle-warn hidden">
+          You have progress on your current board — choosing a difficulty will start a fresh puzzle.
+        </div>
+        <div id="newDiffGrid" class="new-diff-grid"></div>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         DAILY BOARD SUMMARY & SHARE CARD MODAL
+         ======================================================================= -->
+    <div id="dailyShareModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dailyShareTitle">
+      <div class="wood-panel modal-card compact">
+        <div class="modal-header">
+          <h2 id="dailyShareTitle" class="modal-title">Daily Board Complete!</h2>
+          <button id="closeDailyShareBtn" class="pixel-btn sm" type="button">Close</button>
+        </div>
+        <div id="dailyStreakRow" class="daily-streak-row"></div>
+        <div class="parchment-box share-card-box" style="margin-top:0;">
+          <div style="font-size:11.5px; font-weight:800; color:var(--ink-muted);">Spoiler-free result card — share with friends!</div>
+          <pre id="dailySharePre" class="share-card-pre"></pre>
+          <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+            <button id="copyDailyShareBtn" class="pixel-btn sm gold" type="button">Copy Share Card</button>
+            <button id="replayDailyBtn" class="pixel-btn sm" type="button">Replay for Fun</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         COLLECTION / STICKER BOOK & TROPHY SHELF MODAL
+         ======================================================================= -->
+    <div id="collectionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="collectionModalTitle">
       <div class="wood-panel modal-card">
         <div class="modal-header">
-          <h2 id="townModalTitle" class="modal-title">Town Square — Orders &amp; Neighbors</h2>
-          <button id="closeTownBtn" class="pixel-btn sm" type="button">Close</button>
+          <h2 id="collectionModalTitle" class="modal-title">Farm Album &amp; Trophies</h2>
+          <button id="closeCollectionBtn" class="pixel-btn sm" type="button">Close</button>
         </div>
-
-        <h3 class="town-section-head">
-          <span id="townOrdersHead">Active Harvest Orders</span>
-          <span id="townOrdersSubtitle" style="font-size:11px; color:var(--ink-muted); font-weight:800;">Complete goals to earn Gold &amp; Hearts</span>
+        <div id="collectionSummaryBar" class="parchment-box collection-summary-bar"></div>
+        <div id="collectionGridWrap"></div>
+        <h3 class="town-section-head" style="margin-top:14px;">
+          <span id="trophySectionHead">Milestone Trophies</span>
+          <span id="trophySectionCount" style="font-size:11px; color:var(--ink-muted); font-weight:800;">0/8 Unlocked</span>
         </h3>
-        <div id="ordersGrid" class="orders-grid"></div>
-
-        <h3 class="town-section-head">
-          <span id="townNeighborsHead">Townsfolk &amp; Friendships</span>
-          <span style="font-size:11px; color:var(--ink-muted); font-weight:800;">Chat daily (+½ ♥) · Deliver orders (+1 ♥)</span>
-        </h3>
-        <div id="villagerGrid" class="villager-grid"></div>
+        <div id="trophyGrid" class="trophy-grid"></div>
       </div>
     </div>
 
@@ -3208,10 +4411,10 @@
     const DAYS_PER_SEASON = 4;
 
     const DIFFICULTIES = {
-      sprout:  { name: "Sprout",  clues: 44, reward: 60 },
-      farmer:  { name: "Farmer",  clues: 36, reward: 110 },
-      artisan: { name: "Artisan", clues: 30, reward: 180 },
-      master:  { name: "Master",  clues: 25, reward: 280 }
+      sprout:  { name: "Sprout",  clues: 44, reward: 60,  logic: "Singles" },
+      farmer:  { name: "Farmer",  clues: 36, reward: 110, logic: "Hidden Singles" },
+      artisan: { name: "Artisan", clues: 30, reward: 180, logic: "Pairs & Logic" },
+      master:  { name: "Master",  clues: 25, reward: 280, logic: "Deep Logic" }
     };
 
     const TILE_ICONS = [
@@ -5306,9 +6509,16 @@
       </div>
     `;
 
-    function getWorldMode() {
+    function getRawWorldTheme() {
       const w = state && state.prefs && state.prefs.worldTheme;
-      return (w === "wizard" || w === "mochi") ? w : "farm";
+      return (w === "wizard" || w === "minimal_wizard" || w === "mochi") ? w : "farm";
+    }
+    function isMinimalTheme() {
+      return getRawWorldTheme() === "minimal_wizard";
+    }
+    function getWorldMode() {
+      const raw = getRawWorldTheme();
+      return raw === "minimal_wizard" ? "wizard" : raw;
     }
     function isWizardWorld() {
       return getWorldMode() === "wizard";
@@ -5896,10 +7106,25 @@
        4. SUDOKU ENGINE (GUARANTEED UNIQUE SOLUTION VIA BITMASK MRV SOLVER)
        ========================================================================= */
     const SudokuEngine = (() => {
-      function shuffle(arr) {
+      function createSeededRng(seedStr) {
+        let h = 2166136261 >>> 0;
+        for (let i = 0; i < seedStr.length; i++) {
+          h ^= seedStr.charCodeAt(i);
+          h = Math.imul(h, 16777619) >>> 0;
+        }
+        let a = h || 1;
+        return function rand() {
+          a = (a + 0x6D2B79F5) >>> 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function shuffle(arr, rng = Math.random) {
         const a = arr.slice();
         for (let i = a.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
+          const j = Math.floor(rng() * (i + 1));
           [a[i], a[j]] = [a[j], a[i]];
         }
         return a;
@@ -5909,7 +7134,7 @@
         return Math.floor(r / 3) * 3 + Math.floor(c / 3);
       }
 
-      function generateSolved() {
+      function generateSolved(rng = Math.random) {
         const grid = Array(81).fill(0);
         const rowM = Array(9).fill(0);
         const colM = Array(9).fill(0);
@@ -5919,7 +7144,7 @@
           if (pos === 81) return true;
           const r = Math.floor(pos / 9), c = pos % 9, b = boxIdx(r, c);
           const used = rowM[r] | colM[c] | boxM[b];
-          const digits = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+          const digits = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9], rng);
           for (const d of digits) {
             const bit = 1 << d;
             if (used & bit) continue;
@@ -5991,15 +7216,172 @@
         return solutions;
       }
 
-      function generatePuzzle(difficultyKey) {
-        const diff = DIFFICULTIES[difficultyKey] || DIFFICULTIES.farmer;
-        const solution = generateSolved();
+      const UNITS = (() => {
+        const u = [];
+        for (let r = 0; r < 9; r++) u.push(Array.from({ length: 9 }, (_, c) => r * 9 + c));
+        for (let c = 0; c < 9; c++) u.push(Array.from({ length: 9 }, (_, r) => r * 9 + c));
+        for (let b = 0; b < 9; b++) {
+          const br = Math.floor(b / 3) * 3, bc = (b % 3) * 3;
+          const cells = [];
+          for (let dr = 0; dr < 3; dr++) for (let dc = 0; dc < 3; dc++) cells.push((br + dr) * 9 + (bc + dc));
+          u.push(cells);
+        }
+        return u;
+      })();
+
+      function popcount(m) {
+        let c = 0;
+        while (m) { m &= m - 1; c++; }
+        return c;
+      }
+
+      function gradePuzzle(givens) {
+        const grid = givens.slice();
+        const cands = Array(81).fill(0);
+        let unsolved = 0;
+        for (let i = 0; i < 81; i++) {
+          if (grid[i] === 0) { cands[i] = 0x3FE; unsolved++; }
+        }
+        const eliminatePeer = (pos, digit) => {
+          const bit = 1 << digit;
+          const r = Math.floor(pos / 9), c = pos % 9, br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3;
+          for (let k = 0; k < 9; k++) {
+            cands[r * 9 + k] &= ~bit;
+            cands[k * 9 + c] &= ~bit;
+            cands[(br + Math.floor(k / 3)) * 9 + (bc + (k % 3))] &= ~bit;
+          }
+          cands[pos] = 0;
+        };
+        for (let i = 0; i < 81; i++) if (grid[i] !== 0) eliminatePeer(i, grid[i]);
+
+        let maxTier = 1;
+        let nakedSingles = 0, hiddenSingles = 0, lockedOrPairs = 0;
+
+        while (unsolved > 0) {
+          let progressed = false;
+
+          // Tier 1: Naked Singles
+          for (let i = 0; i < 81; i++) {
+            if (grid[i] === 0 && popcount(cands[i]) === 1) {
+              const d = Math.clz32(cands[i]) ^ 31;
+              grid[i] = d;
+              eliminatePeer(i, d);
+              unsolved--;
+              nakedSingles++;
+              progressed = true;
+            }
+          }
+          if (progressed) continue;
+
+          // Tier 2: Hidden Singles across rows, cols, boxes
+          for (let u = 0; u < UNITS.length && !progressed; u++) {
+            const unit = UNITS[u];
+            for (let d = 1; d <= 9; d++) {
+              const bit = 1 << d;
+              let spot = -1, count = 0;
+              for (let k = 0; k < 9; k++) {
+                const idx = unit[k];
+                if (grid[idx] === 0 && (cands[idx] & bit)) {
+                  spot = idx; count++;
+                  if (count > 1) break;
+                }
+              }
+              if (count === 1) {
+                grid[spot] = d;
+                eliminatePeer(spot, d);
+                unsolved--;
+                hiddenSingles++;
+                if (maxTier < 2) maxTier = 2;
+                progressed = true;
+                break;
+              }
+            }
+          }
+          if (progressed) continue;
+
+          // Tier 3A: Box-Line Reduction (Pointing & Claiming)
+          for (let b = 0; b < 9 && !progressed; b++) {
+            const box = UNITS[18 + b];
+            for (let d = 1; d <= 9; d++) {
+              const bit = 1 << d;
+              let rowSet = 0, colSet = 0, cnt = 0;
+              for (let k = 0; k < 9; k++) {
+                const idx = box[k];
+                if (grid[idx] === 0 && (cands[idx] & bit)) {
+                  rowSet |= 1 << Math.floor(idx / 9);
+                  colSet |= 1 << (idx % 9);
+                  cnt++;
+                }
+              }
+              if (cnt >= 2 && popcount(rowSet) === 1) {
+                const r = Math.clz32(rowSet) ^ 31;
+                for (let c = 0; c < 9; c++) {
+                  const idx = r * 9 + c;
+                  if (boxIdx(r, c) !== b && (cands[idx] & bit)) {
+                    cands[idx] &= ~bit;
+                    progressed = true;
+                  }
+                }
+                if (progressed) { lockedOrPairs++; if (maxTier < 3) maxTier = 3; break; }
+              }
+              if (cnt >= 2 && popcount(colSet) === 1) {
+                const c = Math.clz32(colSet) ^ 31;
+                for (let r = 0; r < 9; r++) {
+                  const idx = r * 9 + c;
+                  if (boxIdx(r, c) !== b && (cands[idx] & bit)) {
+                    cands[idx] &= ~bit;
+                    progressed = true;
+                  }
+                }
+                if (progressed) { lockedOrPairs++; if (maxTier < 3) maxTier = 3; break; }
+              }
+            }
+          }
+          if (progressed) continue;
+
+          // Tier 3B: Naked Pairs
+          for (let u = 0; u < UNITS.length && !progressed; u++) {
+            const unit = UNITS[u];
+            const pairs = [];
+            for (let k = 0; k < 9; k++) {
+              const idx = unit[k];
+              if (grid[idx] === 0 && popcount(cands[idx]) === 2) pairs.push(idx);
+            }
+            for (let a = 0; a < pairs.length && !progressed; a++) {
+              for (let b = a + 1; b < pairs.length && !progressed; b++) {
+                const m = cands[pairs[a]];
+                if (m === cands[pairs[b]]) {
+                  for (let k = 0; k < 9; k++) {
+                    const idx = unit[k];
+                    if (idx !== pairs[a] && idx !== pairs[b] && (cands[idx] & m)) {
+                      cands[idx] &= ~m;
+                      progressed = true;
+                    }
+                  }
+                  if (progressed) { lockedOrPairs++; if (maxTier < 3) maxTier = 3; }
+                }
+              }
+            }
+          }
+          if (progressed) continue;
+
+          // Tier 4: Requires deeper techniques beyond Singles, Box-Line & Naked Pairs
+          maxTier = 4;
+          break;
+        }
+
+        const score = (maxTier * 100) + (lockedOrPairs * 18) + (hiddenSingles * 4) + (unsolved * 6);
+        return { maxTier, nakedSingles, hiddenSingles, lockedOrPairs, unsolved, score };
+      }
+
+      function buildSingleCandidate(targetClues, rng) {
+        const solution = generateSolved(rng);
         const givens = solution.slice();
-        const order = shuffle(Array.from({ length: 81 }, (_, i) => i));
+        const order = shuffle(Array.from({ length: 81 }, (_, i) => i), rng);
         let remaining = 81;
 
         for (const idx of order) {
-          if (remaining <= diff.clues) break;
+          if (remaining <= targetClues) break;
           const backup = givens[idx];
           givens[idx] = 0;
           if (countSolutions(givens, 2) !== 1) {
@@ -6008,10 +7390,62 @@
             remaining--;
           }
         }
-        return { solution, givens };
+        return { solution, givens, grade: gradePuzzle(givens) };
       }
 
-      return { generatePuzzle, countSolutions, boxIdx };
+      function generatePuzzle(difficultyKey, seedStr = null) {
+        const rng = seedStr ? createSeededRng(String(seedStr)) : Math.random;
+        const diff = DIFFICULTIES[difficultyKey] || DIFFICULTIES.farmer;
+        const maxAttempts = difficultyKey === "master" ? 8 : (difficultyKey === "artisan" ? 7 : 5);
+        let best = null;
+
+        const fitness = (g) => {
+          if (difficultyKey === "sprout") {
+            // Ideal: Tier 1 Naked Singles (or at most 1-2 gentle Hidden Singles)
+            if (g.maxTier === 1) return 1000;
+            if (g.maxTier === 2) return 700 - g.hiddenSingles * 20;
+            return 100 - g.score;
+          }
+          if (difficultyKey === "farmer") {
+            // Ideal: Tier 2 Hidden Singles, solvable cleanly without advanced tricks
+            if (g.maxTier === 2 && g.hiddenSingles >= 2) return 1000 - Math.abs(g.hiddenSingles - 6) * 10;
+            if (g.maxTier === 1) return 600;
+            if (g.maxTier === 3) return 550;
+            return 200;
+          }
+          if (difficultyKey === "artisan") {
+            // Ideal: Tier 3 (Box-Line / Pairs) or rich Tier 2
+            if (g.maxTier === 3) return 1000 + g.lockedOrPairs * 15;
+            if (g.maxTier === 2) return 650 + g.hiddenSingles * 12;
+            if (g.maxTier === 4) return 500;
+            return 100;
+          }
+          // Master: Highest logical complexity (Tier 3–4)
+          return g.score;
+        };
+
+        let bestFit = -Infinity;
+        for (let attempt = 0; attempt < maxAttempts; attempt++) {
+          const cand = buildSingleCandidate(diff.clues, rng);
+          const fit = fitness(cand.grade);
+          if (fit > bestFit) {
+            bestFit = fit;
+            best = cand;
+          }
+          // Early exit when we hit an ideal logical match!
+          if (
+            (difficultyKey === "sprout" && cand.grade.maxTier === 1) ||
+            (difficultyKey === "farmer" && cand.grade.maxTier === 2 && cand.grade.hiddenSingles >= 2 && cand.grade.hiddenSingles <= 10) ||
+            (difficultyKey === "artisan" && cand.grade.maxTier === 3) ||
+            (difficultyKey === "master" && cand.grade.maxTier >= 3 && cand.grade.score >= 340)
+          ) {
+            break;
+          }
+        }
+        return { solution: best.solution, givens: best.givens, grade: best.grade };
+      }
+
+      return { generatePuzzle, gradePuzzle, countSolutions, boxIdx };
     })();
 
     /* =========================================================================
@@ -6047,6 +7481,7 @@
             null, null, null, null, null, null
           ],
           decor: [],
+          decorPos: {},
           brews: { coffee: 2, tea: 1, clarity: 0 },
           solved: 0,
           harvested: 0,
@@ -6054,15 +7489,20 @@
         },
         puzzle: {
           difficulty: "farmer",
+          isDaily: false,
+          dailyDate: null,
           solution,
           givens,
           entries: givens.slice(),
           notes: Array.from({ length: 81 }, () => []),
           undoStack: [],
           mistakes: 0,
+          boxMistakes: [],
           hintsUsed: 0,
           elapsedSec: 0,
           completedBoxes: [],
+          completedRows: [],
+          completedCols: [],
           shieldActive: false,
           won: false
         },
@@ -6072,13 +7512,32 @@
           orders: [],
           completedOrders: 0
         },
+        daily: {
+          streak: 0,
+          bestStreak: 0,
+          totalCompleted: 0,
+          lastCompleted: null, // "YYYY-MM-DD"
+          lastResult: null     // { dateKey, elapsedSec, mistakes, hintsUsed, boxMistakes }
+        },
+        collection: {
+          byWorld: { farm: {}, wizard: {}, mochi: {} },
+          trophies: [],
+          flawlessWins: 0,
+          masterWins: 0
+        },
+        onboarding: {
+          step: 0,
+          skipped: false,
+          revealAll: false
+        },
         prefs: {
           tileMode: "numbers", // "numbers" | "icons"
           notesMode: false,
+          autoCheck: true,
           sfx: true,
           music: false,
           themeOverride: "auto", // "auto" | "spring" | "summer" | "fall" | "winter"
-          worldTheme: "farm", // "farm" | "wizard"
+          worldTheme: "farm", // "farm" | "wizard" | "minimal_wizard" | "mochi"
           phonePreview: false
         }
       };
@@ -6087,6 +7546,29 @@
     function normalizeState(parsed) {
       const def = createDefaultState();
       if (!parsed || typeof parsed !== "object") return def;
+      const bw = parsed.collection?.byWorld || {};
+      const rawDecorPos = parsed.farm?.decorPos;
+      const cleanDecorPos = {};
+      if (rawDecorPos && typeof rawDecorPos === "object") {
+        Object.keys(rawDecorPos).forEach(k => {
+          const p = rawDecorPos[k];
+          if (p && typeof p.x === "number" && typeof p.y === "number" && Number.isFinite(p.x) && Number.isFinite(p.y)) {
+            cleanDecorPos[k] = {
+              x: Math.max(0, Math.min(92, Math.round(p.x * 10) / 10)),
+              y: Math.max(0, Math.min(90, Math.round(p.y * 10) / 10))
+            };
+          }
+        });
+      }
+      const isReturning = (Number(parsed.farm?.solved) || 0) > 0 || (Number(parsed.farm?.harvested) || 0) > 0;
+      const rawOnb = parsed.onboarding && typeof parsed.onboarding === "object" ? parsed.onboarding : null;
+      const onboarding = rawOnb
+        ? {
+            step: Math.max(0, Math.min(3, Number(rawOnb.step) || 0)),
+            skipped: Boolean(rawOnb.skipped),
+            revealAll: Boolean(rawOnb.revealAll) || isReturning || Boolean(rawOnb.skipped) || (Number(rawOnb.step) || 0) >= 3
+          }
+        : { step: isReturning ? 3 : 0, skipped: isReturning, revealAll: isReturning };
       return {
         created: Boolean(parsed.created),
         farmer: { ...def.farmer, ...(parsed.farmer || {}) },
@@ -6096,14 +7578,20 @@
           weather: WEATHERS[parsed.farm?.weather] ? parsed.farm.weather : def.farm.weather,
           plots: Array.isArray(parsed.farm?.plots) && parsed.farm.plots.length === 9 ? parsed.farm.plots : def.farm.plots,
           decor: Array.isArray(parsed.farm?.decor) ? parsed.farm.decor : [],
+          decorPos: cleanDecorPos,
           brews: { ...def.farm.brews, ...(parsed.farm?.brews || {}) }
         },
         puzzle: {
           ...def.puzzle,
           ...(parsed.puzzle || {}),
+          isDaily: Boolean(parsed.puzzle?.isDaily),
+          dailyDate: typeof parsed.puzzle?.dailyDate === "string" ? parsed.puzzle.dailyDate : null,
           notes: Array.isArray(parsed.puzzle?.notes) && parsed.puzzle.notes.length === 81 ? parsed.puzzle.notes : def.puzzle.notes,
           undoStack: Array.isArray(parsed.puzzle?.undoStack) ? parsed.puzzle.undoStack.slice(-40) : [],
           completedBoxes: Array.isArray(parsed.puzzle?.completedBoxes) ? parsed.puzzle.completedBoxes : [],
+          completedRows: Array.isArray(parsed.puzzle?.completedRows) ? parsed.puzzle.completedRows : [],
+          completedCols: Array.isArray(parsed.puzzle?.completedCols) ? parsed.puzzle.completedCols : [],
+          boxMistakes: Array.isArray(parsed.puzzle?.boxMistakes) ? parsed.puzzle.boxMistakes : [],
           shieldActive: Boolean(parsed.puzzle?.shieldActive)
         },
         town: {
@@ -6112,8 +7600,371 @@
           orders: Array.isArray(parsed.town?.orders) ? parsed.town.orders : [],
           completedOrders: Number(parsed.town?.completedOrders) || 0
         },
+        daily: {
+          streak: Number(parsed.daily?.streak) || 0,
+          bestStreak: Number(parsed.daily?.bestStreak) || 0,
+          totalCompleted: Number(parsed.daily?.totalCompleted) || 0,
+          lastCompleted: typeof parsed.daily?.lastCompleted === "string" ? parsed.daily.lastCompleted : null,
+          lastResult: parsed.daily?.lastResult && typeof parsed.daily.lastResult === "object" ? parsed.daily.lastResult : null
+        },
+        collection: {
+          byWorld: {
+            farm: bw.farm && typeof bw.farm === "object" ? { ...bw.farm } : {},
+            wizard: bw.wizard && typeof bw.wizard === "object" ? { ...bw.wizard } : {},
+            mochi: bw.mochi && typeof bw.mochi === "object" ? { ...bw.mochi } : {}
+          },
+          trophies: Array.isArray(parsed.collection?.trophies) ? parsed.collection.trophies.slice() : [],
+          flawlessWins: Number(parsed.collection?.flawlessWins) || 0,
+          masterWins: Number(parsed.collection?.masterWins) || 0
+        },
+        onboarding,
         prefs: { ...def.prefs, ...(parsed.prefs || {}) }
       };
+    }
+
+    function renderOnboarding() {
+      const root = document.getElementById("gameRoot");
+      const banner = document.getElementById("coachBanner");
+      const textEl = document.getElementById("coachText");
+      const doneBtn = document.getElementById("coachDoneBtn");
+      const onb = state.onboarding || { step: 3, skipped: true, revealAll: true };
+      const quietDay1 = state.created && state.farm.solved === 0 && !onb.revealAll && !onb.skipped;
+      if (root) root.classList.toggle("day1-quiet", quietDay1);
+
+      const showCoach = state.created && !onb.skipped && onb.step < 3;
+      if (banner) banner.classList.toggle("hidden", !showCoach);
+      if (!showCoach || !textEl) return;
+
+      for (let i = 0; i < 3; i++) {
+        const dot = document.getElementById("coachDot" + i);
+        if (!dot) continue;
+        dot.classList.toggle("done", i < onb.step);
+        dot.classList.toggle("active", i === onb.step);
+      }
+
+      const w = getWorldMode();
+      const pick = (f, wz, m) => (w === "wizard" ? wz : (w === "mochi" ? m : f));
+      const stepsCopy = [
+        `<strong>Step 1 of 3:</strong> Tap an empty square and place a number — or double-click a keypad number to lock Fast-Fill.`,
+        `<strong>Step 2 of 3:</strong> One of your starter ${pick("crops", "reagents", "sweets")} is ready! Click the glowing ${pick("soil tile in your Garden", "bed in your Apothecary", "slot on your Tea Counter")} to ${pick("harvest", "gather", "plate")} it for Gold &amp; a free ${pick("Brew", "Potion", "Drink")}.`,
+        `<strong>Step 3 of 3:</strong> Nice! Try sipping a ${pick("Brew", "Potion", "Drink")} below the keypad anytime, or solve the puzzle to advance to Day 2 and unlock ${pick("Morning Weather & Town Orders", "Astral Forecasts & Guild Orders", "Daily Forecasts & Tea Street Orders")}!`
+      ];
+      textEl.innerHTML = stepsCopy[onb.step] || stepsCopy[2];
+      if (doneBtn) doneBtn.classList.toggle("hidden", onb.step < 2);
+    }
+
+    function advanceOnboarding(nextStep) {
+      if (!state.onboarding || state.onboarding.skipped || state.onboarding.step >= 3) return;
+      if (nextStep > state.onboarding.step) {
+        state.onboarding.step = Math.min(3, nextStep);
+        if (state.onboarding.step >= 3) state.onboarding.revealAll = true;
+        saveState();
+        renderOnboarding();
+      }
+    }
+
+    function completeOnboarding(silent = false) {
+      if (!state.onboarding) state.onboarding = { step: 3, skipped: true, revealAll: true };
+      const wasQuiet = !state.onboarding.revealAll;
+      state.onboarding.step = 3;
+      state.onboarding.skipped = true;
+      state.onboarding.revealAll = true;
+      saveState();
+      renderOnboarding();
+      if (!silent && wasQuiet) {
+        const w = getWorldMode();
+        showToast(w === "wizard"
+          ? "Full Apothecary unlocked — Astral Forecast & Guild Orders are ready!"
+          : (w === "mochi" ? "Full Tea House unlocked — Forecast & Tea Street Orders are ready!" : "Full Farm unlocked — Morning Weather & Town Orders are ready!"));
+      }
+    }
+
+    /* =========================================================================
+       5A. DAILY BOARD, SPOILER-FREE SHARE CARD, STICKER BOOK & TROPHIES
+       ========================================================================= */
+    function getLocalDateKey(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatShortDate(dateKey) {
+      const parts = String(dateKey || getLocalDateKey()).split("-");
+      if (parts.length !== 3) return dateKey;
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const mi = Math.max(0, Math.min(11, Number(parts[1]) - 1));
+      return `${months[mi]} ${Number(parts[2])}`;
+    }
+
+    function isDailyCompletedToday() {
+      return state.daily && state.daily.lastCompleted === getLocalDateKey();
+    }
+
+    function buildDailyShareText(result) {
+      const w = getWorldMode();
+      const r = result || state.daily.lastResult || {
+        dateKey: getLocalDateKey(),
+        elapsedSec: state.puzzle.elapsedSec,
+        mistakes: state.puzzle.mistakes,
+        hintsUsed: state.puzzle.hintsUsed,
+        boxMistakes: state.puzzle.boxMistakes || []
+      };
+      const dateStr = formatShortDate(r.dateKey);
+      const header = w === "wizard"
+        ? `🔮 Potion Grid Daily · ${dateStr}`
+        : (w === "mochi"
+          ? `🍡 Mochi Grid Daily · ${dateStr}`
+          : `🌻 Harvest Grid Daily · ${dateStr}`);
+
+      const perf = r.mistakes === 0
+        ? "✨ Flawless"
+        : `${r.mistakes} mistake${r.mistakes === 1 ? "" : "s"}`;
+      const streakStr = state.daily.streak > 0 ? ` · 🔥 ${state.daily.streak}d` : "";
+
+      const errSet = new Set(r.boxMistakes || []);
+      const cleanEmoji = w === "wizard" ? "✨" : (w === "mochi" ? "🌸" : "🌻");
+      const markEmoji  = w === "wizard" ? "🔮" : (w === "mochi" ? "🍡" : "🌱");
+      let gridLines = "";
+      for (let row = 0; row < 3; row++) {
+        let line = "";
+        for (let col = 0; col < 3; col++) {
+          const b = row * 3 + col;
+          line += errSet.has(b) ? markEmoji : cleanEmoji;
+        }
+        gridLines += line + (row < 2 ? "\n" : "");
+      }
+
+      const playUrl = (window.location.origin && /^https?:\/\//i.test(window.location.origin) && !/localhost|127\.0\.0\.1/i.test(window.location.origin))
+        ? window.location.origin
+        : "https://harvest-grid-tvy52pympq-uw.a.run.app";
+
+      return `${header}\n⏱ ${formatTime(r.elapsedSec || 0)} · ${perf}${streakStr}\n${gridLines}\n${playUrl}`;
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast("Copied daily result card!"),
+          () => fallbackCopy(text)
+        );
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Copied daily result card!");
+      } catch {
+        showToast("Select and copy the card text above!");
+      }
+      ta.remove();
+    }
+
+    function getWorldCollection(world = getWorldMode()) {
+      if (!state.collection) state.collection = { byWorld: { farm: {}, wizard: {}, mochi: {} }, trophies: [], flawlessWins: 0, masterWins: 0 };
+      if (!state.collection.byWorld) state.collection.byWorld = { farm: {}, wizard: {}, mochi: {} };
+      if (!state.collection.byWorld[world]) state.collection.byWorld[world] = {};
+      return state.collection.byWorld[world];
+    }
+
+    function getWorldCollectedCount(world = getWorldMode()) {
+      const map = getWorldCollection(world);
+      return Object.keys(CROPS).filter(cid => (map[cid] || 0) > 0).length;
+    }
+
+    function recordCollectionItem(cropId, count = 1) {
+      const w = getWorldMode();
+      const map = getWorldCollection(w);
+      const isNew = !(map[cropId] > 0);
+      map[cropId] = (map[cropId] || 0) + count;
+      if (isNew) {
+        const label = w === "wizard" ? "Reagent Seal" : (w === "mochi" ? "Wagashi Sticker" : "Album Sticker");
+        showToast(`★ New ${label}: ${wCropName(cropId)}!`);
+      }
+      checkTrophies();
+    }
+
+    function getTrophyDefs() {
+      const w = getWorldMode();
+      const pick = (f, wz, m) => (w === "wizard" ? wz : (w === "mochi" ? m : f));
+      return [
+        {
+          id: "first_win",
+          icon: "★",
+          title: pick("First Harvest Win", "First Ritual Win", "First Sweet Win"),
+          desc: "Complete your first Sudoku puzzle",
+          check: () => state.farm.solved >= 1
+        },
+        {
+          id: "daily_hero",
+          icon: "☀",
+          title: pick("Daily Regular", "Daily Seer", "Daily Guest"),
+          desc: "Complete a Daily Board",
+          check: () => (state.daily?.totalCompleted || 0) >= 1
+        },
+        {
+          id: "flawless_solve",
+          icon: "✦",
+          title: "Spotless Mind",
+          desc: "Solve any board with 0 mistakes",
+          check: () => (state.collection?.flawlessWins || 0) >= 1
+        },
+        {
+          id: "hard_master",
+          icon: "♛",
+          title: pick("Master Logic", "Archmage Logic", "Sensei Logic"),
+          desc: pick("Win a Master puzzle", "Win an Archmage puzzle", "Win a Sensei puzzle"),
+          check: () => (state.collection?.masterWins || 0) >= 1
+        },
+        {
+          id: "best_friend",
+          icon: "♥",
+          title: pick("Beloved Neighbor", "Inner Circle", "Tea Street Star"),
+          desc: pick("Reach 5♥ with any neighbor", "Reach 5♥ with any guild mage", "Reach 5♥ with any regular"),
+          check: () => TOWNSFOLK.some(v => getVillagerHearts(v.id) >= 5)
+        },
+        {
+          id: "season_all",
+          icon: "✿",
+          title: "Four Seasons",
+          desc: "Complete a full year (reach Year 2)",
+          check: () => state.farm.year >= 2
+        },
+        {
+          id: "decor_king",
+          icon: "⛩",
+          title: pick("Grand Tower", "Grand Spire", "Golden Pagoda"),
+          desc: pick("Build the Harvest Tower", "Build the Grand Wizard Spire", "Place the Golden Pagoda"),
+          check: () => state.farm.decor.includes("tower")
+        },
+        {
+          id: "full_collection",
+          icon: "◈",
+          title: pick("Complete Almanac", "Full Compendium", "Master Confectioner"),
+          desc: pick("Collect all 12 seasonal crops", "Collect all 12 seasonal reagents", "Collect all 12 seasonal sweets"),
+          check: () => getWorldCollectedCount("farm") >= 12 || getWorldCollectedCount("wizard") >= 12 || getWorldCollectedCount("mochi") >= 12
+        }
+      ];
+    }
+
+    function checkTrophies() {
+      if (!state.collection) return;
+      if (!Array.isArray(state.collection.trophies)) state.collection.trophies = [];
+      const defs = getTrophyDefs();
+      defs.forEach(t => {
+        if (!state.collection.trophies.includes(t.id) && t.check()) {
+          state.collection.trophies.push(t.id);
+          showToast(`🏆 Trophy Unlocked: ${t.title}!`);
+        }
+      });
+    }
+
+    function openDailyShareModal() {
+      const w = getWorldMode();
+      const titleEl = document.getElementById("dailyShareTitle");
+      if (titleEl) {
+        titleEl.textContent = w === "wizard"
+          ? "Daily Ritual Complete!"
+          : (w === "mochi" ? "Daily Wagashi Complete!" : "Daily Board Complete!");
+      }
+      const streakRow = document.getElementById("dailyStreakRow");
+      if (streakRow) {
+        streakRow.innerHTML = `
+          <span class="daily-streak-pill">🔥 Daily Streak: <strong>${state.daily.streak || 0}</strong></span>
+          <span class="daily-streak-pill">★ Best: <strong>${state.daily.bestStreak || 0}</strong></span>
+          <span class="daily-streak-pill">✓ Total: <strong>${state.daily.totalCompleted || 0}</strong></span>
+        `;
+      }
+      const pre = document.getElementById("dailySharePre");
+      if (pre) pre.textContent = buildDailyShareText(state.daily.lastResult);
+      document.getElementById("dailyShareModal").classList.remove("hidden");
+    }
+
+    function renderCollectionModal() {
+      checkTrophies();
+      const w = getWorldMode();
+      const pick = (f, wz, m) => (w === "wizard" ? wz : (w === "mochi" ? m : f));
+      const colMap = getWorldCollection(w);
+      const totalItems = Object.keys(CROPS).length;
+      const gotItems = getWorldCollectedCount(w);
+      const defs = getTrophyDefs();
+      const unlockedTrophies = state.collection.trophies || [];
+      const gotTrophies = defs.filter(t => unlockedTrophies.includes(t.id)).length;
+
+      const titleEl = document.getElementById("collectionModalTitle");
+      if (titleEl) {
+        titleEl.textContent = pick("Farm Album & Trophies", "Reagent Compendium & Trophies", "Wagashi Sticker Book & Trophies");
+      }
+      const sumBar = document.getElementById("collectionSummaryBar");
+      if (sumBar) {
+        const itemPlural = pick("Crops Collected", "Reagents Collected", "Sweets Collected");
+        sumBar.innerHTML = `
+          <span>★ ${itemPlural}: <strong>${gotItems} / ${totalItems}</strong></span>
+          <span>🔥 Daily Streak: <strong>${state.daily.streak || 0}</strong></span>
+          <span>🏆 Trophies: <strong>${gotTrophies} / ${defs.length}</strong></span>
+        `;
+      }
+
+      const wrap = document.getElementById("collectionGridWrap");
+      if (wrap) {
+        wrap.innerHTML = "";
+        SEASONS.forEach(s => {
+          const head = document.createElement("div");
+          head.className = "collection-season-head";
+          head.innerHTML = `<span style="display:inline-flex;width:14px;height:14px;">${getSeasonIconSVG(s)}</span><span>${SEASON_LABELS[s]}</span>`;
+          wrap.appendChild(head);
+
+          const grid = document.createElement("div");
+          grid.className = "sticker-grid";
+          SEASON_CROPS[s].forEach(cid => {
+            const crop = CROPS[cid];
+            const cnt = colMap[cid] || 0;
+            const unlocked = cnt > 0;
+            const card = document.createElement("div");
+            card.className = "parchment-box sticker-card " + (unlocked ? "unlocked" : "locked");
+            card.innerHTML = `
+              ${unlocked ? `<span class="sticker-count">×${cnt}</span>` : ""}
+              <span class="sticker-sprite">${getSpriteSVG(wCropSprite(cid))}</span>
+              <span class="sticker-name">${unlocked ? wCropName(cid) : "???"}</span>
+              <span class="sticker-meta">${unlocked ? `${crop.days}d · +${wBrewShort(crop.brew)}` : `${SEASON_LABELS[s]} · ${crop.days}d`}</span>
+            `;
+            grid.appendChild(card);
+          });
+          wrap.appendChild(grid);
+        });
+      }
+
+      const tCount = document.getElementById("trophySectionCount");
+      if (tCount) tCount.textContent = `${gotTrophies}/${defs.length} Unlocked`;
+
+      const tGrid = document.getElementById("trophyGrid");
+      if (tGrid) {
+        tGrid.innerHTML = "";
+        defs.forEach(t => {
+          const isUnlocked = unlockedTrophies.includes(t.id);
+          const card = document.createElement("div");
+          card.className = "parchment-box trophy-card " + (isUnlocked ? "unlocked" : "locked");
+          card.innerHTML = `
+            <span class="trophy-badge">${isUnlocked ? t.icon : "?"}</span>
+            <div>
+              <div class="trophy-title">${t.title}</div>
+              <div class="trophy-desc">${t.desc}</div>
+            </div>
+          `;
+          tGrid.appendChild(card);
+        });
+      }
     }
 
     let state = createDefaultState();
@@ -6383,6 +8234,7 @@
       const otherIds = state.town.orders.filter((_, i) => i !== idx).map(o => o.npcId);
       state.town.orders.splice(idx, 1, createOrder(getCalendarSeason(), [...otherIds, order.npcId]));
 
+      checkTrophies();
       AudioEngine.victory();
       saveState();
       renderAll();
@@ -6409,6 +8261,7 @@
         const prevHearts = getVillagerHearts(npcId);
         state.town.hearts[npcId] = Math.min(10, getVillagerHeartPts(npcId) + 1);
         const newHearts = getVillagerHearts(npcId);
+        checkTrophies();
         AudioEngine.pet();
         saveState();
         renderHUD();
@@ -6587,9 +8440,35 @@
     }
 
     let activePhoneTab = "puzzle";
+    let activeRightView = "garden"; // "garden" | "town"
 
     function isPhoneLayout() {
       return window.innerWidth <= 640 || Boolean(state.prefs.phonePreview);
+    }
+
+    function setRightView(view) {
+      activeRightView = view === "town" ? "town" : "garden";
+      const panel = document.getElementById("farmPanel");
+      if (panel) panel.dataset.view = activeRightView;
+      document.querySelectorAll("[data-right-view]").forEach(btn => {
+        const isOn = btn.dataset.rightView === activeRightView;
+        btn.classList.toggle("active", isOn);
+        btn.setAttribute("aria-selected", isOn ? "true" : "false");
+      });
+      if (activeRightView === "town") {
+        renderTownModal();
+      } else if (typeof PetWander !== "undefined") {
+        requestAnimationFrame(() => PetWander.syncPosition());
+      }
+    }
+
+    function openTownView(toggleOnDesktop = false) {
+      AudioEngine.tap();
+      if (isPhoneLayout()) {
+        setPhoneTab("town");
+      } else {
+        setRightView(toggleOnDesktop && activeRightView === "town" ? "garden" : "town");
+      }
     }
 
     function syncPhoneMode() {
@@ -6598,6 +8477,10 @@
       const preview = Boolean(state.prefs.phonePreview) && window.innerWidth > 640;
       root.classList.toggle("phone-mode", phone);
       root.classList.toggle("phone-preview", preview);
+      if (phone) {
+        if (activePhoneTab === "town") setRightView("town");
+        else if (activePhoneTab === "garden") setRightView("garden");
+      }
       root.dataset.tab = activePhoneTab;
 
       const layoutBtn = document.getElementById("mLayoutToggleBtn");
@@ -6615,13 +8498,15 @@
     }
 
     function setPhoneTab(tab) {
-      activePhoneTab = tab === "garden" ? "garden" : "puzzle";
+      activePhoneTab = tab === "town" ? "town" : (tab === "garden" ? "garden" : "puzzle");
       document.getElementById("gameRoot").dataset.tab = activePhoneTab;
       document.querySelectorAll("[data-phone-tab]").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.phoneTab === activePhoneTab);
       });
-      if (activePhoneTab === "garden" && typeof PetWander !== "undefined") {
-        requestAnimationFrame(() => PetWander.syncPosition());
+      if (activePhoneTab === "town") {
+        setRightView("town");
+      } else if (activePhoneTab === "garden") {
+        setRightView("garden");
       }
     }
 
@@ -6629,6 +8514,8 @@
 
     function renderTheme() {
       const season = getDisplayedSeason();
+      const rawWorld = getRawWorldTheme();
+      const minimal = isMinimalTheme();
       const w = getWorldMode();
       const wiz = w === "wizard";
       const mochi = w === "mochi";
@@ -6637,31 +8524,38 @@
       const root = document.getElementById("gameRoot");
       root.dataset.season = season;
       root.dataset.world = w;
-      document.body.style.background = pick("#4e8c45", "#0c1d26", "#bce2a7");
-      document.title = pick(
-        "Harvest Grid — Cozy Farm Sudoku",
-        "Potion Grid — Candlelit Apothecary Sudoku",
-        "Mochi Grid — Wagashi Tea House Sudoku"
-      );
+      root.dataset.minimal = minimal ? "true" : "false";
+      document.body.style.background = minimal ? "#0e0c0a" : pick("#4e8c45", "#0c1d26", "#bce2a7");
+      document.title = minimal
+        ? "Potion Grid — Minimal Apothecary Sudoku"
+        : pick(
+            "Harvest Grid — Cozy Farm Sudoku",
+            "Potion Grid — Candlelit Apothecary Sudoku",
+            "Mochi Grid — Wagashi Tea House Sudoku"
+          );
 
       const label = state.prefs.themeOverride === "auto" ? "Auto" : SEASON_LABELS[season];
       const mTheme = document.getElementById("mThemeVal");
       if (mTheme) mTheme.textContent = label;
 
       const mWorld = document.getElementById("mWorldThemeVal");
-      if (mWorld) mWorld.textContent = pick("Cozy Farm", "Wizard Apothecary", "Mochi Tea House");
+      if (mWorld) mWorld.textContent = minimal ? "Minimal Wizard" : pick("Cozy Farm", "Wizard Apothecary", "Mochi Tea House");
 
       const cFarm = document.getElementById("creatorWorldFarmBtn");
       const cWiz = document.getElementById("creatorWorldWizardBtn");
+      const cMin = document.getElementById("creatorWorldMinimalBtn");
       const cMochi = document.getElementById("creatorWorldMochiBtn");
-      if (cFarm) cFarm.classList.toggle("active", w === "farm");
-      if (cWiz) cWiz.classList.toggle("active", wiz);
-      if (cMochi) cMochi.classList.toggle("active", mochi);
+      if (cFarm) cFarm.classList.toggle("active", rawWorld === "farm");
+      if (cWiz) cWiz.classList.toggle("active", rawWorld === "wizard");
+      if (cMin) cMin.classList.toggle("active", rawWorld === "minimal_wizard");
+      if (cMochi) cMochi.classList.toggle("active", rawWorld === "mochi");
 
-      // Update difficulty labels & World-flavored headings
-      document.querySelectorAll(".diff-btn").forEach(btn => {
-        btn.textContent = wDiffName(btn.dataset.diff);
-      });
+      // Update panel tab & World-flavored headings
+      const ptGarden = document.getElementById("panelTabGardenLabel");
+      const ptTown = document.getElementById("panelTabTownLabel");
+      if (ptGarden) ptGarden.textContent = pick("Garden Plot", "Apothecary", "Tea House");
+      if (ptTown) ptTown.textContent = pick("Town Square", "Wizard's Guild", "Tea Street");
+
       const openWardrobe = document.getElementById("openWardrobeBtn");
       if (openWardrobe) openWardrobe.title = pick("Customize your farmer & farm", "Customize your wizard & tower", "Customize your chef & tea house");
       const townBtn = document.getElementById("townBtn");
@@ -6722,6 +8616,21 @@
       const nStrip = document.getElementById("farmNoticeStrip");
       if (nStrip) nStrip.title = pick("Open Town Square orders & friendships", "Open Wizard's Guild orders & friendships", "Open Tea Street orders & friendships");
 
+      const colBtnLbl = document.getElementById("collectionBtnLabel");
+      if (colBtnLbl) colBtnLbl.textContent = pick("Album", "Seals", "Stickers");
+      const colBtn = document.getElementById("collectionBtn");
+      if (colBtn) colBtn.title = pick("Open Farm Album & Trophies", "Open Reagent Compendium & Trophies", "Open Wagashi Sticker Book & Trophies");
+      const mColLbl = document.getElementById("mCollectionLabel");
+      if (mColLbl) mColLbl.textContent = pick("Album & Trophies", "Compendium & Trophies", "Sticker Book & Trophies");
+      const dBtn = document.getElementById("dailyBtn");
+      if (dBtn) {
+        dBtn.title = pick(
+          "Play today's seeded Daily Harvest Board for bonus Gold & streak!",
+          "Play today's seeded Daily Ritual Board for bonus Gold & streak!",
+          "Play today's seeded Daily Wagashi Board for bonus Gold & streak!"
+        );
+      }
+
       // Mobile bottom tab labels
       const tp = document.getElementById("tabPuzzleLabel");
       const tg = document.getElementById("tabGardenLabel");
@@ -6756,9 +8665,9 @@
       const helpKb = document.getElementById("helpKeyboardLine");
       if (helpKb) {
         helpKb.innerHTML = pick(
-          "<strong>Keyboard:</strong> Arrow keys / WASD to move, <code>1-9</code> to place, <code>N</code> for pencil notes, <code>V</code> to toggle Numbers / Farm Icons, <code>H</code> for Hint, <code>U</code> or <code>Ctrl+Z</code> to Undo, <code>Backspace</code> to erase.",
-          "<strong>Keyboard:</strong> Arrow keys / WASD to move, <code>1-9</code> to place, <code>N</code> for pencil notes, <code>V</code> to toggle Numbers / Magic Icons, <code>H</code> for Hint, <code>U</code> or <code>Ctrl+Z</code> to Undo, <code>Backspace</code> to erase.",
-          "<strong>Keyboard:</strong> Arrow keys / WASD to move, <code>1-9</code> to place, <code>N</code> for pencil notes, <code>V</code> to toggle Numbers / Mochi Icons, <code>H</code> for Hint, <code>U</code> or <code>Ctrl+Z</code> to Undo, <code>Backspace</code> to erase."
+          "<strong>Controls:</strong> Arrow keys / WASD to move, <code>1-9</code> to place, <code>N</code> for pencil notes, <code>V</code> for Numbers / Farm Icons, <code>H</code> for Smart Hint, <code>P</code> to Pause, <code>U</code> or <code>Ctrl+Z</code> to Undo, <code>Backspace</code> to erase. <strong>Fast-Fill:</strong> Double-click any keypad number (or tap it when a given is selected) to lock it, then tap empty cells to fill rapidly.",
+          "<strong>Controls:</strong> Arrow keys / WASD to move, <code>1-9</code> to place, <code>N</code> for pencil notes, <code>V</code> for Numbers / Magic Icons, <code>H</code> for Smart Hint, <code>P</code> to Pause, <code>U</code> or <code>Ctrl+Z</code> to Undo, <code>Backspace</code> to erase. <strong>Fast-Fill:</strong> Double-click any keypad number (or tap it when a given is selected) to lock it, then tap empty cells to fill rapidly.",
+          "<strong>Controls:</strong> Arrow keys / WASD to move, <code>1-9</code> to place, <code>N</code> for pencil notes, <code>V</code> for Numbers / Mochi Icons, <code>H</code> for Smart Hint, <code>P</code> to Pause, <code>U</code> or <code>Ctrl+Z</code> to Undo, <code>Backspace</code> to erase. <strong>Fast-Fill:</strong> Double-click any keypad number (or tap it when a given is selected) to lock it, then tap empty cells to fill rapidly."
         );
       }
       const helpLoop = document.getElementById("helpLoopLine");
@@ -6877,21 +8786,42 @@
 
       const sfxTxt = state.prefs.sfx ? "On" : "Off";
       const musicTxt = state.prefs.music ? "On" : "Off";
+      const autoCheckTxt = state.prefs.autoCheck !== false ? "On" : "Off";
       const mSfx = document.getElementById("mSfxVal");
       const mMusic = document.getElementById("mMusicVal");
+      const mAutoCheck = document.getElementById("mAutoCheckVal");
       if (mSfx) mSfx.textContent = sfxTxt;
       if (mMusic) mMusic.textContent = musicTxt;
+      if (mAutoCheck) mAutoCheck.textContent = autoCheckTxt;
       const titleSprite = wiz ? "wiz_cauldron" : (mochi ? "mochi_sakura" : "stage_bud");
       document.getElementById("farmTitleIcon").innerHTML = `<span style="display:inline-flex;width:18px;height:18px;">${getSpriteSVG(titleSprite)}</span>`;
     }
 
+    let puzzlePaused = false;
+    let lockedDigit = 0; // 0 = Cell-First, 1..9 = Digit-First Fast-Fill lock
+
+    function setPuzzlePaused(paused) {
+      puzzlePaused = Boolean(paused) && !state.puzzle.won;
+      const veil = document.getElementById("boardPauseOverlay");
+      const glyph = document.getElementById("timerPauseGlyph");
+      if (veil) veil.classList.toggle("hidden", !puzzlePaused);
+      if (glyph) glyph.textContent = puzzlePaused ? "▶" : "⏸";
+    }
+
+    function setLockedDigit(d) {
+      lockedDigit = (d >= 1 && d <= 9 && lockedDigit !== d) ? d : 0;
+      renderBoard();
+      renderKeypad();
+    }
+
     function getConflicts(entries) {
       const bad = new Set();
+      const autoCheck = state.prefs.autoCheck !== false;
       for (let i = 0; i < 81; i++) {
         const v = entries[i];
         if (!v) continue;
-        // Flag wrong entry vs solution or duplicate peer
-        if (v !== state.puzzle.solution[i]) bad.add(i);
+        // Flag wrong entry vs solution (when Auto-Check is On) and always flag duplicate peers
+        if (autoCheck && v !== state.puzzle.solution[i]) bad.add(i);
         const r = Math.floor(i / 9), c = i % 9, br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3;
         for (let k = 0; k < 9; k++) {
           const ri = r * 9 + k;
@@ -6914,6 +8844,7 @@
       const selC = selectedCell % 9;
       const selB = SudokuEngine.boxIdx(selR, selC);
       const selVal = entries[selectedCell];
+      const highlightVal = lockedDigit || selVal;
       const conflicts = getConflicts(entries);
       const iconMode = state.prefs.tileMode === "icons";
 
@@ -6937,9 +8868,19 @@
               btn.dataset.r = r;
               btn.dataset.c = c;
               btn.addEventListener("click", () => {
+                if (puzzlePaused) setPuzzlePaused(false);
                 selectedCell = idx;
+                const val = state.puzzle.entries[idx];
+                if (lockedDigit && !state.puzzle.won && state.puzzle.givens[idx] === 0 && (val === 0 || val === lockedDigit || state.prefs.notesMode)) {
+                  handleDigitInput(lockedDigit);
+                  return;
+                }
+                if (val && clearPeerNotes(idx, val) > 0) {
+                  saveState();
+                }
                 AudioEngine.tap();
                 renderBoard();
+                renderKeypad();
               });
               boxEl.appendChild(btn);
               boardCells[idx] = btn;
@@ -6958,7 +8899,7 @@
         cell.classList.toggle("given", isGiven);
         cell.classList.toggle("selected", i === selectedCell);
         cell.classList.toggle("peer", i !== selectedCell && (r === selR || c === selC || b === selB));
-        cell.classList.toggle("same-val", selVal !== 0 && val === selVal && i !== selectedCell);
+        cell.classList.toggle("same-val", highlightVal !== 0 && val === highlightVal && i !== selectedCell);
         cell.classList.toggle("conflict", conflicts.has(i));
 
         if (val !== 0) {
@@ -6972,7 +8913,7 @@
           let html = '<span class="notes-grid">';
           for (let d = 1; d <= 9; d++) {
             const has = notes[i].includes(d);
-            const isMatch = selVal !== 0 && d === selVal;
+            const isMatch = highlightVal !== 0 && d === highlightVal;
             if (!has) {
               html += '<span class="note-slot"></span>';
             } else if (iconMode) {
@@ -6990,10 +8931,32 @@
         }
       }
 
-      // Difficulty buttons & toolbar states
-      document.querySelectorAll(".diff-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.diff === state.puzzle.difficulty);
-      });
+      // Read-only difficulty badge, Daily button & toolbar states
+      const isDailyActive = Boolean(state.puzzle.isDaily);
+      const doneToday = isDailyCompletedToday();
+      const diffPill = document.getElementById("puzzleDiffPill");
+      if (diffPill) {
+        if (isDailyActive) {
+          const shortDay = formatShortDate(state.puzzle.dailyDate || getLocalDateKey());
+          diffPill.innerHTML = `★ Daily <span class="diff-clues">· ${shortDay}</span>`;
+        } else {
+          const dCfg = DIFFICULTIES[state.puzzle.difficulty] || DIFFICULTIES.farmer;
+          diffPill.innerHTML = `${wDiffName(state.puzzle.difficulty)} <span class="diff-clues">· ${dCfg.clues} clues</span>`;
+        }
+      }
+      const dailyBtn = document.getElementById("dailyBtn");
+      if (dailyBtn) {
+        dailyBtn.classList.toggle("playing", isDailyActive);
+        dailyBtn.classList.toggle("done", !isDailyActive && doneToday);
+        const shortDay = formatShortDate(getLocalDateKey());
+        if (isDailyActive) {
+          dailyBtn.textContent = `★ Daily · ${shortDay}`;
+        } else if (doneToday) {
+          dailyBtn.textContent = state.daily.streak > 1 ? `Daily ✓ 🔥${state.daily.streak}` : "Daily ✓";
+        } else {
+          dailyBtn.textContent = "★ Daily";
+        }
+      }
       document.getElementById("mistakesText").textContent = String(state.puzzle.mistakes);
       document.getElementById("timerText").textContent = formatTime(state.puzzle.elapsedSec);
 
@@ -7017,10 +8980,15 @@
     function renderKeypad() {
       const pad = document.getElementById("keypad");
       const counts = Array(10).fill(0);
+      const autoCheck = state.prefs.autoCheck !== false;
       for (let i = 0; i < 81; i++) {
         const v = state.puzzle.entries[i];
-        if (v && v === state.puzzle.solution[i]) counts[v]++;
+        if (v && (!autoCheck || v === state.puzzle.solution[i])) counts[v]++;
       }
+      if (lockedDigit && counts[lockedDigit] >= 9) {
+        lockedDigit = 0;
+      }
+      const highlightVal = lockedDigit || state.puzzle.entries[selectedCell];
       const iconMode = state.prefs.tileMode === "icons";
       pad.innerHTML = "";
 
@@ -7028,8 +8996,13 @@
         const rem = Math.max(0, 9 - counts[d]);
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "pixel-btn key-btn" + (rem === 0 ? " completed" : "");
-        btn.title = `${d} — ${wTileIconName(d)} (${rem} left)`;
+        const isLocked = lockedDigit === d;
+        const isActive = !isLocked && highlightVal === d;
+        btn.className = "pixel-btn key-btn"
+          + (rem === 0 ? " completed" : "")
+          + (isActive ? " active-digit" : "")
+          + (isLocked ? " locked" : "");
+        btn.title = `${d} — ${wTileIconName(d)} (${rem} left) · Double-click to ${isLocked ? "unlock" : "lock fast-fill"}`;
         if (iconMode) {
           btn.innerHTML = `
             <span class="key-rem">${rem === 0 ? "★" : rem}</span>
@@ -7042,7 +9015,25 @@
             <span>${d}</span>
           `;
         }
-        btn.addEventListener("click", () => handleDigitInput(d));
+        btn.addEventListener("click", () => {
+          if (puzzlePaused) setPuzzlePaused(false);
+          if (lockedDigit === d) {
+            AudioEngine.tap();
+            setLockedDigit(0);
+            return;
+          }
+          if (lockedDigit !== 0 || state.puzzle.givens[selectedCell] !== 0) {
+            AudioEngine.tap();
+            setLockedDigit(d);
+            return;
+          }
+          handleDigitInput(d);
+        });
+        btn.addEventListener("dblclick", (e) => {
+          e.preventDefault();
+          AudioEngine.tap();
+          setLockedDigit(d);
+        });
         pad.appendChild(btn);
       }
     }
@@ -7098,19 +9089,80 @@
       document.getElementById("farmFarmer").innerHTML = renderFarmerSVG(state.farmer);
       document.getElementById("farmPetInner").innerHTML = renderPetSVG(state.farmer.pet);
 
-      // Owned Decor / Arcane Curios / Tea House Charms shelf
-      const decorShelf = document.getElementById("decorShelf");
-      decorShelf.innerHTML = "";
-      state.farm.decor.forEach(id => {
-        const rawItem = DECOR_ITEMS.find(d => d.id === id);
-        if (!rawItem) return;
-        const item = wDecor(rawItem);
-        const wrap = document.createElement("div");
-        wrap.className = "decor-item" + (id === "lantern" || id === "tower" || wiz || (mochi && id === "scarecrow") ? " glow" : "");
-        wrap.title = `${item.name} — ${item.desc}`;
-        wrap.innerHTML = getSpriteSVG(item.sprite);
-        decorShelf.appendChild(wrap);
-      });
+      // Owned Decor / Arcane Curios / Tea House Charms (draggable on #farmStage)
+      const DEFAULT_DECOR_POS = {
+        scarecrow:  { x: 84, y: 4 },
+        lantern:    { x: 69, y: 4 },
+        terrarium:  { x: 3,  y: 52 },
+        sprite_hut: { x: 85, y: 52 },
+        tower:      { x: 54, y: 3 }
+      };
+      const farmStage = document.getElementById("farmStage");
+      const decorLayer = document.getElementById("decorLayer");
+      if (decorLayer) {
+        decorLayer.innerHTML = "";
+        if (!state.farm.decorPos || typeof state.farm.decorPos !== "object") state.farm.decorPos = {};
+        state.farm.decor.forEach((id, idx) => {
+          const rawItem = DECOR_ITEMS.find(d => d.id === id);
+          if (!rawItem) return;
+          const item = wDecor(rawItem);
+          const pos = state.farm.decorPos[id] || DEFAULT_DECOR_POS[id] || { x: Math.min(84, 52 + idx * 12), y: 4 };
+          const wrap = document.createElement("div");
+          wrap.className = "decor-item" + (id === "lantern" || id === "tower" || wiz || (mochi && id === "scarecrow") ? " glow" : "");
+          wrap.dataset.decorId = id;
+          wrap.title = `${item.name} — ${item.desc} (Drag to reposition)`;
+          wrap.style.left = `${pos.x}%`;
+          wrap.style.top = `${pos.y}%`;
+          wrap.innerHTML = getSpriteSVG(item.sprite);
+
+          // Pointer drag (mouse + touch)
+          wrap.addEventListener("pointerdown", (e) => {
+            if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+            e.preventDefault();
+            e.stopPropagation();
+            const stageRect = farmStage.getBoundingClientRect();
+            const itemRect = wrap.getBoundingClientRect();
+            if (stageRect.width < 20 || stageRect.height < 20) return;
+            const offsetX = e.clientX - itemRect.left;
+            const offsetY = e.clientY - itemRect.top;
+            let moved = false;
+            let lastX = pos.x;
+            let lastY = pos.y;
+            wrap.classList.add("dragging");
+            if (wrap.setPointerCapture) {
+              try { wrap.setPointerCapture(e.pointerId); } catch (_) {}
+            }
+            const onMove = (mv) => {
+              const sr = farmStage.getBoundingClientRect();
+              const maxLeft = Math.max(0, sr.width - wrap.offsetWidth);
+              const maxTop = Math.max(0, sr.height - wrap.offsetHeight);
+              const px = Math.max(0, Math.min(maxLeft, mv.clientX - sr.left - offsetX));
+              const py = Math.max(0, Math.min(maxTop, mv.clientY - sr.top - offsetY));
+              lastX = Math.round((px / sr.width) * 1000) / 10;
+              lastY = Math.round((py / sr.height) * 1000) / 10;
+              wrap.style.left = `${lastX}%`;
+              wrap.style.top = `${lastY}%`;
+              moved = true;
+            };
+            const onEnd = () => {
+              wrap.classList.remove("dragging");
+              wrap.removeEventListener("pointermove", onMove);
+              wrap.removeEventListener("pointerup", onEnd);
+              wrap.removeEventListener("pointercancel", onEnd);
+              if (moved) {
+                state.farm.decorPos[id] = { x: lastX, y: lastY };
+                AudioEngine.tap();
+                saveState();
+              }
+            };
+            wrap.addEventListener("pointermove", onMove);
+            wrap.addEventListener("pointerup", onEnd);
+            wrap.addEventListener("pointercancel", onEnd);
+          });
+
+          decorLayer.appendChild(wrap);
+        });
+      }
 
       // 3x3 Garden / Conservatory / Bamboo Counter Plots
       const garden = document.getElementById("gardenGrid");
@@ -7208,18 +9260,28 @@
         seedCards.appendChild(card);
       });
 
-      // Compact Stats Footer
+      // Compact Stats Footer & Sticker Book count
       document.getElementById("statSolved").textContent = String(state.farm.solved);
       document.getElementById("statHarvested").textContent = String(state.farm.harvested);
       document.getElementById("statStreak").textContent = String(state.farm.streak);
+      const colStr = `${getWorldCollectedCount(w)}/12`;
+      const statCol = document.getElementById("statCollected");
+      if (statCol) statCol.textContent = colStr;
+      const mColVal = document.getElementById("mCollectionVal");
+      if (mColVal) mColVal.textContent = colStr;
 
       // Town Square / Wizard's Guild / Tea Street badges & Active Orders Strip
       const readyOrders = getReadyOrderCount();
       const hudTownBadge = document.getElementById("hudTownBadge");
+      const panelTownBadge = document.getElementById("panelTownBadge");
       const phoneTownBadge = document.getElementById("phoneTownBadge");
       if (hudTownBadge) {
         hudTownBadge.textContent = String(readyOrders);
         hudTownBadge.classList.toggle("hidden", readyOrders === 0);
+      }
+      if (panelTownBadge) {
+        panelTownBadge.textContent = String(readyOrders);
+        panelTownBadge.classList.toggle("hidden", readyOrders === 0);
       }
       if (phoneTownBadge) {
         phoneTownBadge.textContent = `${readyOrders}!`;
@@ -7252,6 +9314,8 @@
       renderKeypad();
       renderBrews();
       renderFarm();
+      renderOnboarding();
+      if (activeRightView === "town") renderTownModal();
     }
 
     /* =========================================================================
@@ -7266,17 +9330,35 @@
     }
 
     function clearPeerNotes(pos, digit) {
+      if (!digit) return 0;
       const r = Math.floor(pos / 9), c = pos % 9, br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3;
+      let removed = 0;
       for (let k = 0; k < 9; k++) {
         const targets = [r * 9 + k, k * 9 + c, (br + Math.floor(k / 3)) * 9 + (bc + (k % 3))];
         for (const t of targets) {
           const arr = state.puzzle.notes[t];
           if (arr && arr.length) {
             const idx = arr.indexOf(digit);
-            if (idx !== -1) arr.splice(idx, 1);
+            if (idx !== -1) {
+              arr.splice(idx, 1);
+              removed++;
+            }
           }
         }
       }
+      return removed;
+    }
+
+    function isDigitObviatedInPeers(pos, digit) {
+      if (!digit) return false;
+      const r = Math.floor(pos / 9), c = pos % 9, br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3;
+      for (let k = 0; k < 9; k++) {
+        const targets = [r * 9 + k, k * 9 + c, (br + Math.floor(k / 3)) * 9 + (bc + (k % 3))];
+        for (const t of targets) {
+          if (t !== pos && state.puzzle.entries[t] === digit) return true;
+        }
+      }
+      return false;
     }
 
     function checkCompletedBoxes() {
@@ -7326,56 +9408,131 @@
           triggerFarmerCheer(boxGold > 0 ? `+${boxGold}g!` : "Nice 3x3!");
         }
       }
+
+      // Gentle completion shimmer for newly finished Rows & Columns
+      if (!Array.isArray(state.puzzle.completedRows)) state.puzzle.completedRows = [];
+      if (!Array.isArray(state.puzzle.completedCols)) state.puzzle.completedCols = [];
+      for (let r = 0; r < 9; r++) {
+        if (state.puzzle.completedRows.includes(r)) continue;
+        let ok = true;
+        for (let c = 0; c < 9; c++) {
+          if (state.puzzle.entries[r * 9 + c] !== state.puzzle.solution[r * 9 + c]) { ok = false; break; }
+        }
+        if (ok) {
+          state.puzzle.completedRows.push(r);
+          for (let c = 0; c < 9; c++) {
+            const cell = boardCells[r * 9 + c];
+            if (cell) { cell.classList.remove("box-flash"); void cell.offsetWidth; cell.classList.add("box-flash"); }
+          }
+        }
+      }
+      for (let c = 0; c < 9; c++) {
+        if (state.puzzle.completedCols.includes(c)) continue;
+        let ok = true;
+        for (let r = 0; r < 9; r++) {
+          if (state.puzzle.entries[r * 9 + c] !== state.puzzle.solution[r * 9 + c]) { ok = false; break; }
+        }
+        if (ok) {
+          state.puzzle.completedCols.push(c);
+          for (let r = 0; r < 9; r++) {
+            const cell = boardCells[r * 9 + c];
+            if (cell) { cell.classList.remove("box-flash"); void cell.offsetWidth; cell.classList.add("box-flash"); }
+          }
+        }
+      }
     }
 
     function checkPuzzleVictory() {
       if (state.puzzle.won) return;
+      let allFilled = true;
+      let allCorrect = true;
       for (let i = 0; i < 81; i++) {
-        if (state.puzzle.entries[i] !== state.puzzle.solution[i]) return;
+        if (state.puzzle.entries[i] === 0) allFilled = false;
+        if (state.puzzle.entries[i] !== state.puzzle.solution[i]) allCorrect = false;
+      }
+      if (!allCorrect) {
+        if (allFilled && state.prefs.autoCheck === false) {
+          showToast("Board is full, but a few tiles don't match yet — check for conflicts or toggle Auto-Check in Settings!");
+        }
+        return;
       }
       state.puzzle.won = true;
+      setPuzzlePaused(false);
+      lockedDigit = 0;
+      if (state.onboarding && !state.onboarding.revealAll) completeOnboarding(true);
       AudioEngine.victory();
 
+      const isDaily = Boolean(state.puzzle.isDaily);
+      const todayKey = state.puzzle.dailyDate || getLocalDateKey();
+      const wasDoneToday = isDaily && state.daily.lastCompleted === todayKey;
+
       const diff = DIFFICULTIES[state.puzzle.difficulty] || DIFFICULTIES.farmer;
-      const baseGold = diff.reward;
+      const baseGold = (isDaily && wasDoneToday) ? 0 : diff.reward;
+      const dailyBonusGold = (isDaily && !wasDoneToday) ? 40 : 0;
       const isFlawless = state.puzzle.mistakes === 0;
-      const flawlessBase = isFlawless ? 25 : 0;
-      const misoFlawless = (isFlawless && hasVillagerPerk("miso", 2)) ? 15 : 0;
+      const flawlessBase = (isFlawless && !(isDaily && wasDoneToday)) ? 25 : 0;
+      const misoFlawless = (isFlawless && !(isDaily && wasDoneToday) && hasVillagerPerk("miso", 2)) ? 15 : 0;
       const flawlessBonus = flawlessBase + misoFlawless;
 
       let friendBonus = 0;
-      if (hasVillagerPerk("bram", 2) && (state.puzzle.difficulty === "sprout" || state.puzzle.difficulty === "farmer")) {
-        friendBonus += 15;
-      }
-      if (hasVillagerPerk("pip", 2) && (state.puzzle.difficulty === "artisan" || state.puzzle.difficulty === "master")) {
-        friendBonus += 20;
+      if (!(isDaily && wasDoneToday)) {
+        if (hasVillagerPerk("bram", 2) && (state.puzzle.difficulty === "sprout" || state.puzzle.difficulty === "farmer")) {
+          friendBonus += 15;
+        }
+        if (hasVillagerPerk("pip", 2) && (state.puzzle.difficulty === "artisan" || state.puzzle.difficulty === "master")) {
+          friendBonus += 20;
+        }
       }
 
       const plantedCount = state.farm.plots.filter(Boolean).length;
-      const rainyBonus = (state.farm.weather === "rainy" && hasVillagerPerk("flora", 4)) ? plantedCount * 15 : 0;
-      const rainyGrowth = (state.farm.weather === "rainy" && isFlawless);
+      const rainyBonus = (!(isDaily && wasDoneToday) && state.farm.weather === "rainy" && hasVillagerPerk("flora", 4)) ? plantedCount * 15 : 0;
+      const rainyGrowth = (!(isDaily && wasDoneToday) && state.farm.weather === "rainy" && isFlawless);
 
       const hasTower = state.farm.decor.includes("tower");
-      const towerBonus = hasTower ? Math.round((baseGold + flawlessBonus) * 0.25) : 0;
+      const towerBonus = (hasTower && !(isDaily && wasDoneToday)) ? Math.round((baseGold + flawlessBonus) * 0.25) : 0;
       let autoHarvestGold = 0;
       let autoHarvestCount = 0;
 
-      // Record puzzle progress for active Town Harvest Orders
-      recordPuzzleForOrders(state.puzzle.difficulty);
+      // Record Daily streak & result on first completion today
+      let dailyBonusDrink = false;
+      if (isDaily) {
+        const resultObj = {
+          dateKey: todayKey,
+          elapsedSec: state.puzzle.elapsedSec,
+          mistakes: state.puzzle.mistakes,
+          hintsUsed: state.puzzle.hintsUsed,
+          boxMistakes: Array.isArray(state.puzzle.boxMistakes) ? state.puzzle.boxMistakes.slice() : []
+        };
+        if (!wasDoneToday) {
+          const yesterdayKey = getLocalDateKey(-1);
+          state.daily.streak = state.daily.lastCompleted === yesterdayKey ? (state.daily.streak || 0) + 1 : 1;
+          state.daily.bestStreak = Math.max(state.daily.bestStreak || 0, state.daily.streak);
+          state.daily.totalCompleted = (state.daily.totalCompleted || 0) + 1;
+          state.daily.lastCompleted = todayKey;
+          state.daily.lastResult = resultObj;
+          dailyBonusDrink = grantBrew("coffee", 1);
+        }
+      }
 
-      // Advance Day & grow crops (+2 stages on Rainy Day flawless solve!)
-      state.farm.solved++;
-      state.farm.streak++;
-      const growthStep = rainyGrowth ? 2 : 1;
-      state.farm.plots.forEach(plot => {
-        if (plot) plot.age += growthStep;
-      });
+      // Record puzzle progress & trophy stats
+      if (!(isDaily && wasDoneToday)) {
+        recordPuzzleForOrders(state.puzzle.difficulty);
+        state.farm.solved++;
+        state.farm.streak++;
+        if (isFlawless) state.collection.flawlessWins = (state.collection.flawlessWins || 0) + 1;
+        if (state.puzzle.difficulty === "master") state.collection.masterWins = (state.collection.masterWins || 0) + 1;
+
+        const growthStep = rainyGrowth ? 2 : 1;
+        state.farm.plots.forEach(plot => {
+          if (plot) plot.age += growthStep;
+        });
+      }
 
       // Miso 4♥ perk: +1 Tea Shield / Aegis Tonic / Yuzu Cup every 2 solves
       const w = getWorldMode();
       const pick = (farmVal, wizVal, mochiVal) => (w === "wizard" ? wizVal : (w === "mochi" ? mochiVal : farmVal));
       let bonusBrewMsg = "";
-      if (hasVillagerPerk("miso", 4) && state.farm.solved % 2 === 0) {
+      if (!(isDaily && wasDoneToday) && hasVillagerPerk("miso", 4) && state.farm.solved % 2 === 0) {
         if (grantBrew("tea", 1)) {
           bonusBrewMsg = pick(
             "Miso brewed you +1 Tea Shield!",
@@ -7387,60 +9544,67 @@
 
       const prevSeason = getCalendarSeason();
       let seasonChanged = false;
-      state.farm.day++;
-      if (state.farm.day > DAYS_PER_SEASON) {
-        state.farm.day = 1;
-        state.farm.seasonIdx = (state.farm.seasonIdx + 1) % 4;
-        if (state.farm.seasonIdx === 0) state.farm.year++;
-        seasonChanged = true;
+      if (!(isDaily && wasDoneToday)) {
+        state.farm.day++;
+        if (state.farm.day > DAYS_PER_SEASON) {
+          state.farm.day = 1;
+          state.farm.seasonIdx = (state.farm.seasonIdx + 1) % 4;
+          if (state.farm.seasonIdx === 0) state.farm.year++;
+          seasonChanged = true;
 
-        // Auto-harvest mature crops and gently refund young out-of-season crops
-        state.farm.plots = state.farm.plots.map(plot => {
-          if (!plot) return null;
-          const crop = CROPS[plot.cropId];
-          if (plot.age >= crop.days) {
-            autoHarvestGold += getCropSellValue(crop);
-            autoHarvestCount++;
-            state.farm.harvested++;
-            grantBrew(crop.brew, 1);
-            recordCropForOrders(crop.id, 1);
-          } else {
-            autoHarvestGold += crop.cost; // Kind refund
+          // Auto-harvest mature crops and gently refund young out-of-season crops
+          state.farm.plots = state.farm.plots.map(plot => {
+            if (!plot) return null;
+            const crop = CROPS[plot.cropId];
+            if (plot.age >= crop.days) {
+              autoHarvestGold += getCropSellValue(crop);
+              autoHarvestCount++;
+              state.farm.harvested++;
+              grantBrew(crop.brew, 1);
+              recordCropForOrders(crop.id, 1);
+              recordCollectionItem(crop.id, 1);
+            } else {
+              autoHarvestGold += crop.cost; // Kind refund
+            }
+            return null;
+          });
+
+          // Pip 5♥ perk: +1 Clarity Brew / Mind Draught / Sencha Zen every new season
+          if (hasVillagerPerk("pip", 5)) {
+            grantBrew("clarity", 1);
           }
-          return null;
-        });
-
-        // Pip 5♥ perk: +1 Clarity Brew / Mind Draught / Sencha Zen every new season
-        if (hasVillagerPerk("pip", 5)) {
-          grantBrew("clarity", 1);
         }
+
+        // Roll tomorrow's weather & reset daily chats
+        state.farm.weather = rollNextWeather(state.farm.weather);
+        state.town.chattedToday = {};
+        ensureTownOrders(seasonChanged);
       }
 
-      // Roll tomorrow's weather & reset daily chats
-      state.farm.weather = rollNextWeather(state.farm.weather);
-      state.town.chattedToday = {};
-      ensureTownOrders(seasonChanged);
-
-      const totalGold = baseGold + flawlessBonus + friendBonus + rainyBonus + towerBonus + autoHarvestGold;
+      const totalGold = baseGold + dailyBonusGold + flawlessBonus + friendBonus + rainyBonus + towerBonus + autoHarvestGold;
       state.farm.gold += totalGold;
+      checkTrophies();
       saveState();
       renderAll();
-      triggerFarmerCheer(`+${totalGold}g!`);
+      triggerFarmerCheer(totalGold > 0 ? `+${totalGold}g!` : "Daily Replay ★");
 
       // Populate Victory / End-of-Day Modal
       const newSeason = getCalendarSeason();
       const nextWeather = wWeather(state.farm.weather);
       const diffTitle = wDiffName(state.puzzle.difficulty);
-      document.getElementById("victoryTitle").textContent = seasonChanged
-        ? `Welcome to ${SEASON_LABELS[newSeason]}!`
-        : `${diffTitle} ${pick("Puzzle", "Ritual", "Puzzle")} Solved!`;
+      document.getElementById("victoryTitle").textContent = isDaily
+        ? pick("Daily Harvest Complete!", "Daily Ritual Complete!", "Daily Wagashi Complete!")
+        : (seasonChanged
+          ? `Welcome to ${SEASON_LABELS[newSeason]}!`
+          : `${diffTitle} ${pick("Puzzle", "Ritual", "Puzzle")} Solved!`);
 
-      document.getElementById("victorySummaryText").textContent =
-        `Finished in ${formatTime(state.puzzle.elapsedSec)} with ${state.puzzle.mistakes} mistake${state.puzzle.mistakes === 1 ? "" : "s"}. Tomorrow's forecast: ${nextWeather.name} (${nextWeather.bonus}).`;
+      document.getElementById("victorySummaryText").textContent = (isDaily && wasDoneToday)
+        ? `Daily replay finished in ${formatTime(state.puzzle.elapsedSec)} with ${state.puzzle.mistakes} mistake${state.puzzle.mistakes === 1 ? "" : "s"}!`
+        : `Finished in ${formatTime(state.puzzle.elapsedSec)} with ${state.puzzle.mistakes} mistake${state.puzzle.mistakes === 1 ? "" : "s"}. Tomorrow's forecast: ${nextWeather.name} (${nextWeather.bonus}).`;
 
       const quoteEl = document.getElementById("victoryFavorite");
       const fav = (state.farmer.favThing || pick("Warm Bread", "Candlelight", "Matcha Parfait")).trim();
-      if (state.farm.solved === 1 || state.farm.solved % 3 === 0 || state.puzzle.difficulty === "master") {
+      if (!isDaily && (state.farm.solved === 1 || state.farm.solved % 3 === 0 || state.puzzle.difficulty === "master")) {
         quoteEl.style.display = "block";
         quoteEl.textContent = pick(
           `★ A cozy victory — makes you smile and think of ${fav}!`,
@@ -7451,25 +9615,44 @@
         quoteEl.style.display = "none";
       }
 
-      let ledgerHtml = `
-        <div class="shipping-row"><span>${diffTitle} Puzzle Reward</span><span>+${baseGold}g</span></div>
-      `;
-      if (flawlessBonus) ledgerHtml += `<div class="shipping-row"><span>${pick("Flawless Harvest Bonus", "Flawless Spell Bonus", "Flawless Craft Bonus")}</span><span>+${flawlessBonus}g</span></div>`;
-      if (friendBonus) ledgerHtml += `<div class="shipping-row"><span>${pick("Town Friendship Bonus", "Guild Friendship Bonus", "Tea Street Friendship Bonus")}</span><span>+${friendBonus}g</span></div>`;
-      if (rainyBonus) ledgerHtml += `<div class="shipping-row"><span>${pick("Flora's Rainy Blessing", "Flora's Starfall Blessing", "Flora's Misty Bloom")}</span><span>+${rainyBonus}g</span></div>`;
-      if (rainyGrowth && plantedCount > 0) ledgerHtml += `<div class="shipping-row"><span>${pick("Rainy Day Super-Growth", "Starfall Super-Growth", "Misty Rain Fast-Steam")}</span><span>+1 Extra Day!</span></div>`;
-      if (towerBonus) ledgerHtml += `<div class="shipping-row"><span>${pick("Harvest Tower Bonus (+25%)", "Grand Wizard Spire (+25%)", "Golden Pagoda Bonus (+25%)")}</span><span>+${towerBonus}g</span></div>`;
-      if (seasonChanged && autoHarvestGold > 0) {
-        ledgerHtml += `<div class="shipping-row"><span>${SEASON_LABELS[prevSeason]} ${pick("Auto-Harvest", "Auto-Gather", "Auto-Plate")} (${autoHarvestCount} ${pick("crops", "reagents", "sweets")})</span><span>+${autoHarvestGold}g</span></div>`;
+      let ledgerHtml = "";
+      if (isDaily && wasDoneToday) {
+        ledgerHtml = `<div class="shipping-row"><span>Daily Replay</span><span>Just for fun ★</span></div>`;
+      } else {
+        ledgerHtml = `<div class="shipping-row"><span>${isDaily ? "Daily Board Reward" : `${diffTitle} Puzzle Reward`}</span><span>+${baseGold}g</span></div>`;
+        if (dailyBonusGold) ledgerHtml += `<div class="shipping-row"><span>Daily Challenge Bonus (🔥 ${state.daily.streak}d)</span><span>+${dailyBonusGold}g</span></div>`;
+        if (dailyBonusDrink) ledgerHtml += `<div class="shipping-row"><span>Daily Bonus +1 ${wBrewName("coffee")}</span><span>★</span></div>`;
+        if (flawlessBonus) ledgerHtml += `<div class="shipping-row"><span>${pick("Flawless Harvest Bonus", "Flawless Spell Bonus", "Flawless Craft Bonus")}</span><span>+${flawlessBonus}g</span></div>`;
+        if (friendBonus) ledgerHtml += `<div class="shipping-row"><span>${pick("Town Friendship Bonus", "Guild Friendship Bonus", "Tea Street Friendship Bonus")}</span><span>+${friendBonus}g</span></div>`;
+        if (rainyBonus) ledgerHtml += `<div class="shipping-row"><span>${pick("Flora's Rainy Blessing", "Flora's Starfall Blessing", "Flora's Misty Bloom")}</span><span>+${rainyBonus}g</span></div>`;
+        if (rainyGrowth && plantedCount > 0) ledgerHtml += `<div class="shipping-row"><span>${pick("Rainy Day Super-Growth", "Starfall Super-Growth", "Misty Rain Fast-Steam")}</span><span>+1 Extra Day!</span></div>`;
+        if (towerBonus) ledgerHtml += `<div class="shipping-row"><span>${pick("Harvest Tower Bonus (+25%)", "Grand Wizard Spire (+25%)", "Golden Pagoda Bonus (+25%)")}</span><span>+${towerBonus}g</span></div>`;
+        if (seasonChanged && autoHarvestGold > 0) {
+          ledgerHtml += `<div class="shipping-row"><span>${SEASON_LABELS[prevSeason]} ${pick("Auto-Harvest", "Auto-Gather", "Auto-Plate")} (${autoHarvestCount} ${pick("crops", "reagents", "sweets")})</span><span>+${autoHarvestGold}g</span></div>`;
+        }
+        if (bonusBrewMsg) ledgerHtml += `<div class="shipping-row"><span>${bonusBrewMsg}</span><span>${pick("🍵", "⚗", "🍵")}</span></div>`;
+        ledgerHtml += `<div class="shipping-row total"><span>Total Gold Earned</span><span>+${totalGold}g</span></div>`;
       }
-      if (bonusBrewMsg) ledgerHtml += `<div class="shipping-row"><span>${bonusBrewMsg}</span><span>${pick("🍵", "⚗", "🍵")}</span></div>`;
-      ledgerHtml += `<div class="shipping-row total"><span>Total Gold Earned</span><span>+${totalGold}g</span></div>`;
       document.getElementById("shippingLedger").innerHTML = ledgerHtml;
+
+      const vDailyBox = document.getElementById("victoryDailyBox");
+      if (vDailyBox) {
+        if (isDaily) {
+          const vHead = document.getElementById("victoryDailyHeading");
+          if (vHead) vHead.textContent = `Daily Streak: 🔥 ${state.daily.streak} Day${state.daily.streak === 1 ? "" : "s"} — Share Your Result!`;
+          const vPre = document.getElementById("victorySharePre");
+          if (vPre) vPre.textContent = buildDailyShareText(state.daily.lastResult);
+          vDailyBox.classList.remove("hidden");
+        } else {
+          vDailyBox.classList.add("hidden");
+        }
+      }
       document.getElementById("victoryModal").classList.remove("hidden");
     }
 
     function handleDigitInput(digit) {
       if (state.puzzle.won) return;
+      if (puzzlePaused) setPuzzlePaused(false);
       if (state.puzzle.givens[selectedCell] !== 0) {
         AudioEngine.tap();
         return;
@@ -7483,8 +9666,16 @@
         }
         const notes = state.puzzle.notes[selectedCell];
         const idx = notes.indexOf(digit);
-        if (idx === -1) notes.push(digit);
-        else notes.splice(idx, 1);
+        if (idx === -1) {
+          if (isDigitObviatedInPeers(selectedCell, digit)) {
+            state.puzzle.undoStack.pop();
+            AudioEngine.tap();
+            return;
+          }
+          notes.push(digit);
+        } else {
+          notes.splice(idx, 1);
+        }
         notes.sort((a, b) => a - b);
         AudioEngine.note();
       } else {
@@ -7493,9 +9684,12 @@
         state.puzzle.notes[selectedCell] = [];
 
         if (!same) {
-          if (digit !== state.puzzle.solution[selectedCell]) {
+          const autoCheck = state.prefs.autoCheck !== false;
+          const isWrong = digit !== state.puzzle.solution[selectedCell];
+          const isDup = isDigitObviatedInPeers(selectedCell, digit);
+          if (isWrong && (autoCheck || isDup)) {
             if (state.puzzle.shieldActive) {
-              // Tea Shield / Aegis Tonic absorbs the mistake cleanly!
+              // Tea Shield / Aegis Tonic / Yuzu Cup absorbs the mistake cleanly!
               state.puzzle.shieldActive = false;
               state.puzzle.entries[selectedCell] = 0;
               AudioEngine.plant();
@@ -7503,6 +9697,10 @@
               renderBrews();
             } else {
               state.puzzle.mistakes++;
+              const errBox = SudokuEngine.boxIdx(Math.floor(selectedCell / 9), selectedCell % 9);
+              if (!Array.isArray(state.puzzle.boxMistakes)) state.puzzle.boxMistakes = [];
+              if (!state.puzzle.boxMistakes.includes(errBox)) state.puzzle.boxMistakes.push(errBox);
+              clearPeerNotes(selectedCell, digit);
               AudioEngine.error();
               const cellEl = boardCells[selectedCell];
               if (cellEl) {
@@ -7515,6 +9713,7 @@
             AudioEngine.place(digit);
             clearPeerNotes(selectedCell, digit);
             checkCompletedBoxes();
+            if (state.onboarding && state.onboarding.step === 0) advanceOnboarding(1);
           }
         } else {
           AudioEngine.tap();
@@ -7529,6 +9728,7 @@
 
     function handleErase() {
       if (state.puzzle.won || state.puzzle.givens[selectedCell] !== 0) return;
+      if (puzzlePaused) setPuzzlePaused(false);
       if (state.puzzle.entries[selectedCell] === 0 && state.puzzle.notes[selectedCell].length === 0) return;
       pushUndo();
       state.puzzle.entries[selectedCell] = 0;
@@ -7541,6 +9741,7 @@
 
     function handleUndo() {
       if (state.puzzle.won || state.puzzle.undoStack.length === 0) return;
+      if (puzzlePaused) setPuzzlePaused(false);
       const prev = state.puzzle.undoStack.pop();
       state.puzzle.entries = prev.entries;
       state.puzzle.notes = prev.notes;
@@ -7550,8 +9751,104 @@
       renderKeypad();
     }
 
+    function findLogicalHint() {
+      const { entries, solution } = state.puzzle;
+      // Compute legal candidates for every empty cell using current entries
+      const cands = Array.from({ length: 81 }, () => []);
+      for (let i = 0; i < 81; i++) {
+        if (entries[i] !== 0) continue;
+        const used = new Set();
+        const r = Math.floor(i / 9), c = i % 9, br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3;
+        for (let k = 0; k < 9; k++) {
+          if (entries[r * 9 + k]) used.add(entries[r * 9 + k]);
+          if (entries[k * 9 + c]) used.add(entries[k * 9 + c]);
+          if (entries[(br + Math.floor(k / 3)) * 9 + (bc + (k % 3))]) used.add(entries[(br + Math.floor(k / 3)) * 9 + (bc + (k % 3))]);
+        }
+        for (let d = 1; d <= 9; d++) if (!used.has(d)) cands[i].push(d);
+      }
+
+      const fmtPos = (idx) => `R${Math.floor(idx / 9) + 1} C${(idx % 9) + 1}`;
+      const fmtVal = (d) => state.prefs.tileMode === "icons" ? `${d} (${wTileIconName(d)})` : String(d);
+
+      // 1. Naked Singles (prefer currently selected cell if it is a Naked Single)
+      const nakedSingles = [];
+      for (let i = 0; i < 81; i++) {
+        if (entries[i] === 0 && cands[i].length === 1 && cands[i][0] === solution[i]) {
+          nakedSingles.push(i);
+        }
+      }
+      if (nakedSingles.length > 0) {
+        const idx = nakedSingles.includes(selectedCell) ? selectedCell : nakedSingles[0];
+        const d = solution[idx];
+        return { idx, digit: d, reason: `Naked Single: only ${fmtVal(d)} fits at ${fmtPos(idx)}` };
+      }
+
+      // 2. Hidden Singles in Box, Row, or Column
+      const hiddenSingles = [];
+      // Boxes
+      for (let b = 0; b < 9; b++) {
+        const br = Math.floor(b / 3) * 3, bc = (b % 3) * 3;
+        for (let d = 1; d <= 9; d++) {
+          const spots = [];
+          for (let dr = 0; dr < 3; dr++) {
+            for (let dc = 0; dc < 3; dc++) {
+              const i = (br + dr) * 9 + (bc + dc);
+              if (entries[i] === 0 && cands[i].includes(d)) spots.push(i);
+            }
+          }
+          if (spots.length === 1 && solution[spots[0]] === d) {
+            hiddenSingles.push({ idx: spots[0], digit: d, reason: `Hidden Single in Box ${b + 1}: ${fmtVal(d)} only fits at ${fmtPos(spots[0])}` });
+          }
+        }
+      }
+      // Rows
+      for (let r = 0; r < 9; r++) {
+        for (let d = 1; d <= 9; d++) {
+          const spots = [];
+          for (let c = 0; c < 9; c++) {
+            const i = r * 9 + c;
+            if (entries[i] === 0 && cands[i].includes(d)) spots.push(i);
+          }
+          if (spots.length === 1 && solution[spots[0]] === d) {
+            hiddenSingles.push({ idx: spots[0], digit: d, reason: `Hidden Single in Row ${r + 1}: ${fmtVal(d)} only fits at ${fmtPos(spots[0])}` });
+          }
+        }
+      }
+      // Columns
+      for (let c = 0; c < 9; c++) {
+        for (let d = 1; d <= 9; d++) {
+          const spots = [];
+          for (let r = 0; r < 9; r++) {
+            const i = r * 9 + c;
+            if (entries[i] === 0 && cands[i].includes(d)) spots.push(i);
+          }
+          if (spots.length === 1 && solution[spots[0]] === d) {
+            hiddenSingles.push({ idx: spots[0], digit: d, reason: `Hidden Single in Col ${c + 1}: ${fmtVal(d)} only fits at ${fmtPos(spots[0])}` });
+          }
+        }
+      }
+      if (hiddenSingles.length > 0) {
+        const picked = hiddenSingles.find(h => h.idx === selectedCell) || hiddenSingles[0];
+        return picked;
+      }
+
+      // 3. Fallback: selected cell if unsolved, else first/random unsolved cell
+      let target = selectedCell;
+      if (entries[target] === solution[target]) {
+        const unsolved = [];
+        for (let i = 0; i < 81; i++) {
+          if (entries[i] !== solution[i]) unsolved.push(i);
+        }
+        if (unsolved.length === 0) return null;
+        target = unsolved[Math.floor(Math.random() * unsolved.length)];
+      }
+      const d = solution[target];
+      return { idx: target, digit: d, reason: `Revealed ${fmtVal(d)} at ${fmtPos(target)}` };
+    }
+
     function handleHint() {
       if (state.puzzle.won) return;
+      if (puzzlePaused) setPuzzlePaused(false);
       const cost = 30;
       if (state.farm.gold < cost) {
         showToast(`Need 30g for a Hint — or sip ${wBrewName("coffee")} for a free reveal!`);
@@ -7559,22 +9856,15 @@
         return;
       }
 
-      // Pick selected cell if unsolved, else random unsolved cell
-      let target = selectedCell;
-      if (state.puzzle.entries[target] === state.puzzle.solution[target]) {
-        const unsolved = [];
-        for (let i = 0; i < 81; i++) {
-          if (state.puzzle.entries[i] !== state.puzzle.solution[i]) unsolved.push(i);
-        }
-        if (unsolved.length === 0) return;
-        target = unsolved[Math.floor(Math.random() * unsolved.length)];
-      }
+      const hint = findLogicalHint();
+      if (!hint) return;
+      const target = hint.idx;
 
       pushUndo();
       if (cost > 0) state.farm.gold -= cost;
       state.puzzle.hintsUsed++;
       selectedCell = target;
-      const ans = state.puzzle.solution[target];
+      const ans = hint.digit;
       state.puzzle.entries[target] = ans;
       state.puzzle.notes[target] = [];
       clearPeerNotes(target, ans);
@@ -7592,15 +9882,13 @@
         void cellEl.offsetWidth;
         cellEl.classList.add("hint-pop");
       }
-      const hw = getWorldMode();
-      showToast(hw === "wizard"
-        ? "An arcane spark revealed a tile! (-30g)"
-        : (hw === "mochi" ? "A lucky bell revealed a tile! (-30g)" : "Forest sprite revealed a tile! (-30g)"));
+      showToast(`${hint.reason} (-30g)`);
       checkPuzzleVictory();
     }
 
     function useCoffee() {
       if (state.puzzle.won) return;
+      if (puzzlePaused) setPuzzlePaused(false);
       const w = getWorldMode();
       if ((state.farm.brews.coffee || 0) <= 0) {
         showToast(w === "wizard"
@@ -7610,19 +9898,13 @@
             : "Harvest fast crops (like Parsnips or Blueberries) to brew more Coffee!"));
         return;
       }
-      let target = selectedCell;
-      if (state.puzzle.entries[target] === state.puzzle.solution[target]) {
-        const unsolved = [];
-        for (let i = 0; i < 81; i++) {
-          if (state.puzzle.entries[i] !== state.puzzle.solution[i]) unsolved.push(i);
-        }
-        if (unsolved.length === 0) return;
-        target = unsolved[Math.floor(Math.random() * unsolved.length)];
-      }
+      const hint = findLogicalHint();
+      if (!hint) return;
+      const target = hint.idx;
       pushUndo();
       state.farm.brews.coffee--;
       selectedCell = target;
-      const ans = state.puzzle.solution[target];
+      const ans = hint.digit;
       state.puzzle.entries[target] = ans;
       state.puzzle.notes[target] = [];
       clearPeerNotes(target, ans);
@@ -7639,7 +9921,7 @@
         void cellEl.offsetWidth;
         cellEl.classList.add("hint-pop");
       }
-      showToast(`Sipped ${wBrewName("coffee")} — revealed a tile for free!`);
+      showToast(`${wBrewName("coffee")}: ${hint.reason}!`);
       checkPuzzleVictory();
     }
 
@@ -7711,18 +9993,25 @@
     }
 
     function startNewPuzzle(difficultyKey = state.puzzle.difficulty) {
+      setPuzzlePaused(false);
+      lockedDigit = 0;
       const { solution, givens } = SudokuEngine.generatePuzzle(difficultyKey);
       state.puzzle = {
         difficulty: difficultyKey,
+        isDaily: false,
+        dailyDate: null,
         solution,
         givens,
         entries: givens.slice(),
         notes: Array.from({ length: 81 }, () => []),
         undoStack: [],
         mistakes: 0,
+        boxMistakes: [],
         hintsUsed: 0,
         elapsedSec: 0,
         completedBoxes: [],
+        completedRows: [],
+        completedCols: [],
         shieldActive: false,
         won: false
       };
@@ -7742,6 +10031,47 @@
       renderBoard();
       renderKeypad();
       renderBrews();
+    }
+
+    function startDailyPuzzle(forceReplay = false) {
+      const todayKey = getLocalDateKey();
+      if (!forceReplay && isDailyCompletedToday()) {
+        AudioEngine.tap();
+        openDailyShareModal();
+        return;
+      }
+      setPuzzlePaused(false);
+      lockedDigit = 0;
+      const { solution, givens } = SudokuEngine.generatePuzzle("farmer", "daily:" + todayKey);
+      state.puzzle = {
+        difficulty: "farmer",
+        isDaily: true,
+        dailyDate: todayKey,
+        solution,
+        givens,
+        entries: givens.slice(),
+        notes: Array.from({ length: 81 }, () => []),
+        undoStack: [],
+        mistakes: 0,
+        boxMistakes: [],
+        hintsUsed: 0,
+        elapsedSec: 0,
+        completedBoxes: [],
+        completedRows: [],
+        completedCols: [],
+        shieldActive: false,
+        won: false
+      };
+      const firstEmpty = givens.findIndex(v => v === 0);
+      selectedCell = firstEmpty !== -1 ? firstEmpty : 0;
+      AudioEngine.plant();
+      saveState();
+      renderBoard();
+      renderKeypad();
+      renderBrews();
+      const w = getWorldMode();
+      const label = w === "wizard" ? "Daily Ritual" : (w === "mochi" ? "Daily Wagashi" : "Daily Harvest");
+      showToast(`★ Started ${label} (${formatShortDate(todayKey)})!`);
     }
 
     /* =========================================================================
@@ -7793,8 +10123,10 @@
       state.farm.plots[plotIdx] = null;
       const gotBrew = grantBrew(crop.brew, 1);
       recordCropForOrders(crop.id, 1);
+      recordCollectionItem(crop.id, 1);
 
       AudioEngine.harvest();
+      if (state.onboarding && state.onboarding.step <= 1) advanceOnboarding(2);
       saveState();
       renderHUD();
       renderBrews();
@@ -7818,11 +10150,13 @@
           state.farm.plots[idx] = null;
           if (grantBrew(crop.brew, 1)) brewed.push(wBrewName(crop.brew));
           recordCropForOrders(crop.id, 1);
+          recordCollectionItem(crop.id, 1);
         }
       });
       if (count > 0) {
         state.farm.gold += total;
         AudioEngine.harvest();
+        if (state.onboarding && state.onboarding.step <= 1) advanceOnboarding(2);
         saveState();
         renderHUD();
         renderBrews();
@@ -7866,6 +10200,7 @@
           if (owned || state.farm.gold < item.cost) return;
           state.farm.gold -= item.cost;
           state.farm.decor.push(item.id);
+          checkTrophies();
           AudioEngine.victory();
           saveState();
           renderHUD();
@@ -7874,7 +10209,7 @@
           const sw = getWorldMode();
           triggerFarmerCheer(sw === "wizard" ? "New Curio!" : (sw === "mochi" ? "Lucky Charm!" : "New Decor!"));
           const spot = sw === "wizard" ? "tower" : (sw === "mochi" ? "tea house" : "garden");
-          showToast(`Placed ${item.name} in your ${spot}!`);
+          showToast(`Placed ${item.name} in your ${spot} — drag it anywhere to rearrange!`);
         });
         card.appendChild(btn);
         grid.appendChild(card);
@@ -8149,13 +10484,48 @@
     /* =========================================================================
        12. EVENT LISTENERS & INITIALIZATION
        ========================================================================= */
-    function bindEvents() {
-      // Difficulty buttons
-      document.querySelectorAll(".diff-btn").forEach(btn => {
-        btn.addEventListener("click", () => startNewPuzzle(btn.dataset.diff));
-      });
+    function openNewPuzzleModal() {
+      AudioEngine.tap();
+      const grid = document.getElementById("newDiffGrid");
+      const warn = document.getElementById("newPuzzleWarn");
+      const hasProgress = !state.puzzle.won && (
+        state.puzzle.entries.some((v, i) => v !== 0 && state.puzzle.givens[i] === 0) ||
+        state.puzzle.notes.some(n => n && n.length > 0) ||
+        state.puzzle.elapsedSec >= 10
+      );
+      if (warn) warn.classList.toggle("hidden", !hasProgress);
 
-      document.getElementById("newPuzzleBtn").addEventListener("click", () => startNewPuzzle(state.puzzle.difficulty));
+      if (grid) {
+        grid.innerHTML = "";
+        ["sprout", "farmer", "artisan", "master"].forEach(diffKey => {
+          const cfg = DIFFICULTIES[diffKey];
+          const isCur = !state.puzzle.isDaily && state.puzzle.difficulty === diffKey;
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "parchment-box new-diff-card" + (isCur ? " current" : "");
+          card.dataset.newDiff = diffKey;
+          card.innerHTML = `
+            <span class="new-diff-name">
+              <span>${wDiffName(diffKey)}</span>
+              ${isCur ? `<span class="new-diff-tag">Current</span>` : ""}
+            </span>
+            <span class="new-diff-meta">${cfg.clues} clues · ${cfg.logic} · +${cfg.reward}g</span>
+          `;
+          card.addEventListener("click", () => {
+            document.getElementById("newPuzzleModal").classList.add("hidden");
+            startNewPuzzle(diffKey);
+          });
+          grid.appendChild(card);
+        });
+      }
+      document.getElementById("newPuzzleModal").classList.remove("hidden");
+    }
+
+    function bindEvents() {
+      document.getElementById("newPuzzleBtn").addEventListener("click", openNewPuzzleModal);
+      document.getElementById("closeNewPuzzleBtn").addEventListener("click", () => {
+        document.getElementById("newPuzzleModal").classList.add("hidden");
+      });
       document.getElementById("undoBtn").addEventListener("click", handleUndo);
       document.getElementById("eraseBtn").addEventListener("click", handleErase);
       document.getElementById("hintBtn").addEventListener("click", handleHint);
@@ -8203,18 +10573,15 @@
         document.getElementById("shopModal").classList.add("hidden");
       });
 
-      // Town Square / Wizard's Guild / Tea Street
-      function openTownModal() {
-        AudioEngine.tap();
-        renderTownModal();
-        document.getElementById("townModal").classList.remove("hidden");
-      }
-      document.getElementById("townBtn").addEventListener("click", openTownModal);
-      document.getElementById("farmNoticeStrip").addEventListener("click", openTownModal);
-      document.getElementById("tabTownBtn").addEventListener("click", openTownModal);
-      document.getElementById("closeTownBtn").addEventListener("click", () => {
-        document.getElementById("townModal").classList.add("hidden");
+      // Right-column Tab Switcher (Garden/Apothecary/Tea House vs Town/Guild/Street)
+      document.querySelectorAll("[data-right-view]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          AudioEngine.tap();
+          setRightView(btn.dataset.rightView);
+        });
       });
+      document.getElementById("townBtn").addEventListener("click", () => openTownView(true));
+      document.getElementById("farmNoticeStrip").addEventListener("click", () => openTownView(false));
 
       // Character Designer
       document.getElementById("openWardrobeBtn").addEventListener("click", () => {
@@ -8308,11 +10675,43 @@
       document.getElementById("victoryFarmBtn").addEventListener("click", () => {
         document.getElementById("victoryModal").classList.add("hidden");
         if (isPhoneLayout()) setPhoneTab("garden");
+        else setRightView("garden");
       });
       document.getElementById("victoryNextBtn").addEventListener("click", () => {
         document.getElementById("victoryModal").classList.add("hidden");
         startNewPuzzle(state.puzzle.difficulty);
         if (isPhoneLayout()) setPhoneTab("puzzle");
+      });
+      document.getElementById("victoryCopyShareBtn").addEventListener("click", () => {
+        AudioEngine.tap();
+        copyTextToClipboard(buildDailyShareText(state.daily.lastResult));
+      });
+
+      // Daily Seeded Board & Daily Share Modal
+      document.getElementById("dailyBtn").addEventListener("click", () => {
+        startDailyPuzzle(false);
+      });
+      document.getElementById("closeDailyShareBtn").addEventListener("click", () => {
+        document.getElementById("dailyShareModal").classList.add("hidden");
+      });
+      document.getElementById("copyDailyShareBtn").addEventListener("click", () => {
+        AudioEngine.tap();
+        copyTextToClipboard(buildDailyShareText(state.daily.lastResult));
+      });
+      document.getElementById("replayDailyBtn").addEventListener("click", () => {
+        document.getElementById("dailyShareModal").classList.add("hidden");
+        startDailyPuzzle(true);
+      });
+
+      // Sticker Book / Collection & Trophy Shelf Modal
+      function openCollectionModal() {
+        AudioEngine.tap();
+        renderCollectionModal();
+        document.getElementById("collectionModal").classList.remove("hidden");
+      }
+      document.getElementById("collectionBtn").addEventListener("click", openCollectionModal);
+      document.getElementById("closeCollectionBtn").addEventListener("click", () => {
+        document.getElementById("collectionModal").classList.add("hidden");
       });
 
       // Handbook / Grimoire / Wagashi Guide modal
@@ -8361,6 +10760,35 @@
         });
       });
 
+      document.getElementById("timerToggleBtn").addEventListener("click", () => {
+        if (state.puzzle.won) return;
+        AudioEngine.tap();
+        setPuzzlePaused(!puzzlePaused);
+      });
+      document.getElementById("boardPauseOverlay").addEventListener("click", () => {
+        AudioEngine.tap();
+        setPuzzlePaused(false);
+      });
+      document.getElementById("boardPauseOverlay").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          AudioEngine.tap();
+          setPuzzlePaused(false);
+        }
+      });
+
+      document.getElementById("mAutoCheckBtn").addEventListener("click", () => {
+        state.prefs.autoCheck = state.prefs.autoCheck === false ? true : false;
+        AudioEngine.tap();
+        saveState();
+        renderHUD();
+        renderBoard();
+        renderKeypad();
+        showToast(state.prefs.autoCheck
+          ? "Auto-Check On: mistakes highlight right away."
+          : "Auto-Check Off: only duplicate peer conflicts show (no spoilers!).");
+      });
+
       document.getElementById("mSfxToggleBtn").addEventListener("click", () => {
         state.prefs.sfx = !state.prefs.sfx;
         if (state.prefs.sfx) AudioEngine.tap();
@@ -8374,18 +10802,19 @@
         renderHUD();
       });
       function setWorldTheme(nextWorld) {
-        const target = (nextWorld === "wizard" || nextWorld === "mochi") ? nextWorld : "farm";
+        const target = (nextWorld === "wizard" || nextWorld === "minimal_wizard" || nextWorld === "mochi") ? nextWorld : "farm";
         state.prefs.worldTheme = target;
-        // On first-run Character Designer, swap untouched default look & names cleanly across all 3 worlds
+        // On first-run Character Designer, swap untouched default look & names cleanly across all 4 worlds
         if (!state.created && draftFarmer) {
           const inFarm = document.getElementById("inputFarmName");
           const inFav = document.getElementById("inputFavThing");
           const defaultFarms = ["Clover", "Moonspire", "Sakura"];
           const defaultFavs = ["Warm Bread", "Candlelight", "Matcha Parfait"];
           const presets = {
-            farm:   { farm: "Clover",    fav: "Warm Bread",     outfit: 0, hat: 1, pet: 0 },
-            wizard: { farm: "Moonspire", fav: "Candlelight",    outfit: 6, hat: 7, pet: 4 },
-            mochi:  { farm: "Sakura",    fav: "Matcha Parfait", outfit: 7, hat: 8, pet: 5 }
+            farm:           { farm: "Clover",    fav: "Warm Bread",     outfit: 0, hat: 1, pet: 0 },
+            wizard:         { farm: "Moonspire", fav: "Candlelight",    outfit: 6, hat: 7, pet: 4 },
+            minimal_wizard: { farm: "Moonspire", fav: "Candlelight",    outfit: 6, hat: 7, pet: 4 },
+            mochi:          { farm: "Sakura",    fav: "Matcha Parfait", outfit: 7, hat: 8, pet: 5 }
           };
           const p = presets[target];
           if (inFarm && defaultFarms.includes(inFarm.value.trim())) inFarm.value = p.farm;
@@ -8404,14 +10833,20 @@
         AudioEngine.tap();
         saveState();
         renderAll();
-        showToast(target === "wizard"
-          ? "Entered the Candlelit Apothecary!"
-          : (target === "mochi" ? "Welcome to the Mochi Tea House!" : "Returned to Cozy Meadow Farm!"));
+        showToast(target === "minimal_wizard"
+          ? "Switched to Minimal Wizard mode!"
+          : (target === "wizard"
+            ? "Entered the Candlelit Apothecary!"
+            : (target === "mochi" ? "Welcome to the Mochi Tea House!" : "Returned to Cozy Meadow Farm!")));
       }
       document.getElementById("mWorldThemeBtn").addEventListener("click", () => {
-        const order = ["farm", "wizard", "mochi"];
-        const idx = order.indexOf(getWorldMode());
+        const order = ["farm", "wizard", "minimal_wizard", "mochi"];
+        const idx = order.indexOf(getRawWorldTheme());
         setWorldTheme(order[(idx + 1) % order.length]);
+      });
+      document.getElementById("mCollectionBtn").addEventListener("click", () => {
+        document.getElementById("phoneMenuModal").classList.add("hidden");
+        openCollectionModal();
       });
       document.getElementById("creatorWorldFarmBtn").addEventListener("click", () => {
         setWorldTheme("farm");
@@ -8419,8 +10854,19 @@
       document.getElementById("creatorWorldWizardBtn").addEventListener("click", () => {
         setWorldTheme("wizard");
       });
+      document.getElementById("creatorWorldMinimalBtn").addEventListener("click", () => {
+        setWorldTheme("minimal_wizard");
+      });
       document.getElementById("creatorWorldMochiBtn").addEventListener("click", () => {
         setWorldTheme("mochi");
+      });
+      document.getElementById("coachDoneBtn").addEventListener("click", () => {
+        AudioEngine.tap();
+        completeOnboarding(false);
+      });
+      document.getElementById("coachSkipBtn").addEventListener("click", () => {
+        AudioEngine.tap();
+        completeOnboarding(false);
       });
 
       document.getElementById("mThemeCycleBtn").addEventListener("click", () => {
@@ -8450,7 +10896,8 @@
       window.addEventListener("resize", syncPhoneMode);
 
       // Close non-blocking modals on backdrop click
-      ["shopModal", "townModal", "victoryModal", "helpModal", "handbookModal", "phoneMenuModal"].forEach(id => {
+      const allNonBlockingModals = ["shopModal", "newPuzzleModal", "victoryModal", "helpModal", "handbookModal", "phoneMenuModal", "dailyShareModal", "collectionModal"];
+      allNonBlockingModals.forEach(id => {
         document.getElementById(id).addEventListener("click", (e) => {
           if (e.target.id === id) e.target.classList.add("hidden");
         });
@@ -8459,12 +10906,12 @@
       // Keyboard controls
       document.addEventListener("keydown", (e) => {
         // Ignore shortcuts while typing in creator inputs or when any modal is open
-        const anyModalOpen = ["creatorModal", "shopModal", "townModal", "victoryModal", "helpModal", "handbookModal", "phoneMenuModal"]
+        const anyModalOpen = ["creatorModal", ...allNonBlockingModals]
           .some(id => !document.getElementById(id).classList.contains("hidden"));
         if (anyModalOpen) {
           if (e.key === "Escape" && state.created) {
             closeCreatorModal();
-            ["shopModal", "townModal", "victoryModal", "helpModal", "handbookModal", "phoneMenuModal"].forEach(id =>
+            allNonBlockingModals.forEach(id =>
               document.getElementById(id).classList.add("hidden")
             );
           }
@@ -8472,14 +10919,20 @@
         }
 
         const r = Math.floor(selectedCell / 9), c = selectedCell % 9;
-        if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") {
-          e.preventDefault(); selectedCell = ((r + 8) % 9) * 9 + c; renderBoard();
+        if (e.key === "p" || e.key === "P") {
+          e.preventDefault();
+          if (!state.puzzle.won) { AudioEngine.tap(); setPuzzlePaused(!puzzlePaused); }
+        } else if (e.key === "Escape") {
+          if (puzzlePaused) { e.preventDefault(); AudioEngine.tap(); setPuzzlePaused(false); }
+          else if (lockedDigit) { e.preventDefault(); AudioEngine.tap(); setLockedDigit(0); }
+        } else if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") {
+          e.preventDefault(); selectedCell = ((r + 8) % 9) * 9 + c; renderBoard(); renderKeypad();
         } else if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") {
-          e.preventDefault(); selectedCell = ((r + 1) % 9) * 9 + c; renderBoard();
+          e.preventDefault(); selectedCell = ((r + 1) % 9) * 9 + c; renderBoard(); renderKeypad();
         } else if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
-          e.preventDefault(); selectedCell = r * 9 + ((c + 8) % 9); renderBoard();
+          e.preventDefault(); selectedCell = r * 9 + ((c + 8) % 9); renderBoard(); renderKeypad();
         } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
-          e.preventDefault(); selectedCell = r * 9 + ((c + 1) % 9); renderBoard();
+          e.preventDefault(); selectedCell = r * 9 + ((c + 1) % 9); renderBoard(); renderKeypad();
         } else if (e.key >= "1" && e.key <= "9") {
           e.preventDefault(); handleDigitInput(Number(e.key));
         } else if (e.key === "Backspace" || e.key === "Delete" || e.key === "0") {
@@ -8499,10 +10952,11 @@
         }
       });
 
-      // Puzzle Timer
+      // Puzzle Timer (automatically pauses when any modal is open, tab is hidden, or manually paused)
       timerInterval = setInterval(() => {
-        const anyModalOpen = !document.getElementById("creatorModal").classList.contains("hidden");
-        if (!state.puzzle.won && !anyModalOpen && !document.hidden) {
+        const anyModalOpen = ["creatorModal", ...allNonBlockingModals]
+          .some(id => !document.getElementById(id).classList.contains("hidden"));
+        if (!state.puzzle.won && !puzzlePaused && !anyModalOpen && !document.hidden) {
           state.puzzle.elapsedSec++;
           document.getElementById("timerText").textContent = formatTime(state.puzzle.elapsedSec);
         }
@@ -8635,6 +11089,23 @@
 
       return { init, syncPosition, pauseForPet };
     })();
+
+    // Optional URL theme preset (?theme=minimal | wizard | mochi | farm)
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      const qTheme = (qs.get("theme") || qs.get("world") || "").toLowerCase().trim();
+      const themeMap = {
+        minimal: "minimal_wizard",
+        minimal_wizard: "minimal_wizard",
+        "minimal-wizard": "minimal_wizard",
+        wizard: "wizard",
+        mochi: "mochi",
+        farm: "farm"
+      };
+      if (themeMap[qTheme]) {
+        state.prefs.worldTheme = themeMap[qTheme];
+      }
+    } catch (_) {}
 
     // Boot!
     bindEvents();
